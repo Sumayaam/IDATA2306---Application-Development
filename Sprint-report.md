@@ -8,7 +8,7 @@
 
 
 ## Project Plan Outline
-|  Sprint  | Start Date    | End Date      |
+|  Sprint  | Start Date    | End Date     |
 |:--------:|---------------|---------------|
 |    1     | January 16th  | February 6th  |  
 |    2     | February 7th  | February 27th |
