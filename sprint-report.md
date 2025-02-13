@@ -42,6 +42,7 @@ Through discussions and collaboration, we resolved these challenges and aligned 
 - Create entity classes for the project
 - Implement basic CRUD operations for the database
 - Implement basic REST API endpoints for the project
+- Set up database connection and configuration (On sever and UI on Datagrip)
 
 ### Review
 
