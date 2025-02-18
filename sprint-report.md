@@ -8,14 +8,14 @@
 
 
 ## Project Plan Outline
-|  Sprint  | Start Date    | End Date     |
-|:--------:|---------------|---------------|
-|    1     | January 16th  | February 6th  |  
-|    2     | February 7th  | February 27th |
-|    3     | February 28th | March 19th    |
-|    4     | March    20th | April 9th     |
-|    5     | April 10th    | April 30th    |
-|    6     | May 1st       | May 23rd      |
+| Sprint | Start Date    | End Date      | Plan                                           |
+|:------:|---------------|---------------|------------------------------------------------|   
+|   1    | January 16th  | February 6th  | Database Schema & Document Planning            |
+|   2    | February 7th  | February 27th | Project Setup, Server Setup, Database Creation |
+|   3    | February 28th | March 19th    | Develop Core Features & UI Interactivity       |
+|   4    | March 20th    | April 9th     | Expand Features, Error Handling, Testing       |
+|   5    | April 10th    | April 30th    | Final Features & Bug Fixes                     |
+|   6    | May 1st       | May 23rd      | Deployment & Documentation Finalization        |
 
 
 ## Sprint 1
