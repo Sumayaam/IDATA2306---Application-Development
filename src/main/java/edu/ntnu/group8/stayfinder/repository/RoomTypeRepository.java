@@ -12,20 +12,16 @@ public interface RoomTypeRepository extends JpaRepository<RoomType, Integer> {
     /**
      * Find a room type by its name.
      *
-     * @param name Name of the room type
+     * @param name Room type name to search for
      * @return Optional containing the room type if found
      */
     Optional<RoomType> findByName(String name);
 
     /**
-     * Check if a room type with the given name exists.
+     * Check if a room type exists by its name.
      *
-     * @param name Name of the room type
-     * @return True if a room type with the given name exists, false otherwise
+     * @param name Room type name to check
+     * @return true if the room type exists, false otherwise
      */
     boolean existsByName(String name);
 }
-
-// TODO: Bruk RoomTypeRepository i en service
-// - Opprett RoomTypeService som bruker RoomTypeRepository
-// - Legg til metoder for å hente, sjekke og lagre RoomType
