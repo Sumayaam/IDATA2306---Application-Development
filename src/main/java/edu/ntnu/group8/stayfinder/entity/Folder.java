@@ -1,10 +1,10 @@
-package edu.ntnu.group8.stayfinder;
+package edu.ntnu.group8.stayfinder.entity;
 
 import jakarta.persistence.*;
 import java.time.LocalTime;
 
 /**
- * edu.ntnu.group8.stayfinder.Folder class
+ * edu.ntnu.group8.stayfinder.entity.Folder class
  */
 
 @Entity
