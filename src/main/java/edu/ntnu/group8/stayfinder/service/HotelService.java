@@ -1,10 +1,11 @@
-package edu.ntnu.group8.stayfinder;
+package edu.ntnu.group8.stayfinder.service;
 
+import edu.ntnu.group8.stayfinder.entity.Hotel;
+import edu.ntnu.group8.stayfinder.repository.HotelRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
-import java.util.Optional;
 
 @Service
 public class HotelService {

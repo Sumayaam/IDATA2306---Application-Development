@@ -1,6 +1,7 @@
-package edu.ntnu.group8.stayfinder;
+package edu.ntnu.group8.stayfinder.controller;
 
-import edu.ntnu.group8.stayfinder.HotelService;
+import edu.ntnu.group8.stayfinder.entity.Hotel;
+import edu.ntnu.group8.stayfinder.service.HotelService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
