@@ -1,0 +1,27 @@
+package edu.ntnu.group8.stayfinder.repository;
+
+import edu.ntnu.group8.stayfinder.entity.Amenity;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.stereotype.Repository;
+
+import java.util.List;
+
+@Repository
+public interface AmenityRepository extends JpaRepository<Amenity, Integer> {
+
+  /**
+   * Find amenities by name (case-insensitive).
+   *
+   * @param amenityName Name of the amenity to search for.
+   * @return List of matching amenities.
+   */
+  List<Amenity> findByAmenityNameContainingIgnoreCase(String amenityName);
+
+  /**
+   * Find amenities by description (case-insensitive).
+   *
+   * @param description Description to search for.
+   * @return List of matching amenities.
+   */
+  List<Amenity> findByAmenityDescriptionContainingIgnoreCase(String description);
+}
