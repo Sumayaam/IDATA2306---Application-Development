@@ -28,6 +28,8 @@ public class RoomType {
     this.description = description;
   }
 
+
+
   /**
    * Gets the room type ID.
    * @return the room type ID
@@ -68,4 +70,11 @@ public class RoomType {
         return id;
     }
 
+    /**
+     * Sets the room type ID.
+     * @param id the room type ID
+     */
+    public void setId(int id) {
+        this.id = id;
+}
 }

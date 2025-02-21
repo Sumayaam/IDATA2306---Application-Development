@@ -63,6 +63,14 @@ public class Room {
     return id;
   }
 
+
+  /**
+   * Gets the room type.
+   * @param id the room type
+   */
+  public void setId(int id) {
+    this.id = id;
+  }
   /**
    * Gets the hotel associated with the room.
    *

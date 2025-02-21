@@ -68,6 +68,13 @@ public class Hotel {
    */
   public int getId() { return id; }
 
+    /**
+     * Sets the hotel ID.
+     *
+     * @param id hotel ID
+     */
+    public void setId(int id) { this.id = id; }
+
   /**
    * Gets the hotel name.
    *
