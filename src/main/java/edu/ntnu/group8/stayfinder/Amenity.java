@@ -93,12 +93,4 @@ public class Amenity {
     public void setAmenityDescription(String amenityDescription) {
         this.amenityDescription = amenityDescription;
     }
-
-  @Override
-  public String toString() {
-    return "Amenity{" +
-        "amenityId=" + amenityId +
-        ", amenityName='" + amenityName + '\'' +
-        '}';
-  }
 }

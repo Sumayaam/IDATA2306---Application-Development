@@ -1,51 +1,117 @@
 package edu.ntnu.group8.stayfinder;
 
+import jakarta.persistence.*;
+
+/**
+ * Class to represent a website associated with a hotel.
+ */
+@Entity
+@Table(name = "websites")
 public class Website {
-    private int websiteId;
-    private String websiteName;
-    private String websiteUrl;
 
-    // Constructor
-    public Website(int websiteId, String websiteName, String websiteUrl) {
-        this.websiteId = websiteId;
-        this.websiteName = websiteName;
-        this.websiteUrl = websiteUrl;
-    }
+  @Id
+  @GeneratedValue(strategy = GenerationType.IDENTITY)
+  @Column(name = "website_id")
+  private int websiteId;
 
-    // Getters
-    public int getWebsiteId() {
-        return websiteId;
-    }
+  @Column(name = "website_name", nullable = false, length = 100)
+  private String websiteName;
 
-    public String getWebsiteName() {
-        return websiteName;
-    }
+  @Column(name = "website_url", nullable = false, length = 255)
+  private String websiteUrl;
 
-    public String getWebsiteUrl() {
-        return websiteUrl;
-    }
+  @Column(name = "website_description", columnDefinition = "TEXT")
+  private String websiteDescription;
 
-    // Setters
-    public void setWebsiteId(int websiteId) {
-        this.websiteId = websiteId;
-    }
+  /**
+   * Default constructor.
+   */
+  public Website() {
+  }
 
-    public void setWebsiteName(String websiteName) {
-        this.websiteName = websiteName;
-    }
+  /**
+   * Constructs a new Website object.
+   *
+   * @param websiteName        Name of the website.
+   * @param websiteUrl         URL of the website.
+   * @param websiteDescription Description of the website.
+   */
+  public Website(String websiteName, String websiteUrl, String websiteDescription) {
+    this.websiteName = websiteName;
+    this.websiteUrl = websiteUrl;
+    this.websiteDescription = websiteDescription;
+  }
 
-    public void setWebsiteUrl(String websiteUrl) {
-        this.websiteUrl = websiteUrl;
-    }
+  /**
+   * Gets the website ID.
+   *
+   * @return Website ID.
+   */
+  public int getWebsiteId() {
+    return websiteId;
+  }
 
-    // toString method for easy printing
-    @Override
-    public String toString() {
-        return "Website{" +
-            "websiteId=" + websiteId +
-            ", websiteName='" + websiteName + '\'' +
-            ", websiteUrl='" + websiteUrl + '\'' +
-            '}';
-    }
+  /**
+   * Sets the website ID.
+   *
+   * @param websiteId Website ID.
+   */
+  public void setWebsiteId(int websiteId) {
+    this.websiteId = websiteId;
+  }
+
+  /**
+   * Gets the website name.
+   *
+   * @return Website name.
+   */
+  public String getWebsiteName() {
+    return websiteName;
+  }
+
+  /**
+   * Sets the website name.
+   *
+   * @param websiteName Website name.
+   */
+  public void setWebsiteName(String websiteName) {
+    this.websiteName = websiteName;
+  }
+
+  /**
+   * Gets the website URL.
+   *
+   * @return Website URL.
+   */
+  public String getWebsiteUrl() {
+    return websiteUrl;
+  }
+
+  /**
+   * Sets the website URL.
+   *
+   * @param websiteUrl Website URL.
+   */
+  public void setWebsiteUrl(String websiteUrl) {
+    this.websiteUrl = websiteUrl;
+  }
+
+  /**
+   * Gets the website description.
+   *
+   * @return Website description.
+   */
+  public String getWebsiteDescription() {
+    return websiteDescription;
+  }
+
+  /**
+   * Sets the website description.
+   *
+   * @param websiteDescription Website description.
+   */
+  public void setWebsiteDescription(String websiteDescription) {
+    this.websiteDescription = websiteDescription;
+  }
 
 }
