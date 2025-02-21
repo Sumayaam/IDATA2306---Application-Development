@@ -48,7 +48,7 @@ public class Hotel {
    * @param city City where the hotel is located
    * @param country Country where the hotel is located
    * @param locationType Type of location (e.g. city, beach, mountain)
-   * @param photoFolderPath Folder path to photos of the hotel
+   * @param photoFolderPath edu.ntnu.group8.stayfinder.Folder path to photos of the hotel
    * @param description Description of the hotel
    */
   public Hotel(String name, int establishedYear, String city, String country, String locationType, String photoFolderPath, String description) {

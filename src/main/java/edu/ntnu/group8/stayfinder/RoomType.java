@@ -59,4 +59,13 @@ public class RoomType {
   public void setDescription(String description) {
     this.description = description;
   }
+
+  /**
+   * Gets the room type ID.
+   * @return the room type ID
+   */
+    public int getId() {
+        return id;
+    }
+
 }
