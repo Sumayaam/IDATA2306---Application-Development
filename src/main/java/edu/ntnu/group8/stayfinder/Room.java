@@ -21,6 +21,10 @@ public class Room {
   @JoinColumn(name = "hotel_id", nullable = false) //foreign key
   private Hotel hotel;
 
+  @ManyToOne
+  @JoinColumn(name = "type_id", nullable = false) //foreign key
+    private RoomType roomType;
+
   @Column(name = "room_number")
   private int roomNumber;
 
@@ -43,8 +47,9 @@ public class Room {
    * @param availabilityStatus Availability status
    */
 
-  public Room(Hotel hotel, int roomNumber, boolean availabilityStatus) {
+  public Room(Hotel hotel,RoomType roomtype, int roomNumber, boolean availabilityStatus) {
     this.hotel = hotel;
+    this.roomType = roomtype;
     this.roomNumber = roomNumber;
     this.availabilityStatus = availabilityStatus;
   }
