@@ -113,5 +113,4 @@ public class Website {
   public void setWebsiteDescription(String websiteDescription) {
     this.websiteDescription = websiteDescription;
   }
-
 }
