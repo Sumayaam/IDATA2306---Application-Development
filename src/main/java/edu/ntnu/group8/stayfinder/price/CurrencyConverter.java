@@ -1,31 +1,38 @@
 package edu.ntnu.group8.stayfinder.price;
 
-/**
- * CurrencyConverter class fetches real-time exchange rates from an API and converts currencies.
- *
- * Supported currencies: USD, EUR, NOK, GBP, SGD.
- */
 import java.io.BufferedReader;
 import java.io.InputStreamReader;
 import java.net.HttpURLConnection;
+import java.net.URI;
 import java.net.URL;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 import org.json.JSONObject;
 
+/**
+ * CurrencyConverter class fetches real-time exchange rates from an API and converts currencies.
+ *
+ * <p>Supported currencies: USD, EUR, NOK, GBP, SGD.</p>
+ */
 public class CurrencyConverter {
+    private static final Logger LOGGER = Logger.getLogger(CurrencyConverter.class.getName());
 
     /**
      * Converts a given amount from one currency to another using real-time exchange rates.
      *
      * @param amount The amount to be converted.
-     * @param from The currency code of the original currency (USD, EUR, NOK, GBP, SGD).
-     * @param to The currency code of the target currency (USD, EUR, NOK, GBP, SGD).
-     * @return The converted amount in the target currency.
+     * @param from The currency code of the original currency (e.g., USD, EUR, NOK, GBP, SGD).
+     * @param to The currency code of the target currency (e.g., USD, EUR, NOK, GBP, SGD).
+     * @return The converted amount in the target currency, or 0 if an error occurs.
      */
     public static double convertCurrency(double amount, String from, String to) {
         try {
-            // Get exchange rates from API
-            String urlString = "https://api.exchangerate-api.com/v4/latest/" + from;
-            URL url = new URL(urlString);
+            // Construct API URL
+            String urlString = String.format("https://api.exchangerate-api.com/v4/latest/%s", from);
+            URI uri = URI.create(urlString);
+            URL url = uri.toURL();
+
+            // Open connection
             HttpURLConnection conn = (HttpURLConnection) url.openConnection();
             conn.setRequestMethod("GET");
 
@@ -38,22 +45,22 @@ public class CurrencyConverter {
             }
             reader.close();
 
-            // Convert JSON response into a Java object
+            // Parse JSON response
             JSONObject json = new JSONObject(response.toString());
             double rate = json.getJSONObject("rates").getDouble(to);
 
             // Convert amount
             return amount * rate;
         } catch (Exception e) {
-            e.printStackTrace();
+            LOGGER.log(Level.SEVERE, "Error occurred during currency conversion", e);
             return 0;
         }
     }
 
     /**
-     * Main method to test the currency conversion.
+     * Main method to test the currency conversion functionality.
      *
-     * @param args Command line arguments (not used).
+     * @param args Command-line arguments (not used).
      */
     public static void main(String[] args) {
         double usdAmount = 100;  // Amount in USD
