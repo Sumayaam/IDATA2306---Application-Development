@@ -27,9 +27,7 @@
 
 
 ### Review
-- We were able to successfully create a use case diagram. 
-- We were able to design an initial database schema.
-- we were able to set up an empty java project using spring framework.
+We successfully created a use case diagram to outline system interactions. We also designed an initial database schema, ensuring the structure aligns with project needs. Additionally, we set up an empty Java project using the Spring framework, providing a solid foundation for development.
 
 ### Retrospective
 Overall, the sprint went smoothly, and most tasks were completed efficiently.
@@ -45,6 +43,15 @@ Through discussions and collaboration, we resolved these challenges and aligned 
 - Set up database connection and configuration (On sever and UI on Datagrip)
 
 ### Review
-
+We have created the entity classes, setting a solid foundation for our data structure. The libraries were chosen early, ensuring smooth development.
+Basic CRUD operations for the database are implemented and working well, with edge cases and validation issues resolved.
+We also set up basic REST API endpoints, following best practices for easy expansion and clear error handling.
 
 ### Retrospective
+In terms of progress, we’ve made great strides. The groundwork for our database structure, CRUD functionality, and API endpoints is in place, and the system is functional with basic capabilities. The biggest successes so far have been the consistency of our design, the smooth implementation of core operations, and the clear structure of our API.
+However, there are still challenges and areas for improvement.
+
+## Sprint 3
+- Connect the database to the project
+- Integrate the database through repository classes
+- Decide on how hotel rooms will be defined as booked or available (e.g. when to show a room as booked) (implementation is backend, design-part is frontend)
