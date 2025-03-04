@@ -22,9 +22,10 @@ public class HotelAmenity {
   @JoinColumn(name = "hotel_id")
     private Hotel hotel;
 
+
     @ManyToOne
     @MapsId("amenityId")
-    @JoinColumn(name = "amenity_id")
+    @JoinColumn(name= "amenity_id")
     private Amenity amenity;
 
   /**
@@ -37,7 +38,7 @@ public class HotelAmenity {
     public HotelAmenity(Hotel hotel, Amenity amenity) {
         this.hotel = hotel;
         this.amenity = amenity;
-        this.id = new HotelAmenityKey(hotel.getId(), amenity.getAmenityId());
+        this.id = new HotelAmenityKey(hotel.getId(), amenity.getId());
     }
 
     public HotelAmenityKey getId() {
