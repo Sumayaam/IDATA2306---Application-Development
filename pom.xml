@@ -56,6 +56,13 @@
             <version>8.3.0</version>
         </dependency>
 
+        <!-- JSON Library -->
+        <dependency>
+            <groupId>org.json</groupId>
+            <artifactId>json</artifactId>
+            <version>20220320</version>
+        </dependency>
+
     </dependencies>
 
     <build>
