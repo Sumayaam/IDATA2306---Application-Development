@@ -1,8 +1,6 @@
 package edu.ntnu.group8.stayfinder.entity;
 
-import edu.ntnu.group8.stayfinder.CompositeKey.RoomAmenityKey;
-import edu.ntnu.group8.stayfinder.entity.Amenity;
-import edu.ntnu.group8.stayfinder.entity.Room;
+import edu.ntnu.group8.stayfinder.compositeKey.RoomAmenityKey;
 import jakarta.persistence.*;
 
 
