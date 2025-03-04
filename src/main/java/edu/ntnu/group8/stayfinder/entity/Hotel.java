@@ -1,39 +1,53 @@
 package edu.ntnu.group8.stayfinder.entity;
 
+import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.persistence.*;
 
 /**
  * Class to represent a hotel.
  */
 @Entity
+@Schema(description = "Represents a hotel listed on StayFinder")
 @Table(name = "hotels")
 public class Hotel {
 
   @Id
   @GeneratedValue(strategy = GenerationType.IDENTITY)
+  @Schema(description = "Unique ID")
   @Column(name = "hotel_id")
   private int id;
 
+  @Schema(description = "Name of the hotel", example = "Grand Hotel")
   @Column(name = "name", nullable = false)
   private String name;
 
+  @Schema(description = "Year the hotel was established", example = "1890")
   @Column(name = "established_year")
   private int establishedYear;
 
+  @Schema(description = "City where the hotel is located", example = "Oslo")
   @Column(name = "city", length = 100)
   private String city;
 
+  @Schema(description = "Country where the hotel is located", example = "Norway")
   @Column(name = "country")
   private String country;
 
+  @Schema(description = "Type of location", example = "Urban")
   @Column(name = "location_type")
   private String locationType;
 
+  @Schema(description = "Folder path to photos of the hotel")
   @Column(name = "photo_folder_path")
   private String photoFolderPath;
 
+  @Schema(description = "Description of the hotel")
   @Column(name = "description", columnDefinition = "TEXT")
   private String description;
+
+  @Schema(description = "Rating of the hotel in number of stars", example = "4")
+  @Column(name = "stars")
+  private int stars;
 
   /**
    * Default constructor
@@ -41,17 +55,19 @@ public class Hotel {
   public Hotel() {}
 
   /**
-   * Constructs a new Hotel object.
+   * Constructs a new Hotel object. ID is generated automatically.
    *
    * @param name Hotel name
    * @param establishedYear Year the hotel was established
    * @param city City where the hotel is located
    * @param country Country where the hotel is located
    * @param locationType Type of location (e.g. city, beach, mountain)
-   * @param photoFolderPath edu.ntnu.group8.stayfinder.entity.Folder path to photos of the hotel
+   * @param photoFolderPath Folder path to photos of the hotel
    * @param description Description of the hotel
+   * @param stars Rating of the hotel in number of stars (1-5)
    */
-  public Hotel(String name, int establishedYear, String city, String country, String locationType, String photoFolderPath, String description) {
+  public Hotel(String name, int establishedYear, String city, String country,
+               String locationType, String photoFolderPath, String description, int stars) {
     this.name = name;
     this.establishedYear = establishedYear;
     this.city = city;
@@ -59,6 +75,7 @@ public class Hotel {
     this.locationType = locationType;
     this.photoFolderPath = photoFolderPath;
     this.description = description;
+    this.setStars(stars);
   }
 
   /**
@@ -68,12 +85,12 @@ public class Hotel {
    */
   public int getId() { return id; }
 
-    /**
-     * Sets the hotel ID.
-     *
-     * @param id hotel ID
-     */
-    public void setId(int id) { this.id = id; }
+  /**
+   * Sets the hotel ID.
+   *
+   * @param id hotel ID
+   */
+  public void setId(int id) { this.id = id; }
 
   /**
    * Gets the hotel name.
@@ -172,4 +189,25 @@ public class Hotel {
    * @param description description of the hotel
    */
   public void setDescription(String description) { this.description = description; }
+
+  /**
+   * Gets the rating of the hotel in number of stars.
+   *
+   * @return rating of the hotel in number of stars.
+   */
+  public int getStars() { return stars; }
+
+  /**
+   * Sets the rating of the hotel in number of stars.
+   *
+   * @param stars rating of the hotel in number of stars.
+   *             Must be a whole number between 1 and 5 (including).
+   */
+  public void setStars(int stars) {
+    if (stars < 1 || stars > 5) {
+      throw new IllegalArgumentException(
+        "Stars must be a whole number between 1 and 5 (including).");
+    }
+    this.stars = stars;
+  }
 }
