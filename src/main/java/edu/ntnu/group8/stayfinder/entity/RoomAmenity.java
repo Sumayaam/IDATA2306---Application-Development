@@ -1,4 +1,3 @@
-
 package edu.ntnu.group8.stayfinder.entity;
 
 import edu.ntnu.group8.stayfinder.CompositeKey.RoomAmenityKey;
@@ -13,6 +12,7 @@ import jakarta.persistence.*;
 public class RoomAmenity {
 
   @EmbeddedId
+  @GeneratedValue(strategy = GenerationType.IDENTITY)
   private RoomAmenityKey id;
 
   @ManyToOne
