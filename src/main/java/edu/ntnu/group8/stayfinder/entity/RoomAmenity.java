@@ -1,8 +1,6 @@
 package edu.ntnu.group8.stayfinder.entity;
 
-import edu.ntnu.group8.stayfinder.CompositeKey.RoomAmenityKey;
-import edu.ntnu.group8.stayfinder.entity.Amenity;
-import edu.ntnu.group8.stayfinder.entity.Room;
+import edu.ntnu.group8.stayfinder.compositeKey.RoomAmenityKey;
 import jakarta.persistence.*;
 
 
@@ -28,7 +26,7 @@ public class RoomAmenity {
   public RoomAmenity() {}
 
   public RoomAmenity(Room room, Amenity amenity) {
-    this.id = new RoomAmenityKey(room.getId(), amenity.getAmenityId());
+    this.id = new RoomAmenityKey(room.getId(), amenity.getId());
     this.room = room;
     this.amenity = amenity;
   }

@@ -1,4 +1,4 @@
-package edu.ntnu.group8.stayfinder.CompositeKey;
+package edu.ntnu.group8.stayfinder.compositeKey;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Embeddable;

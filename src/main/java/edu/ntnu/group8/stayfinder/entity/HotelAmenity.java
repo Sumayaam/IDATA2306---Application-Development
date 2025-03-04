@@ -1,11 +1,10 @@
 package edu.ntnu.group8.stayfinder.entity;
 
-import edu.ntnu.group8.stayfinder.CompositeKey.HotelAmenityKey;
+import edu.ntnu.group8.stayfinder.compositeKey.HotelAmenityKey;
 import jakarta.persistence.EmbeddedId;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.MapsId;
@@ -22,9 +21,10 @@ public class HotelAmenity {
   @JoinColumn(name = "hotel_id")
     private Hotel hotel;
 
+
     @ManyToOne
     @MapsId("amenityId")
-    @JoinColumn(name = "amenity_id")
+    @JoinColumn(name= "amenity_id")
     private Amenity amenity;
 
   /**
@@ -37,7 +37,7 @@ public class HotelAmenity {
     public HotelAmenity(Hotel hotel, Amenity amenity) {
         this.hotel = hotel;
         this.amenity = amenity;
-        this.id = new HotelAmenityKey(hotel.getId(), amenity.getAmenityId());
+        this.id = new HotelAmenityKey(hotel.getId(), amenity.getId());
     }
 
     public HotelAmenityKey getId() {

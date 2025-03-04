@@ -45,7 +45,7 @@ public class Amenity {
    *
    * @return Amenity ID.
    */
-  public int getAmenityId() {
+  public int getId() {
     return amenityId;
   }
 
@@ -54,7 +54,7 @@ public class Amenity {
    *
    * @param amenityId Amenity ID.
    */
-  public void setAmenityId(int amenityId) {
+  public void setId(int amenityId) {
     this.amenityId = amenityId;
   }
 
