@@ -7,6 +7,7 @@ import jakarta.persistence.*;
  */
 @Entity
 @Table(name = "hotels")
+
 public class Hotel {
 
   @Id
