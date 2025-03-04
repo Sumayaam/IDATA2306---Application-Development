@@ -9,6 +9,7 @@ import jakarta.persistence.*;
 @Entity
 @Schema(description = "Represents a hotel listed on StayFinder")
 @Table(name = "hotels")
+
 public class Hotel {
 
   @Id
