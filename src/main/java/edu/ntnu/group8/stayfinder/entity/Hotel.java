@@ -2,6 +2,7 @@ package edu.ntnu.group8.stayfinder.entity;
 
 import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.persistence.*;
+import java.util.Set;
 
 /**
  * Class to represent a hotel.
@@ -49,6 +50,17 @@ public class Hotel {
   @Schema(description = "Rating of the hotel in number of stars", example = "4")
   @Column(name = "stars")
   private int stars;
+
+  @ManyToMany
+  @JoinTable(
+    name = "hotel_amenity",
+    joinColumns = @JoinColumn(name = "hotel_id"),
+    inverseJoinColumns = @JoinColumn(name = "amenity_id")
+  )
+  private Set<Amenity> amenities;
+
+
+
 
   /**
    * Default constructor
