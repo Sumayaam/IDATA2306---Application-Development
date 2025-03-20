@@ -31,15 +31,6 @@ public class RoomController {
   }
 
   // TODO: Implement the methods for the RoomController here!
-
-  /**
-   * Get all rooms.
-   *
-   * @return List of all rooms
-   */
-  @GetMapping
-  public List<Room> getAllRooms() {
-    logger.info("Getting all rooms");
-    return roomService.getAllRooms();
-  }
 }
+
+
