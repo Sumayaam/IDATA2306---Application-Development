@@ -3,6 +3,7 @@ package edu.ntnu.group8.stayfinder.entity;
 
 
 import jakarta.persistence.*;
+import java.util.Set;
 
 /**
  * Class to represent a room.
@@ -30,6 +31,15 @@ public class Room {
 
   @Column(name = "availability_status")
   private boolean availabilityStatus;
+
+  @ManyToMany
+  @JoinTable(
+    name = "room_amenity",
+    joinColumns = @JoinColumn(name = "room_id"),
+    inverseJoinColumns = @JoinColumn(name = "amenity_id")
+  )
+  private Set<Amenity> amenities;
+
 
 
   /**

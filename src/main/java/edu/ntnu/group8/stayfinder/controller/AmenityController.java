@@ -61,7 +61,7 @@ public class AmenityController {
   public ResponseEntity<Amenity> updateAmenity(@PathVariable Integer id, @RequestBody Amenity amenity) {
     Optional<Amenity> existingAmenity = amenityService.findAmenityById(id);
     if (existingAmenity.isPresent()) {
-      amenity.setAmenityId(id); // Ensure the ID is set for the update
+      amenity.setId(id); // Ensure the ID is set for the update
       Amenity updatedAmenity = amenityService.saveAmenity(amenity);
       return new ResponseEntity<>(updatedAmenity, HttpStatus.OK);
     } else {

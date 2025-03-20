@@ -3,10 +3,14 @@ package edu.ntnu.group8.stayfinder.entity;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.ManyToMany;
+import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
+import java.util.Set;
 
 /**
  * Class to represent an amenity.
@@ -24,7 +28,13 @@ public class Amenity {
   private String amenityName;
 
   @Column(name = "amenity_description", columnDefinition = "TEXT")
-  private String amenityDescription; //to be added at about hotel
+  private String amenityDescription;
+
+  @ManyToMany(mappedBy = "amenities")
+  private Set<Hotel> hotels;
+
+  @ManyToMany(mappedBy = "amenities")
+  private Set<Room> rooms;
 
   /**
    * Default constructor.
@@ -45,7 +55,7 @@ public class Amenity {
    *
    * @return Amenity ID.
    */
-  public int getAmenityId() {
+  public int getId() {
     return amenityId;
   }
 
@@ -54,7 +64,7 @@ public class Amenity {
    *
    * @param amenityId Amenity ID.
    */
-  public void setAmenityId(int amenityId) {
+  public void setId(int amenityId) {
     this.amenityId = amenityId;
   }
 

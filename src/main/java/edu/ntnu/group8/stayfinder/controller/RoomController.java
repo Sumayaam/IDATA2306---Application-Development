@@ -4,6 +4,8 @@ import edu.ntnu.group8.stayfinder.entity.Hotel;
 import edu.ntnu.group8.stayfinder.entity.Room;
 import edu.ntnu.group8.stayfinder.entity.RoomType;
 import edu.ntnu.group8.stayfinder.service.RoomService;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -19,6 +21,7 @@ public class RoomController {
   @Autowired
   private RoomService roomService;
 
+  private static final Logger logger = LoggerFactory.getLogger(RoomController.class);
   /**
    * Get all rooms.
    *
@@ -26,6 +29,7 @@ public class RoomController {
    */
   @GetMapping
   public List<Room> getAllRooms() {
+    logger.info("Getting all rooms");
     return roomService.getAllRooms();
   }
 
