@@ -8,6 +8,7 @@ import java.time.LocalTime;
  */
 
 @Entity
+@Table (name = "folders")
 public class Folder {
 
   @Id

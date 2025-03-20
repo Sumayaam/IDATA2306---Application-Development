@@ -3,35 +3,17 @@ package edu.ntnu.group8.stayfinder.repository;
 import edu.ntnu.group8.stayfinder.entity.Hotel;
 import java.util.List;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
 import org.springframework.stereotype.Repository;
 
 @Repository
 public interface HotelRepository extends JpaRepository<Hotel, Integer> {
 
-  /**
-   * Find hotels by city.
-   *
-   * @param city City to search for
-   * @return List of hotels in the given city
-   */
-  List<Hotel> findByCity(String city);
+  // TODO: Add custom queries here
 
-  /**
-   * Find hotel established after a certain year.
-   *
-   * @param year Year to search for
-   * @return List of hotels established after the given year
-   */
-  List<Hotel> findByEstablishedYearGreaterThan(int year);
-
-  /**
-   * Find hotels whose name contains a substring.
-   *
-   * @param name Substring to search for
-   * @return List of hotels whose name contains the given substring
-   */
-  List<Hotel> findByNameContaining(String name);
-
-
-  // TODO: Add more query methods here
+  @Query("SELECT h.id, h.name, AVG(rwp.price) FROM Hotel h " +
+    "JOIN Room r ON h.id = r.hotel.id " +  // Join hotel with room using hotel_id
+    "JOIN Room_Website_Pricing rwp ON r.id = rwp.room.id " +  // Join room with room_website_price using room_id
+    "GROUP BY h.id, h.name")
+  List<Object[]> findAveragePricePerHotel();
 }

@@ -9,9 +9,10 @@ import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.MapsId;
+import jakarta.persistence.Table;
 
 @Entity
-
+@Table(name = "hotel_amenities")
 public class HotelAmenity {
   @EmbeddedId
   @GeneratedValue(strategy = GenerationType.IDENTITY)
