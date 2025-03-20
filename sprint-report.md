@@ -55,3 +55,16 @@ However, there are still challenges and areas for improvement.
 - Connect the database to the project
 - Integrate the database through repository classes
 - Decide on how hotel rooms will be defined as booked or available (e.g. when to show a room as booked) (implementation is backend, design-part is frontend)
+
+### Review
+We partially worked on connecting the database to the project but didn’t fully implement it yet. The integration of the database through repository classes was also started but not completed during this sprint. Additionally, we didn’t fully finalize the logic for when a hotel room is shown as booked or available.
+
+### Retrospective
+We didn’t accomplish everything we had planned for Sprint 3. Our focus shifted more toward frontend development, so progress on backend tasks was slower than expected. In the next sprint, the group plans to allocate more time to backend work and ensure a more balanced effort between frontend and backend development.
+
+## Sprint 4
+- Connect the database to the project
+- Integrate the database through repository classes
+- Create more custom currency for the database.
+- Add data to database 
+- Test out postman 
