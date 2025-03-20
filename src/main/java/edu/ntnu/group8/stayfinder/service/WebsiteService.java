@@ -11,8 +11,17 @@ import java.util.Optional;
 @Service
 public class WebsiteService {
 
-  @Autowired
   private WebsiteRepository websiteRepository;
+
+  /**
+   * Constructor for WebsiteService.
+   *
+   * @param websiteRepository The repository for websites.
+   */
+  @Autowired
+  public WebsiteService(WebsiteRepository websiteRepository) {
+    this.websiteRepository = websiteRepository;
+  }
 
   /**
    * Get all websites.
@@ -23,62 +32,4 @@ public class WebsiteService {
     return websiteRepository.findAll();
   }
 
-  /**
-   * Get a website by its ID.
-   *
-   * @param websiteId Website ID to search for.
-   * @return Optional containing the website if found, otherwise empty.
-   */
-  public Optional<Website> getWebsiteById(int websiteId) {
-    return websiteRepository.findById(websiteId);
-  }
-
-  /**
-   * Find websites by name.
-   *
-   * @param websiteName Website name to search for.
-   * @return List of websites matching the name.
-   */
-  public List<Website> getWebsitesByName(String websiteName) {
-    return websiteRepository.findByWebsiteName(websiteName);
-  }
-
-  /**
-   * Find websites by URL.
-   *
-   * @param websiteUrl Website URL to search for.
-   * @return List of websites matching the URL.
-   */
-  public List<Website> getWebsitesByUrl(String websiteUrl) {
-    return websiteRepository.findByWebsiteUrl(websiteUrl);
-  }
-
-  /**
-   * Find websites by description.
-   *
-   * @param websiteDescription Website description to search for.
-   * @return List of websites matching the description.
-   */
-  public List<Website> getWebsitesByDescription(String websiteDescription) {
-    return websiteRepository.findByWebsiteDescription(websiteDescription);
-  }
-
-  /**
-   * Save or update a website.
-   *
-   * @param website Website object to save or update.
-   * @return Saved or updated website object.
-   */
-  public Website saveWebsite(Website website) {
-    return websiteRepository.save(website);
-  }
-
-  /**
-   * Delete a website by its ID.
-   *
-   * @param websiteId Website ID to delete.
-   */
-  public void deleteWebsite(int websiteId) {
-    websiteRepository.deleteById(websiteId);
-  }
 }

@@ -65,7 +65,7 @@ public class Website {
    *
    * @return The website's unique ID.
    */
-  public int getWebsiteId() {
+  public int getId() {
     return websiteId;
   }
 

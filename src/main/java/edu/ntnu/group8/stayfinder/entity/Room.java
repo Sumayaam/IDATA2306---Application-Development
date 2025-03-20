@@ -1,7 +1,5 @@
 package edu.ntnu.group8.stayfinder.entity;
 
-
-
 import jakarta.persistence.*;
 import java.util.Set;
 
@@ -10,7 +8,6 @@ import java.util.Set;
  */
 
 @Entity
-
 @Table(name = "rooms")
 public class Room {
   @Id
@@ -24,7 +21,7 @@ public class Room {
 
   @ManyToOne
   @JoinColumn(name = "type_id", nullable = false) //foreign key
-    private RoomType roomType;
+  private RoomType roomType;
 
   @Column(name = "room_number")
   private int roomNumber;
@@ -34,7 +31,7 @@ public class Room {
 
   @ManyToMany
   @JoinTable(
-    name = "room_amenity",
+    name = "room_amenities",
     joinColumns = @JoinColumn(name = "room_id"),
     inverseJoinColumns = @JoinColumn(name = "amenity_id")
   )
@@ -43,11 +40,9 @@ public class Room {
 
 
   /**
-   * Constructs a new Room object.
+   * Default constructor
    */
-
-  public Room() {
-  }
+  public Room() {}
 
   /**
    * Constructs a new Room object.
@@ -56,7 +51,6 @@ public class Room {
    * @param roomNumber         Room number
    * @param availabilityStatus Availability status
    */
-
   public Room(Hotel hotel,RoomType roomtype, int roomNumber, boolean availabilityStatus) {
     this.hotel = hotel;
     this.roomType = roomtype;
@@ -81,6 +75,7 @@ public class Room {
   public void setId(int id) {
     this.id = id;
   }
+
   /**
    * Gets the hotel associated with the room.
    *

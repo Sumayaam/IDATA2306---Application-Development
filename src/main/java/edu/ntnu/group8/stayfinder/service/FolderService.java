@@ -14,9 +14,13 @@ import java.util.Optional;
  */
 @Service
 public class FolderService {
-
   private final FolderRepository folderRepository;
 
+  /**
+   * Constructor for FolderService.
+   *
+   * @param folderRepository The repository for folders
+   */
   @Autowired
   public FolderService(FolderRepository folderRepository) {
     this.folderRepository = folderRepository;
@@ -32,16 +36,6 @@ public class FolderService {
   public Folder createFolder(String name, LocalTime createdAt) {
     Folder folder = new Folder(name, createdAt);
     return folderRepository.save(folder);
-  }
-
-  /**
-   * Find a folder by its ID.
-   *
-   * @param id the ID of the folder
-   * @return an Optional containing the found folder or empty if not found
-   */
-  public Optional<Folder> getFolderById(int id) {
-    return folderRepository.findById(id);
   }
 
   /**
@@ -64,31 +58,4 @@ public class FolderService {
     return folderRepository.findByCreatedAt(createdAt);
   }
 
-  /**
-   * Update an existing folder.
-   *
-   * @param id the ID of the folder to update
-   * @param name the new name of the folder
-   * @param createdAt the new creation time
-   * @return the updated folder, or an empty Optional if not found
-   */
-  public Optional<Folder> updateFolder(int id, String name, LocalTime createdAt) {
-    Optional<Folder> folderOptional = folderRepository.findById(id);
-    if (folderOptional.isPresent()) {
-      Folder folder = folderOptional.get();
-      folder.setName(name);
-      folder.setCreatedAt(createdAt);
-      return Optional.of(folderRepository.save(folder));
-    }
-    return Optional.empty();
-  }
-
-  /**
-   * Delete a folder by its ID.
-   *
-   * @param id the ID of the folder to delete
-   */
-  public void deleteFolder(int id) {
-    folderRepository.deleteById(id);
-  }
 }

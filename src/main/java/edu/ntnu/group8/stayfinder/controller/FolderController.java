@@ -15,38 +15,16 @@ public class FolderController {
 
   private final FolderService folderService;
 
+  /**
+   * Constructor for the FolderController
+   *
+   * @param folderService the service class for managing Folder entities
+   */
   @Autowired
   public FolderController(FolderService folderService) {
     this.folderService = folderService;
   }
 
-  @PostMapping
-  public Folder createFolder(@RequestParam String name, @RequestParam String createdAt) {
-    LocalTime createdTime = LocalTime.parse(createdAt);
-    return folderService.createFolder(name, createdTime);
-  }
+  // TODO: Implement the methods for the FolderController here!
 
-  @GetMapping("/{id}")
-  public Optional<Folder> getFolderById(@PathVariable int id) {
-    return folderService.getFolderById(id);
-  }
-
-  @GetMapping("/search")
-  public List<Folder> getFoldersByName(@RequestParam String name) {
-    return folderService.getFoldersByName(name);
-  }
-
-  @PutMapping("/{id}")
-  public Optional<Folder> updateFolder(
-      @PathVariable int id,
-      @RequestParam String name,
-      @RequestParam String createdAt) {
-    LocalTime createdTime = LocalTime.parse(createdAt);
-    return folderService.updateFolder(id, name, createdTime);
-  }
-
-  @DeleteMapping("/{id}")
-  public void deleteFolder(@PathVariable int id) {
-    folderService.deleteFolder(id);
-  }
 }

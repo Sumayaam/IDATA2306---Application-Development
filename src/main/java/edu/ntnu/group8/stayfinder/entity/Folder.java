@@ -13,14 +13,16 @@ public class Folder {
 
   @Id
   @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "folder_id")
-    private int id;
-  //Todo:Add user_id as foreign key when creating user class
-    @Column(name = "folder_name")
-    private String name;
+  @Column(name = "folder_id")
+  private int id;
 
-    @Column(name = "created_at")
-    private LocalTime createdAt;
+  @Column(name = "folder_name")
+  private String name;
+
+  @Column(name = "created_at")
+  private LocalTime createdAt;
+
+  //TODO: Add user_id as foreign key when creating user class
 
 
   /**
@@ -28,6 +30,13 @@ public class Folder {
    */
     public Folder() {
     }
+
+    /**
+     * Constructs a new Folder object.
+     *
+     * @param name the name of the folder
+     * @param createdAt the timestamp when the folder was created
+     */
     public Folder(String name, LocalTime createdAt) {
         this.name = name;
         this.createdAt = createdAt;

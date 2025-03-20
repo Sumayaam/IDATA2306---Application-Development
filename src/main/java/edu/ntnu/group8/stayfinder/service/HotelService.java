@@ -9,8 +9,18 @@ import java.util.List;
 
 @Service
 public class HotelService {
-  @Autowired
+
   private HotelRepository hotelRepository;
+
+  /**
+   * Constructor for HotelService.
+   *
+   * @param hotelRepository The repository for hotels.
+   */
+  @Autowired
+  public HotelService(HotelRepository hotelRepository) {
+    this.hotelRepository = hotelRepository;
+  }
 
   /**
    * Get all hotels.

@@ -1,14 +1,17 @@
 package edu.ntnu.group8.stayfinder.entity;
 
 import jakarta.persistence.Column;
+import jakarta.persistence.EmbeddedId;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
+import jakarta.persistence.MapsId;
 import jakarta.persistence.Table;
 import java.util.Objects;
+import edu.ntnu.group8.stayfinder.entity.RoomWebsitePricingId;
 
 /**
  * Represents the pricing information of a room on a specific website.
@@ -19,48 +22,34 @@ import java.util.Objects;
 public class RoomWebsitePricing {
 
   /**
-   * Unique identifier for the RoomWebsitePricing record.
+   * Composite primary key for RoomWebsitePricing.
    */
-  @Id
-  @GeneratedValue(strategy = GenerationType.IDENTITY)
-  @Column(name = "id")
-  private int id;
+  @EmbeddedId
+  private RoomWebsitePricingId id;
 
-  /**
-   * The website where the room pricing is listed.
-   */
   @ManyToOne
+  @MapsId("websiteId")  // Links to websiteId in RoomWebsitePricingId
   @JoinColumn(name = "website_id", nullable = false)
   private Website website;
 
-  /**
-   * The room associated with the pricing.
-   */
   @ManyToOne
+  @MapsId("roomId")  // Links to roomId in RoomWebsitePricingId
   @JoinColumn(name = "room_id", nullable = false)
   private Room room;
 
-  /**
-   * The price of the room.
-   */
   @Column(name = "price")
   private double price;
 
-  /**
-   * The currency in which the price is stated.
-   */
   @Column(name = "currency")
   private String currency;
 
   /**
    * Default constructor for RoomWebsitePricing.
-   * Initializes an empty object.
    */
   public RoomWebsitePricing() {}
 
   /**
    * Parameterized constructor for RoomWebsitePricing.
-   * Initializes the object with specific website, room, price, and currency.
    *
    * @param website The website where the room pricing is listed.
    * @param room The room associated with the pricing.
@@ -70,6 +59,7 @@ public class RoomWebsitePricing {
   public RoomWebsitePricing(Website website, Room room, double price, String currency) {
     this.website = website;
     this.room = room;
+    this.id = new RoomWebsitePricingId(website.getId(), room.getId()); // Initialize composite key
     this.price = price;
     this.currency = currency;
   }
@@ -79,7 +69,7 @@ public class RoomWebsitePricing {
    *
    * @return the id of the RoomWebsitePricing object.
    */
-  public int getId() {
+  public RoomWebsitePricingId getId() {
     return id;
   }
 
@@ -124,7 +114,7 @@ public class RoomWebsitePricing {
    *
    * @param id the id to set.
    */
-  public void setId(int id) {
+  public void setId(RoomWebsitePricingId id) {
     this.id = id;
   }
 
@@ -190,17 +180,5 @@ public class RoomWebsitePricing {
     return Objects.hash(id);
   }
 
-  /**
-   * Provides a string representation of the RoomWebsitePricing object.
-   * This is helpful for logging and debugging.
-   *
-   * @return a string representing the RoomWebsitePricing object.
-   */
-  @Override
-  public String toString() {
-    return String.format("RoomWebsitePricing{id=%d, website=%s, room=%s, price=%.2f, currency='%s'}",
-        id, website != null ? website.getWebsiteName() : "null", room != null ? room.getRoomNumber()
-            : "null", price, currency);
-  }
 
 }

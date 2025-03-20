@@ -53,14 +53,11 @@ public class Hotel {
 
   @ManyToMany
   @JoinTable(
-    name = "hotel_amenity",
+    name = "hotel_amenities",
     joinColumns = @JoinColumn(name = "hotel_id"),
     inverseJoinColumns = @JoinColumn(name = "amenity_id")
   )
   private Set<Amenity> amenities;
-
-
-
 
   /**
    * Default constructor

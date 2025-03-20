@@ -18,8 +18,6 @@ public class Favorite {
 
   @OneToOne
   @JoinColumn(name = "hotel_id", nullable = false)
-  //foreign key //Todo: Check if relationship is correct
-
   private Hotel hotel;
 
   @Column(name = "favorited_at")
@@ -37,8 +35,6 @@ public class Favorite {
     this.folder = folder;
     this.hotel = hotel;
     this.favoritedAt = favoritedAt;
-
-
   }
 
   /**
@@ -103,6 +99,5 @@ public class Favorite {
   public int getId() {
     return id;
   }
- // test
 
 }

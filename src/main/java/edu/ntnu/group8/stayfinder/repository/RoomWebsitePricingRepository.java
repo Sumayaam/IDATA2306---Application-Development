@@ -15,7 +15,7 @@ public interface RoomWebsitePricingRepository extends JpaRepository<RoomWebsiteP
    * @param websiteId ID of the website to search for.
    * @return List of RoomWebsitePricing for the specified website.
    */
-  List<RoomWebsitePricing> findByWebsiteId(int websiteId);
+  List<RoomWebsitePricing> findById(int websiteId);
 
   /**
    * Find RoomWebsitePricing by room.

@@ -16,8 +16,19 @@ import java.util.List;
 @RequestMapping("/api/hotels")
 public class HotelController {
 
-  @Autowired
   private HotelService hotelService;
+
+  /**
+   * Constructor for the HotelController
+   *
+   * @param hotelService the service class for managing Hotel entities
+   */
+  @Autowired
+  public HotelController(HotelService hotelService) {
+    this.hotelService = hotelService;
+  }
+
+  // TODO: Implement the methods for the HotelController here!
 
   /**
    * Get all hotels.
