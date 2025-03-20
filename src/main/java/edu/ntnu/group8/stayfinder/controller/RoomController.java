@@ -18,7 +18,6 @@ import java.util.Optional;
 @RequestMapping("/api/rooms")
 public class RoomController {
   private RoomService roomService;
-  private static final Logger logger = LoggerFactory.getLogger(RoomController.class);
 
   /**
    * Constructor for the RoomController.
@@ -32,14 +31,4 @@ public class RoomController {
 
   // TODO: Implement the methods for the RoomController here!
 
-  /**
-   * Get all rooms.
-   *
-   * @return List of all rooms
-   */
-  @GetMapping
-  public List<Room> getAllRooms() {
-    logger.info("Getting all rooms");
-    return roomService.getAllRooms();
-  }
 }
