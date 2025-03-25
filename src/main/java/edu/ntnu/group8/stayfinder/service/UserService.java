@@ -2,6 +2,7 @@ package edu.ntnu.group8.stayfinder.service;
 
 import edu.ntnu.group8.stayfinder.entity.User;
 import edu.ntnu.group8.stayfinder.repository.UserRepository;
+import edu.ntnu.group8.stayfinder.security.AccessUserDetails;
 import java.io.IOException;
 import java.util.Optional;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -35,7 +36,7 @@ public class UserService implements UserDetailsService {
   public UserDetails loadUserByUsername(String email) throws UsernameNotFoundException {
     Optional<User> user = userRepository.findByEmail(email);
     if (user.isPresent()) {
-      return new security.AccessUserDetails(user.get());
+      return new AccessUserDetails(user.get());
     } else {
       throw new UsernameNotFoundException("User " + email + "not found");
     }

@@ -1,4 +1,4 @@
-package security;
+package edu.ntnu.group8.stayfinder.security;
 
 import edu.ntnu.group8.stayfinder.entity.User;
 import java.util.Collection;

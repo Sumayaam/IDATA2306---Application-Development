@@ -1,4 +1,4 @@
-package edu.ntnu.group8.stayfinder.authentication;
+package edu.ntnu.group8.stayfinder.security;
 
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.JwtException;
