@@ -40,7 +40,29 @@ public class User {
   /**
    * Default constructor.
    */
-  public User() {
+  public User() {}
+
+  /**
+   * Constructs a new User object.
+   *
+   * @param firstName First name of the user.
+   * @param lastName Last name of the user.
+   * @param email Email of the user.
+   * @param phoneNumber Phone number of the user.
+   * @param username Username of the user.
+   * @param password Password of the user.
+   * @param role Role of the user.
+   */
+  public User(String firstName, String lastName, String email,
+              String phoneNumber, String username, String password,
+              String role) {
+    this.firstName = firstName;
+    this.lastName = lastName;
+    this.email = email;
+    this.phoneNumber = phoneNumber;
+    this.username = username;
+    this.password = password;
+    this.role = role;
   }
 
 
