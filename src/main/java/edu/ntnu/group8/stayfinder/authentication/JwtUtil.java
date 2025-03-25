@@ -1,10 +1,13 @@
 package edu.ntnu.group8.stayfinder.authentication;
 
 import io.jsonwebtoken.Claims;
+import io.jsonwebtoken.JwtException;
 import io.jsonwebtoken.Jwts;
-import io.jsonwebtoken.SignatureAlgorithm;
-import io.jsonwebtoken.security.Keys;
+import java.nio.charset.StandardCharsets;
+import java.util.function.Function;
+import javax.crypto.spec.SecretKeySpec;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Component;
 
 import javax.crypto.SecretKey;
@@ -12,89 +15,76 @@ import java.util.Date;
 
 @Component
 public class JwtUtil {
-
   @Value("${jwt.secret}")
-  private String secret;
+  private String jwtSecretKey;
 
-  @Value("${jwt.expiration}")
-  private long expiration;
-
-  /**
-   * Get the key for signing the JWT.
-   *
-   * @return The signing key.
-   */
-  private SecretKey getSigningKey() {
-    return Keys.hmacShaKeyFor(secret.getBytes());
-  }
+  private static final String ROLE_KEY = "roles";
 
   /**
-   * Generate a JWT token.
+   * Generate a JWT token for an authenticated user.
    *
-   * @param username Username to generate token for.
-   * @param role Role of the user.
-   *
-   * @return The generated token.
+   * @param userDetails Object containing user details
+   * @return JWT token string
    */
-  public String generateToken(String username, String role) {
+
+  public String generateToken(UserDetails userDetails) {
+    final long timeNow = System.currentTimeMillis();
+    final long millisecondsInHour = 60 * 60 * 1000;
+    final long timeAfterOneHour = timeNow + millisecondsInHour;
+
     return Jwts.builder()
-      .setSubject(username)
-      .claim("role", role)
-      .setIssuedAt(new Date())
-      .setExpiration(new Date(System.currentTimeMillis() + expiration))
-      .signWith(getSigningKey(), SignatureAlgorithm.HS256)
+      .setSubject(userDetails.getUsername())
+      .claim(ROLE_KEY, userDetails.getAuthorities())
+      .setIssuedAt(new Date(timeNow))
+      .setExpiration(new Date(timeAfterOneHour))
+      .signWith(getSigningKey())
       .compact();
   }
 
-  /**
-   * Extract the claims from a JWT token.
-   *
-   * @param token The token to extract claims from.
-   *
-   * @return The claims extracted from the token.
-   */
-  public Claims extractClaims(String token) {
-    return Jwts.parserBuilder()
-      .setSigningKey(getSigningKey())
-      .build()
-      .parseClaimsJws(token)
-      .getBody();
+  private SecretKey getSigningKey() {
+    byte[] keyBytes = jwtSecretKey.getBytes(StandardCharsets.UTF_8);
+    return new SecretKeySpec(keyBytes, 0, keyBytes.length, "HmacSHA256");
   }
 
   /**
-   * Check if a token is valid.
+   * Find username from a JWT token.
    *
-   * @param token The token to check.
-   *
-   * @return True if the token is valid, false otherwise.
+   * @param token JWT token
+   * @return Username
    */
-  public boolean isTokenValid(String token) {
-    try {
-      return extractClaims(token).getExpiration().after(new Date());
-    } catch (Exception e) {
-      return false;
-    }
+  public String extractUsername(String token) throws JwtException {
+    return extractClaim(token, Claims::getSubject);
   }
 
   /**
-   * Extract the username from a token.
+   * Check if a token is valid for a given user.
    *
-   * @param token The token to extract the username from.
-   *
-   * @return The username extracted from the token.
+   * @param token       Token to validate
+   * @param userDetails Object containing user details
+   * @return True if the token matches the current user and is still valid
    */
-  public String extractUsername(String token) {
-    return extractClaims(token).getSubject();
+  public boolean validateToken(String token, UserDetails userDetails) throws JwtException {
+    final String username = extractUsername(token);
+    return userDetails != null
+      && username.equals(userDetails.getUsername())
+      && !isTokenExpired(token);
   }
 
-  /**
-   * Extract the role from a token.
-   *
-   * @param token The token to extract the role from.
-   *
-   * @return The role extracted from the token.
-   */
-  public String extractUserRole(String token) {
-    return extractClaims(token).get("role", String.class);
+
+  private Date extractExpiration(String token) {
+    return extractClaim(token, Claims::getExpiration);
+  }
+
+  private <T> T extractClaim(String token, Function<Claims, T> claimsResolver) {
+    final Claims claims = extractAllClaims(token);
+    return claimsResolver.apply(claims);
+  }
+
+  private Claims extractAllClaims(String token) {
+    return Jwts.parserBuilder().setSigningKey(getSigningKey()).build().parseClaimsJws(token).getBody();
+  }
+
+  private Boolean isTokenExpired(String token) {
+    return extractExpiration(token).before(new Date());
   }
 }
