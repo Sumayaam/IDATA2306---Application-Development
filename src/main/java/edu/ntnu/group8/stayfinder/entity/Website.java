@@ -12,34 +12,23 @@ import java.util.Set;
 @Table(name = "websites")
 public class Website {
 
-  /**
-   * Unique identifier for the website.
-   * This serves as the primary key for the website entity in the database.
-   */
   @Id
   @GeneratedValue(strategy = GenerationType.IDENTITY)
-  @Column(name = "website_id")
-  private int websiteId;
+  @Column(name = "site_id")
+  private int id;
 
-  /**
-   * The name of the website (e.g., Booking.com, Expedia).
-   * This field cannot be null and must have a length of 100 characters or less.
-   */
-  @Column(name = "website_name", nullable = false, length = 100)
-  private String websiteName;
+  @Column(name = "name", nullable = false, length = 100)
+  private String name;
 
-  /**
-   * The URL of the website.
-   * This field cannot be null and must have a length of 255 characters or less.
-   */
-  @Column(name = "website_url", nullable = false, length = 255)
-  private String websiteUrl;
+  @Column (name="description")
+  private String description;
+
 
   /**
    * A collection of RoomWebsitePricing entities associated with this website.
    * This represents the "one" side of a one-to-many relationship with RoomWebsitePricing.
    */
-  @OneToMany(mappedBy = "website", cascade = CascadeType.ALL)
+  @OneToMany(mappedBy = "websites", cascade = CascadeType.ALL)
   private Set<RoomWebsitePricing> roomWebsitePricingSet;
 
   /**
@@ -52,12 +41,12 @@ public class Website {
   /**
    * Constructs a new Website object with the specified name and URL.
    *
-   * @param websiteName The name of the website.
-   * @param websiteUrl  The URL of the website.
+   * @param name The name of the website.
+   * @param description The description of the website.
    */
-  public Website(String websiteName, String websiteUrl) {
-    this.websiteName = websiteName;
-    this.websiteUrl = websiteUrl;
+  public Website(String name, String description) {
+    this.name = name;
+    this.description = description;
   }
 
   /**
@@ -66,7 +55,7 @@ public class Website {
    * @return The website's unique ID.
    */
   public int getId() {
-    return websiteId;
+    return id;
   }
 
   /**
@@ -74,8 +63,8 @@ public class Website {
    *
    * @param websiteId The website's unique ID.
    */
-  public void setWebsiteId(int websiteId) {
-    this.websiteId = websiteId;
+  public void setId(int websiteId) {
+    this.id = websiteId;
   }
 
   /**
@@ -83,8 +72,8 @@ public class Website {
    *
    * @return The name of the website.
    */
-  public String getWebsiteName() {
-    return websiteName;
+  public String getName() {
+    return name;
   }
 
   /**
@@ -92,26 +81,26 @@ public class Website {
    *
    * @param websiteName The name of the website.
    */
-  public void setWebsiteName(String websiteName) {
-    this.websiteName = websiteName;
+  public void setName(String websiteName) {
+    this.name = websiteName;
   }
 
   /**
-   * Gets the URL of the website.
+   * Sets the description of the website.
    *
-   * @return The URL of the website.
+   * @param description The description of the website.
    */
-  public String getWebsiteUrl() {
-    return websiteUrl;
+  public void setDescription(String description) {
+    this.description = description;
   }
 
   /**
-   * Sets the URL of the website.
+   * Gets the description of the website.
    *
-   * @param websiteUrl The URL of the website.
+   * @return The description of the website.
    */
-  public void setWebsiteUrl(String websiteUrl) {
-    this.websiteUrl = websiteUrl;
+  public String getDescription() {
+    return description;
   }
 
   /**
@@ -148,7 +137,7 @@ public class Website {
 
     // Cast the object to Website and compare the primary key
     Website website = (Website) o;
-    return websiteId == website.websiteId;
+    return id == website.id;
   }
 
   /**
@@ -159,6 +148,6 @@ public class Website {
   @Override
   public int hashCode() {
     // Return a hash based on the websiteId
-    return Objects.hash(websiteId);
+    return Objects.hash(id);
   }
 }
