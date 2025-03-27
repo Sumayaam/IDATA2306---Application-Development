@@ -60,5 +60,26 @@ public class AmenityService {
     return amenityRepository.save(amenity);
   }
 
+  /**
+   * Update an existing amenity.
+   *
+   * @param id The ID of the amenity to update.
+   * @param amenity The updated amenity.
+   *
+   * @return The updated amenity.
+   */
+  public Amenity updateAmenity(int id, Amenity amenity) {
+    // Find the existing amenity by ID
+    Amenity existingAmenity = amenityRepository.findById(id)
+      .orElseThrow(() -> new RuntimeException("Amenity not found"));
+
+    // Update the amenity fields
+    existingAmenity.setAmenityName(amenity.getAmenityName());
+    existingAmenity.setAmenityDescription(amenity.getAmenityDescription());
+
+    // Save the updated amenity to the database
+    return amenityRepository.save(existingAmenity);
+  }
+
 
 }

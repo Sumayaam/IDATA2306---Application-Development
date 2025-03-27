@@ -43,6 +43,7 @@ public class AmenityController {
     @ApiResponse(responseCode = "500", description = "Internal server error") //TODO: Double check responses
   })
   @GetMapping
+  @CrossOrigin(origins = "http://localhost:63343")  // TODO: Temporary for testing
   public ResponseEntity<List<Amenity>> getAllAmenities() {
     List<Amenity> amenities = amenityService.getAllAmenities();
     return new ResponseEntity<>(amenities, HttpStatus.OK);
@@ -59,6 +60,7 @@ public class AmenityController {
     @ApiResponse(responseCode = "200", description = "Successfully fetched amenities"),
     @ApiResponse(responseCode = "500", description = "Internal server error")
   })
+  @CrossOrigin(origins = "http://localhost:63343")  // TODO: Temporary for testing
   @GetMapping("/search")
   public ResponseEntity<List<Amenity>> getAmenitiesByNames(@RequestParam List<String> amenityNames) {
     List<Amenity> amenities = amenityService.getAmenitiesByNames(amenityNames);
@@ -89,6 +91,19 @@ public class AmenityController {
       logger.error("Error while creating amenity: {}", e.getMessage(), e);
       return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
     }
+  }
+
+  /**
+   * Update an existing amenity.
+   */
+  @Operation(summary = "Update an existing amenity", description = "Updates an existing amenity in the database.")
+  @ApiResponses(value = {
+    @ApiResponse(responseCode = "200", description = "Amenity successfully updated"),
+    @ApiResponse(responseCode = "400", description = "Invalid input")
+  })
+  @PutMapping("/{id}")
+  public Amenity updateAmenity(@PathVariable int id, @RequestBody Amenity amenity) {
+    return amenityService.updateAmenity(id, amenity);
   }
 
 
