@@ -1,7 +1,10 @@
 package edu.ntnu.group8.stayfinder.service;
 
 import edu.ntnu.group8.stayfinder.entity.Amenity;
+import edu.ntnu.group8.stayfinder.entity.Hotel;
 import edu.ntnu.group8.stayfinder.repository.AmenityRepository;
+import java.util.ArrayList;
+import java.util.stream.Collectors;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -19,13 +22,27 @@ public class AmenityService {
   }
 
   /**
-   * Find amenities by name.
+   * Get all amenities.
    *
-   * @param amenityName The name of the amenity to search for.
-   * @return List of amenities matching the name.
+   * @return List of all amenities.
    */
-  public List<Amenity> findAmenitiesByName(String amenityName) {
-    return amenityRepository.findByAmenityNameContainingIgnoreCase(amenityName);
+  public List<Amenity> getAllAmenities() {
+    return amenityRepository.findAll();
   }
+
+  /**
+   * Get all amenities whose name contains any of the provided search terms.
+   *
+   * @param amenityNames The list of search terms.
+   * @return List of matching amenities.
+   */
+  public List<Amenity> getAmenitiesByNames(List<String> amenityNames) {
+    List<Amenity> amenities = new ArrayList<>();
+    for (String name : amenityNames) {
+      amenities.addAll(amenityRepository.findByAmenityNameContainingIgnoreCase(name));
+    }
+    return amenities.stream().distinct().collect(Collectors.toList());  // Remove duplicates
+  }
+
 
 }
