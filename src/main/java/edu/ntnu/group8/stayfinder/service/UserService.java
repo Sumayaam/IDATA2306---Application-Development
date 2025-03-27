@@ -5,6 +5,8 @@ import edu.ntnu.group8.stayfinder.repository.UserRepository;
 import edu.ntnu.group8.stayfinder.security.AccessUserDetails;
 import java.io.IOException;
 import java.util.Optional;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContext;
@@ -21,6 +23,7 @@ import org.springframework.stereotype.Service;
  */
 @Service
 public class UserService implements UserDetailsService {
+  private final Logger logger = LoggerFactory.getLogger(this.getClass());
   private static final int MIN_PASSWORD_LENGTH = 6;
   @Autowired
   UserRepository userRepository;
@@ -70,27 +73,28 @@ public class UserService implements UserDetailsService {
   }
 
   /**
-   * Try to create a new user.
+   * Try to create a new user, and do errorhandling.
    *
    * @param email email of the new user
    * @param password Plaintext password of the new user
    * @throws IOException when creation of the user failed
    */
-  public void tryCreateNewUser(String email, String password) throws IOException {
-    String errorMessage;
-    if ("".equals(email)) {
-      errorMessage = "Username can't be empty";
-    } else if (userExists(email)) {
-      errorMessage = "Username already taken";
-    } else {
-      errorMessage = checkPasswordRequirements(password);
-      if (errorMessage == null) {
-        createUser(email, password);
-      }
+  public void tryCreateNewUser( String firstName, String lastName, String email, String password)
+    throws IOException {
+    if (email == null || email.isEmpty()) {
+      logger.error("Username can't be empty");
+      throw new IOException("Username can't be empty");
     }
-    if (errorMessage != null) {
-      throw new IOException(errorMessage);
+    if (userExists(email)) {
+      logger.error("Username already taken");
+      throw new IOException("Username already taken");
     }
+    String passwordError = checkPasswordRequirements(password);
+    if (passwordError != null) {
+      logger.error(passwordError);
+      throw new IOException(passwordError);
+    }
+    createUser(firstName,lastName,email,password,"ROLE_USER");
   }
 
 
@@ -122,17 +126,17 @@ public class UserService implements UserDetailsService {
    * @param email Username of the new user
    * @param password Plaintext password of the new user
    */
-  private void createUser(String email, String password) {
+  private void createUser(String firstName, String lastName, String email, String password, String role) {
     Optional<User> userEmail = userRepository.findByEmail(email);
     if (userEmail.isPresent()) {
       String userRole = userEmail.get().getRole();
       if (userRole != null) {
-        User user = new User(email, createHash(password));
+        User user = new User( firstName, lastName, email, createHash(password), "ROLE_USER");
         user.addRole(userRole);
         userRepository.save(user);
       }
     } else {
-      // Handle the case where the user is not found
+
       throw new UsernameNotFoundException("User " + email + " not found");
     }
     }
