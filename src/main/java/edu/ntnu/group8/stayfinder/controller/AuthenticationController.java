@@ -18,10 +18,12 @@ import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 @CrossOrigin
-@RestController("api/authenticate")
+@RestController
+@RequestMapping("/api")
 public class AuthenticationController {
 
   @Autowired
@@ -35,14 +37,15 @@ public class AuthenticationController {
 
   Logger logger = LoggerFactory.getLogger(AuthenticationController.class);
 
-  @PostMapping
+  @PostMapping("/authenticate")
   public ResponseEntity<?> authenticate(@RequestBody AuthenticationRequest authenticationRequest) {
-
+    System.out.println("🔹 Email: " + authenticationRequest.getEmail());
+    System.out.println("🔹 Entered Password: " + authenticationRequest.getPassword());
     try {
       authenticationManager.authenticate(new UsernamePasswordAuthenticationToken(
-
         authenticationRequest.getEmail(),
         authenticationRequest.getPassword()));
+
 
     } catch (BadCredentialsException e) {
 

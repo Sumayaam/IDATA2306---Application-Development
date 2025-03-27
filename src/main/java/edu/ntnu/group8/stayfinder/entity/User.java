@@ -25,12 +25,6 @@ public class User {
   @Column(name="email")
   private String email;
 
-  @Column(name="phone")
-  private String phoneNumber;
-
-  @Column(name="username")
-  private String username;
-
   @Column(name="password")
   private String password;
 
@@ -97,15 +91,6 @@ public class User {
     this.email = email;
   }
 
-  public String getPhoneNumber() {
-    return phoneNumber;
-  }
-
-  public void setPhoneNumber(String phoneNumber) {
-    this.phoneNumber = phoneNumber;
-  }
-
-
   public String getPassword() {
     return password;
   }
@@ -130,11 +115,11 @@ public class User {
 
 
   public boolean isAdmin() {
-    return this.hasRole("ROLE_ADMIN");
+    return this.hasRole("ADMIN");
   }
 
   public boolean isUser() {
-    return this.hasRole("ROLE_USER");
+    return this.hasRole("USER");
   }
 
 

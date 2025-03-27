@@ -86,15 +86,15 @@ public class UserService implements UserDetailsService {
       throw new IOException("Username can't be empty");
     }
     if (userExists(email)) {
-      logger.error("Username already taken");
-      throw new IOException("Username already taken");
+      logger.error("User already exists: {}", email);
+      throw new IOException("User already exists: " + email);
     }
     String passwordError = checkPasswordRequirements(password);
     if (passwordError != null) {
       logger.error(passwordError);
       throw new IOException(passwordError);
     }
-    createUser(firstName,lastName,email,password,"ROLE_USER");
+    createUser(firstName,lastName,email,password,"USER");
   }
 
 
@@ -127,19 +127,11 @@ public class UserService implements UserDetailsService {
    * @param password Plaintext password of the new user
    */
   private void createUser(String firstName, String lastName, String email, String password, String role) {
-    Optional<User> userEmail = userRepository.findByEmail(email);
-    if (userEmail.isPresent()) {
-      String userRole = userEmail.get().getRole();
-      if (userRole != null) {
-        User user = new User( firstName, lastName, email, createHash(password), "ROLE_USER");
-        user.addRole(userRole);
-        userRepository.save(user);
-      }
-    } else {
-
-      throw new UsernameNotFoundException("User " + email + " not found");
-    }
-    }
+    // Remove the check for existing email here as we already handle it before calling createUser.
+    User user = new User(firstName, lastName, email, createHash(password), role);
+    userRepository.save(user);
+    logger.info("User successfully saved: {}", email);
+  }
 
     /**
      * Create a secure hash of a password.
