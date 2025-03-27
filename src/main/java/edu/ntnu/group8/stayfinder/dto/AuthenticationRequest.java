@@ -2,7 +2,7 @@ package edu.ntnu.group8.stayfinder.dto;
 
 
 /**
- * Data that the user will send in the login request.
+ * Data that the user will send to log in.
  */
 public class AuthenticationRequest {
   private String email;

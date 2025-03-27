@@ -48,23 +48,22 @@ public class User {
    * @param firstName First name of the user.
    * @param lastName Last name of the user.
    * @param email Email of the user.
-   * @param phoneNumber Phone number of the user.
    * @param password Password of the user.
    * @param role Role of the user.
    */
   public User(String firstName, String lastName, String email,
-              String phoneNumber, String password,
+              String password,
               String role) {
+
     this.firstName = firstName;
     this.lastName = lastName;
     this.email = email;
-    this.phoneNumber = phoneNumber;
     this.password = password;
     this.role = role;
   }
 
   /**
-   * Constructor with email and password for the User class.
+   * Constructor with only email and password.
    *
    * @param email    the email of the user
    * @param password the password of the user
