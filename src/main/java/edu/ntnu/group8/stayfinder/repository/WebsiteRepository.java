@@ -11,20 +11,6 @@ import org.springframework.stereotype.Repository;
 @Repository
 public interface WebsiteRepository extends JpaRepository<Website, Integer> {
 
-  /**
-   * Find websites by website name.
-   *
-   * @param websiteName The name of the website to search for.
-   * @return List of websites matching the name.
-   */
-  List<Website> findByWebsiteName(String websiteName);
 
-  /**
-   * Find websites by website URL.
-   *
-   * @param websiteUrl The URL of the website to search for.
-   * @return List of websites matching the URL.
-   */
-  List<Website> findByWebsiteUrl(String websiteUrl);
 }
 

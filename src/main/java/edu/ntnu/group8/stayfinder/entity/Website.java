@@ -28,7 +28,7 @@ public class Website {
    * A collection of RoomWebsitePricing entities associated with this website.
    * This represents the "one" side of a one-to-many relationship with RoomWebsitePricing.
    */
-  @OneToMany(mappedBy = "websites", cascade = CascadeType.ALL)
+  @OneToMany(mappedBy = "website", cascade = CascadeType.ALL)
   private Set<RoomWebsitePricing> roomWebsitePricingSet;
 
   /**
