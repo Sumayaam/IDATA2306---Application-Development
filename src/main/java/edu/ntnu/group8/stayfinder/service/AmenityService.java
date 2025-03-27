@@ -1,10 +1,13 @@
 package edu.ntnu.group8.stayfinder.service;
 
+import edu.ntnu.group8.stayfinder.controller.AmenityController;
 import edu.ntnu.group8.stayfinder.entity.Amenity;
 import edu.ntnu.group8.stayfinder.entity.Hotel;
 import edu.ntnu.group8.stayfinder.repository.AmenityRepository;
 import java.util.ArrayList;
 import java.util.stream.Collectors;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -15,6 +18,8 @@ import java.util.Optional;
 public class AmenityService {
 
   private final AmenityRepository amenityRepository;
+  private static final Logger logger = LoggerFactory.getLogger(AmenityService.class);
+
 
   @Autowired
   public AmenityService(AmenityRepository amenityRepository) {
@@ -42,6 +47,17 @@ public class AmenityService {
       amenities.addAll(amenityRepository.findByAmenityNameContainingIgnoreCase(name));
     }
     return amenities.stream().distinct().collect(Collectors.toList());  // Remove duplicates
+  }
+
+  /**
+   * Add a new amenity.
+   *
+   * @param amenity The amenity to be added.
+   * @return The created amenity.
+   */
+  public Amenity addAmenity(Amenity amenity) {
+    logger.info("Attempting to save amenity: {}", amenity);
+    return amenityRepository.save(amenity);
   }
 
 

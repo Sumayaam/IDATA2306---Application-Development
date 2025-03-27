@@ -24,4 +24,13 @@ public interface AmenityRepository extends JpaRepository<Amenity, Integer> {
    * @return List of matching amenities.
    */
   List<Amenity> findByAmenityDescriptionContainingIgnoreCase(String description);
+
+  /**
+   * Save an amenity (insert or update).
+   *
+   * @param amenity The amenity to save.
+   * @return The saved amenity.
+   */
+  Amenity save(Amenity amenity);
+
 }

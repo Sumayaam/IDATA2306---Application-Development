@@ -1,5 +1,6 @@
 package edu.ntnu.group8.stayfinder.entity;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.FetchType;
@@ -44,9 +45,11 @@ public class Amenity {
    * Constructs a new Amenity object.
    *
    * @param amenityName Name of the amenity.
+   * @param amenityDescription Description of the amenity.
    */
-  public Amenity(String amenityName) {
+  public Amenity(String amenityName, String amenityDescription) {
     this.amenityName = amenityName;
+    this.amenityDescription = amenityDescription;
   }
 
   /**
