@@ -19,7 +19,6 @@ import org.springframework.web.filter.OncePerRequestFilter;
  * It is only applied once per request and retrieves the user details from the userDetailsService.
  * If the token is valid, the user is authenticated using jwt tokens.
  *
- *
  */
 @Component
 public class JwtRequestFilter extends OncePerRequestFilter {
