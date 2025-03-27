@@ -81,5 +81,20 @@ public class AmenityService {
     return amenityRepository.save(existingAmenity);
   }
 
+  /**
+   * Delete an amenity.
+   *
+   * @param id The ID of the amenity to delete.
+   */
+  public void deleteAmenity(int id) {
+    // Check if the amenity exists
+    if (!amenityRepository.existsById(id)) {
+      throw new RuntimeException("Amenity not found");
+    }
+
+    // Delete the amenity
+    amenityRepository.deleteById(id);
+  }
+
 
 }
