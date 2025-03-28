@@ -29,16 +29,6 @@ public class Room {
   @Column(name = "availability_status")
   private boolean availabilityStatus;
 
-  @ManyToMany
-  @JoinTable(
-    name = "room_amenities",
-    joinColumns = @JoinColumn(name = "room_id"),
-    inverseJoinColumns = @JoinColumn(name = "amenity_id")
-  )
-  private Set<Amenity> amenities;
-
-
-
   /**
    * Default constructor
    */
