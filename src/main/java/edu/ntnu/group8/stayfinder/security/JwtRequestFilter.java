@@ -3,6 +3,7 @@ package edu.ntnu.group8.stayfinder.security;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import java.util.Enumeration;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -31,37 +32,56 @@ public class JwtRequestFilter extends OncePerRequestFilter {
   private JwtUtil jwtUtil;
 
 
+
   @Override
   protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response,
-                                  FilterChain filterChain) throws jakarta.servlet.ServletException, java.io.IOException {
-    try {
-      final String authorizationHeader = request.getHeader("Authorization");
+                                  FilterChain filterChain)
+    throws jakarta.servlet.ServletException, java.io.IOException {
 
+    logger.info("Request Path: {}", request.getServletPath());
+
+    // Log all request headers
+    Enumeration<String> headerNames = request.getHeaderNames();
+    while (headerNames.hasMoreElements()) {
+      String headerName = headerNames.nextElement();
+      logger.info("Header: {} = {}", headerName, request.getHeader(headerName));
+    }
+
+    final String authorizationHeader = request.getHeader("Authorization");
+
+    if (authorizationHeader == null) {
+    } else {
+      logger.info(" Authorization Header received: {}", authorizationHeader);
+    }
+
+    // Proceed with the normal JWT validation
+    try {
       String email = null;
       String jwt = null;
 
-
       if (authorizationHeader != null && authorizationHeader.startsWith("Bearer ")) {
-
         jwt = authorizationHeader.substring(7);
         email = jwtUtil.extractUsername(jwt);
+        logger.info("Extracted email: {}", email);
       }
-      if (email!= null && SecurityContextHolder.getContext().getAuthentication() == null) {
+
+      if (email != null && SecurityContextHolder.getContext().getAuthentication() == null) {
         UserDetails userDetails = this.userDetailsService.loadUserByUsername(email);
         if (jwtUtil.validateToken(jwt, userDetails)) {
-          UsernamePasswordAuthenticationToken authToken = new UsernamePasswordAuthenticationToken(
-            userDetails, null, userDetails.getAuthorities());
+          UsernamePasswordAuthenticationToken authToken =
+            new UsernamePasswordAuthenticationToken(userDetails, null,
+              userDetails.getAuthorities());
           authToken.setDetails(new WebAuthenticationDetailsSource().buildDetails(request));
           SecurityContextHolder.getContext().setAuthentication(authToken);
+          logger.info(" Authentication set for user: {}", email);
+        } else {
+          logger.warn(" JWT token validation failed!");
         }
       }
     } catch (Exception e) {
-      logger.error("Cannot set user authentication: {}", e.getMessage());
+      logger.error(" Error in JWT authentication: {}", e.getMessage());
     }
+
     filterChain.doFilter(request, response);
-
-
   }
-
-
 }
