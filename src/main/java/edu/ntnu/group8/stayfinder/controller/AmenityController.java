@@ -5,6 +5,7 @@ import edu.ntnu.group8.stayfinder.service.AmenityService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
+import java.util.Optional;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -13,6 +14,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import org.springframework.web.server.ResponseStatusException;
 
 @RestController
 @RequestMapping("/api/amenities")
@@ -68,6 +70,27 @@ public class AmenityController {
   }
 
   /**
+   * Get an amenity by ID.
+   *
+   * @param id The ID of the amenity to retrieve.
+   * @return The amenity with the given ID.
+   */
+  @Operation(summary = "Get an amenity by ID", description = "Retrieves a specific amenity from the database.")
+  @ApiResponses(value = {
+    @ApiResponse(responseCode = "200", description = "Amenity found"),
+    @ApiResponse(responseCode = "404", description = "Amenity not found")
+  })
+  @GetMapping("/{id}")
+  public ResponseEntity<Amenity> getAmenityById(@PathVariable int id) {
+    try {
+      Amenity amenity = amenityService.getAmenityById(id);
+      return ResponseEntity.ok(amenity);
+    } catch (RuntimeException e) {
+      throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Amenity not found", e);
+    }
+  }
+
+  /**
    * Add a new amenity.
    *
    * @param amenity The amenity object to be added.
@@ -109,6 +132,11 @@ public class AmenityController {
   /**
    * Delete an amenity.
    */
+  @Operation(summary = "Delete an amenity", description = "Deletes an amenity from the database.")
+  @ApiResponses(value = {
+    @ApiResponse(responseCode = "200", description = "Amenity successfully deleted"),
+    @ApiResponse(responseCode = "500", description = "Internal server error")
+  })
   @DeleteMapping("/{id}")
   public ResponseEntity<String> deleteAmenity(@PathVariable int id) {
     try {

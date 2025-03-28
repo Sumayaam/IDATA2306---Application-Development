@@ -50,6 +50,17 @@ public class AmenityService {
   }
 
   /**
+   * Get an amenity by ID.
+   *
+   * @param id The ID of the amenity to get.
+   * @return The amenity with the given ID.
+   */
+  public Amenity getAmenityById(int id) {
+    return amenityRepository.findById(id)
+      .orElseThrow(() -> new RuntimeException("Amenity not found")); //TODO: Consider custom exception
+  }
+
+  /**
    * Add a new amenity.
    *
    * @param amenity The amenity to be added.
@@ -70,8 +81,7 @@ public class AmenityService {
    */
   public Amenity updateAmenity(int id, Amenity amenity) {
     // Find the existing amenity by ID
-    Amenity existingAmenity = amenityRepository.findById(id)
-      .orElseThrow(() -> new RuntimeException("Amenity not found"));
+    Amenity existingAmenity = this.getAmenityById(id);
 
     // Update the amenity fields
     existingAmenity.setAmenityName(amenity.getAmenityName());
