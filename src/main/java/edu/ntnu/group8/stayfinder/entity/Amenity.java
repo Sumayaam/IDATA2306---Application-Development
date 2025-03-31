@@ -1,6 +1,7 @@
 package edu.ntnu.group8.stayfinder.entity;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
+import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.FetchType;
@@ -16,25 +17,26 @@ import java.util.Set;
  * Class to represent an amenity.
  */
 @Entity
+@Schema(description = "Represents an amenity that a hotel can have")
 @Table(name = "amenities")
 public class Amenity {
 
   @Id
   @GeneratedValue(strategy = GenerationType.IDENTITY)
+  @Schema(description = "Unique ID")
   @Column(name = "amenity_id")
   private int amenityId;
 
+  @Schema(description = "Name of the amenity", example = "Free Wi-Fi")
   @Column(name = "amenity_name", nullable = false, length = 100)
   private String amenityName;
 
+  @Schema(description = "Description of the amenity")
   @Column(name = "amenity_description", columnDefinition = "TEXT")
   private String amenityDescription;
 
   @ManyToMany(mappedBy = "amenities")
   private Set<Hotel> hotels;
-
-  @ManyToMany(mappedBy = "amenities")
-  private Set<Room> rooms;
 
   /**
    * Default constructor.
