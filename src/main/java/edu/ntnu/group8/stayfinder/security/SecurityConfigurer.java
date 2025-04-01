@@ -40,9 +40,18 @@ public class SecurityConfigurer {
   @Bean
   public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
     http
-      // Disable CSRF and CORS checks. Without this it will be hard to make automated tests.
+      // Disable CSRF - CORS pre-flight requests still need to be allowed
       .csrf(AbstractHttpConfigurer::disable)
-      .cors(AbstractHttpConfigurer::disable)
+      // Enable CORS
+      .cors(cors -> cors.configurationSource(request -> {
+        CorsConfiguration config = new CorsConfiguration();
+        config.setAllowCredentials(true);
+        config.addAllowedOrigin("*"); // Allow your frontend's origin
+        config.addAllowedMethod("*"); // Allow all HTTP methods (GET, POST, PUT, DELETE, etc.)
+        config.addAllowedHeader("*"); // Allow all headers
+        return config;
+      }))
+      // Disable CSRF and CORS checks. Without this it will be hard to make automated tests.
       // Authentication and signup are accessible for everyone
       .authorizeHttpRequests(auth -> auth
         .requestMatchers("/api/authenticate").permitAll()
