@@ -11,7 +11,7 @@ import jakarta.persistence.ManyToOne;
 import jakarta.persistence.MapsId;
 import jakarta.persistence.Table;
 import java.util.Objects;
-import edu.ntnu.group8.stayfinder.entity.RoomWebsitePricingId;
+import edu.ntnu.group8.stayfinder.composite.RoomWebsitePricingId;
 
 /**
  * Represents the pricing information of a room on a specific website.

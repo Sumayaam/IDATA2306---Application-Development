@@ -1,4 +1,4 @@
-package edu.ntnu.group8.stayfinder.entity;
+package edu.ntnu.group8.stayfinder.composite;
 
 import jakarta.persistence.Embeddable;
 import java.io.Serializable;
