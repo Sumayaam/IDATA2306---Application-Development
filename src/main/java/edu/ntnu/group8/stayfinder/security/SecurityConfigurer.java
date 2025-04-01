@@ -39,27 +39,30 @@ public class SecurityConfigurer {
 
   @Bean
   public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
-    // Set up the authorization requests, starting from most restrictive at the top,
-    // to least restrictive on the bottom
     http
       // Disable CSRF and CORS checks. Without this it will be hard to make automated tests.
       .csrf(AbstractHttpConfigurer::disable)
       .cors(AbstractHttpConfigurer::disable)
-      // Authentication and signup is accessible for everyone
-      .authorizeHttpRequests((auth) -> auth.requestMatchers("/api/authenticate").permitAll())
-      .authorizeHttpRequests((auth) -> auth.requestMatchers("/api/signup").permitAll())
-      // Allow HTTP OPTIONS requests - CORS pre-flight requests
-      .authorizeHttpRequests((auth) -> auth.requestMatchers(HttpMethod.OPTIONS).permitAll())
-      // Any other request will be authenticated with a stateless policy
-      .authorizeHttpRequests((auth) -> auth.anyRequest().authenticated())
+      // Authentication and signup are accessible for everyone
+      .authorizeHttpRequests(auth -> auth
+        .requestMatchers("/api/authenticate").permitAll()
+        .requestMatchers("/api/signup").permitAll()
+        .requestMatchers("/api/test").authenticated()
+        // Allow HTTP OPTIONS requests - CORS pre-flight requests
+        .requestMatchers(HttpMethod.OPTIONS).permitAll()
+        // Any other request will be publicly accessible
+        .anyRequest().permitAll()
+      )
       // Enable stateless session policy
-      .sessionManagement((session) ->
-        session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
+      .sessionManagement(session ->
+        session.sessionCreationPolicy(SessionCreationPolicy.STATELESS)
+      )
       // Enable our JWT authentication filter
       .addFilterBefore(jwtRequestFilter, UsernamePasswordAuthenticationFilter.class);
 
     return http.build();
   }
+
 
   @Bean
   public AuthenticationManager authenticationManager(AuthenticationConfiguration config)
