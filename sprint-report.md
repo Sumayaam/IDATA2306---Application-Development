@@ -1,11 +1,36 @@
 # Sprint Report - Backend
 
 ## Roles & Responsibilities
-- *Project Manager*: Chris
-- *Spring manager & Code reviewer*: Sumaya
-- *Document manager & Sprint Manager*: Hamdi
-- *Lead tester, Ux designer & Code reviewer*: Mona
+During this project, we’ve intentionally avoided strictly defined roles, as the primary goal has been to facilitate learning across various aspects of development. As a result, all team members have contributed in some way to all areas of the project. However, certain members have naturally taken more responsibility in specific areas, as outlined below:
 
+### Chris
+Chris served as the team leader, responsible for coordinating the group.
+He organized meetings, set up the project structure and relevant documentation,
+and ensured that everyone stayed aligned and up to date.
+
+He also led the work on the database — setting it up, designing the schema,
+and making changes as new requirements arose.
+
+### Sumaya
+Sumaya was in charge of implementing security. She created all necessary backend
+components for a JWT-based authentication system, along with the corresponding
+frontend integration.
+
+### Hamdi
+
+Hamdi took on the role of scrum master, overseeing sprint planning and sprint
+reports for both the frontend and backend. She ensured that we were always on
+track and avoided falling behind or facing last-minute stress.
+
+She also implemented the login and signup pages, except for the authentication logic.
+
+### Mona
+
+Mona was responsible for the search bar, including both the frontend implementation
+and its integration with backend filtering logic.
+
+She also populated the database with data needed to simulate a realistic environment
+— including hotels, room information, websites, and more.
 
 ## Project Plan Outline
 | Sprint | Start Date    | End Date      | Plan                                           |

@@ -45,7 +45,7 @@ public class AmenityController {
     @ApiResponse(responseCode = "500", description = "Internal server error") //TODO: Double check responses
   })
   @GetMapping
-  @CrossOrigin(origins = "http://localhost:63343")  // TODO: Temporary for testing
+  @CrossOrigin(origins = "http://localhost:63342")  // TODO: Temporary for testing
   public ResponseEntity<List<Amenity>> getAllAmenities() {
     List<Amenity> amenities = amenityService.getAllAmenities();
     return new ResponseEntity<>(amenities, HttpStatus.OK);
@@ -62,7 +62,7 @@ public class AmenityController {
     @ApiResponse(responseCode = "200", description = "Successfully fetched amenities"),
     @ApiResponse(responseCode = "500", description = "Internal server error")
   })
-  @CrossOrigin(origins = "http://localhost:63343")  // TODO: Temporary for testing
+  @CrossOrigin(origins = "http://localhost:63342")  // TODO: Temporary for testing
   @GetMapping("/search")
   public ResponseEntity<List<Amenity>> getAmenitiesByNames(@RequestParam List<String> amenityNames) {
     List<Amenity> amenities = amenityService.getAmenitiesByNames(amenityNames);
