@@ -22,7 +22,7 @@ Hamdi took on the role of scrum master, overseeing sprint planning and sprint
 reports for both the frontend and backend. She ensured that we were always on
 track and avoided falling behind or facing last-minute stress.
 
-She also implemented the login and signup pages, except for the authentication logic.
+She also implemented the login, favorite, signup and forget password pages, except for the authentication logic.
 
 ### Mona
 
