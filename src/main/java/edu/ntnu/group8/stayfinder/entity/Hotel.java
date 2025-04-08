@@ -39,10 +39,6 @@ public class Hotel {
   @Column(name = "location_type")
   private String locationType;
 
-  @Schema(description = "Folder path to photos of the hotel")
-  @Column(name = "photo_folder_path")
-  private String photoFolderPath;
-
   @Schema(description = "Description of the hotel")
   @Column(name = "description", columnDefinition = "TEXT")
   private String description;
@@ -72,18 +68,16 @@ public class Hotel {
    * @param city City where the hotel is located
    * @param country Country where the hotel is located
    * @param locationType Type of location (e.g. city, beach, mountain)
-   * @param photoFolderPath Folder path to photos of the hotel
    * @param description Description of the hotel
    * @param stars Rating of the hotel in number of stars (1-5)
    */
   public Hotel(String name, int establishedYear, String city, String country,
-               String locationType, String photoFolderPath, String description, int stars) {
+               String locationType, String description, int stars) {
     this.name = name;
     this.establishedYear = establishedYear;
     this.city = city;
     this.country = country;
     this.locationType = locationType;
-    this.photoFolderPath = photoFolderPath;
     this.description = description;
     this.setStars(stars);
   }
@@ -172,19 +166,6 @@ public class Hotel {
    */
   public void setLocationType(String locationType) { this.locationType = locationType; }
 
-  /**
-   * Gets the folder path to photos of the hotel.
-   *
-   * @return folder path to photos of the hotel
-   */
-  public String getPhotoFolderPath() { return photoFolderPath; }
-
-  /**
-   * Sets the folder path to photos of the hotel.
-   *
-   * @param photoFolderPath folder path to photos of the hotel
-   */
-  public void setPhotoFolderPath(String photoFolderPath) { this.photoFolderPath = photoFolderPath; }
 
   /**
    * Gets the description of the hotel.
