@@ -67,6 +67,24 @@ public class User {
     this.password = password;
   }
 
+  /**
+   * Gets the ID of the user.
+   *
+   * @return the ID of the user
+   */
+  public int getId() {
+    return id;
+  }
+
+  /**
+   * Sets the ID of the user.
+   *
+   * @param id the ID of the user
+   */
+  public void setId(int id) {
+    this.id = id;
+  }
+
   public String getFirstName() {
     return firstName;
   }
