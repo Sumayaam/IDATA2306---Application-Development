@@ -84,9 +84,5 @@ public class AuthenticationController {
     }
   }
 
-  @GetMapping("/test")
-    public ResponseEntity<String> test() {
-        return new ResponseEntity<>("Hello, World!", HttpStatus.OK);
-    }
 
 }
