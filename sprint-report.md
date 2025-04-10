@@ -93,3 +93,13 @@ We didn’t accomplish everything we had planned for Sprint 3. Our focus shifted
 - Create more custom currency for the database.
 - Add data to database 
 - Test out postman 
+
+### Review
+We’ve completed the database connection, repository integration, custom currency creation, and added data. The only remaining tasks are testing with Postman and creating more custom currencies.
+### Retrospective
+This sprint went well. We got most of the things done that we aimed for. We managed to get image display working, created a table in the database to track which hotels users have viewed, and added data to it. We also connected this to the frontend so viewed hotels are now displayed. Compared to last time, where we mostly focused on frontend, it feels like we’ve made good progress and are off to a solid start with the backend as well.
+
+## Sprint 5
+- Create more custom currency for the database.
+- Test out postman 
+- Fix all authentication and login processes.
