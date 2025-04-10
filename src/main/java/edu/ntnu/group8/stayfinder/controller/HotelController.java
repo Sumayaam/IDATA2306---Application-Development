@@ -11,6 +11,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import org.springframework.web.server.ResponseStatusException;
 
 @RestController
 @RequestMapping("/api/hotels")
@@ -18,32 +19,119 @@ public class HotelController {
 
   private HotelService hotelService;
 
-  /**
-   * Constructor for the HotelController
-   *
-   * @param hotelService the service class for managing Hotel entities
-   */
   @Autowired
   public HotelController(HotelService hotelService) {
     this.hotelService = hotelService;
   }
 
-  // TODO: Implement the methods for the HotelController here!
-
-  /**
-   * Get all hotels.
-   *
-   * @return List of all hotels.
-   */
   @Operation(summary = "Get all hotels", description = "Returns a list of all hotels available.")
   @ApiResponses(value = {
-    @ApiResponse(responseCode = "200", description = "Successfully fetched hotels"),
-    @ApiResponse(responseCode = "500", description = "Internal server error") //TODO: Double check responses
+      @ApiResponse(responseCode = "200", description = "Successfully fetched hotels"),
+      @ApiResponse(responseCode = "500", description = "Internal server error")
   })
   @GetMapping
   public ResponseEntity<List<Hotel>> getAllHotels() {
     List<Hotel> hotels = hotelService.getAllHotels();
     return new ResponseEntity<>(hotels, HttpStatus.OK);
   }
-}
 
+  @Operation(summary = "Get hotels by name", description = "Returns a list of hotels whose name contains any of the given search terms.")
+  @ApiResponses(value = {
+      @ApiResponse(responseCode = "200", description = "Successfully fetched hotels"),
+      @ApiResponse(responseCode = "500", description = "Internal server error")
+  })
+  @CrossOrigin(origins = "http://localhost:63342")
+  @GetMapping("/search")
+  public ResponseEntity<List<Hotel>> getHotelsByNames(@RequestParam List<String> hotelNames) {
+    List<Hotel> hotels = hotelService.getHotelsByNames(hotelNames);
+    return new ResponseEntity<>(hotels, HttpStatus.OK);
+  }
+
+  @Operation(summary = "Get a hotel by ID", description = "Retrieves a specific hotel from the database.")
+  @ApiResponses(value = {
+      @ApiResponse(responseCode = "200", description = "Hotel found"),
+      @ApiResponse(responseCode = "404", description = "Hotel not found")
+  })
+  @GetMapping("/{id}")
+  public ResponseEntity<Hotel> getHotelById(@PathVariable int id) {
+    try {
+      Hotel hotel = hotelService.getHotelById(id);
+      return ResponseEntity.ok(hotel);
+    } catch (RuntimeException e) {
+      throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Hotel not found", e);
+    }
+  }
+
+  @Operation(summary = "Add a new hotel", description = "Adds a new hotel to the database.")
+  @ApiResponses(value = {
+      @ApiResponse(responseCode = "201", description = "Hotel successfully created"),
+      @ApiResponse(responseCode = "400", description = "Invalid input")
+  })
+  @PostMapping
+  public ResponseEntity<Hotel> addHotel(@RequestBody Hotel hotel) {
+    try {
+      Hotel createdHotel = hotelService.addHotel(hotel);
+      return new ResponseEntity<>(createdHotel, HttpStatus.CREATED);
+    } catch (Exception e) {
+      return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
+    }
+  }
+
+  @Operation(summary = "Update an existing hotel", description = "Updates an existing hotel in the database.")
+  @ApiResponses(value = {
+      @ApiResponse(responseCode = "200", description = "Hotel successfully updated"),
+      @ApiResponse(responseCode = "400", description = "Invalid input")
+  })
+  @PutMapping("/{id}")
+  public ResponseEntity<Hotel> updateHotel(@PathVariable int id, @RequestBody Hotel hotel) {
+    try {
+      Hotel updatedHotel = hotelService.updateHotel(id, hotel);
+      return new ResponseEntity<>(updatedHotel, HttpStatus.OK);
+    } catch (RuntimeException e) {
+      return new ResponseEntity<>(HttpStatus.NOT_FOUND);
+    }
+  }
+
+  @Operation(summary = "Delete a hotel", description = "Deletes a hotel from the database.")
+  @ApiResponses(value = {
+      @ApiResponse(responseCode = "200", description = "Hotel successfully deleted"),
+      @ApiResponse(responseCode = "500", description = "Internal server error")
+  })
+  @DeleteMapping("/{id}")
+  public ResponseEntity<String> deleteHotel(@PathVariable int id) {
+    try {
+      hotelService.deleteHotel(id);
+      return ResponseEntity.ok("Hotel deleted successfully");
+    } catch (Exception e) {
+      return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+          .body("Error deleting hotel");
+    }
+  }
+
+  @CrossOrigin(origins = "http://localhost:63342")
+  @GetMapping("/search/city")
+  public ResponseEntity<List<Hotel>> searchByCity(@RequestParam String city) {
+    return ResponseEntity.ok(hotelService.searchHotelsByCity(city));
+  }
+
+  @GetMapping("/search/country")
+  public ResponseEntity<List<Hotel>> searchByCountry(@RequestParam String country) {
+    return ResponseEntity.ok(hotelService.searchHotelsByCountry(country));
+  }
+
+  @GetMapping("/search/location-type")
+  public ResponseEntity<List<Hotel>> searchByLocationType(@RequestParam String locationType) {
+    return ResponseEntity.ok(hotelService.searchHotelsByLocationType(locationType));
+  }
+
+  @GetMapping("/search/description")
+  public ResponseEntity<List<Hotel>> searchByDescription(@RequestParam String description) {
+    return ResponseEntity.ok(hotelService.searchHotelsByDescription(description));
+  }
+
+  @GetMapping("/search/stars")
+  public ResponseEntity<List<Hotel>> searchByStars(@RequestParam int stars) {
+    return ResponseEntity.ok(hotelService.searchHotelsByStars(stars));
+  }
+
+}
