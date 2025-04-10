@@ -50,22 +50,32 @@ public class SecurityConfigurer {
         // Allow your frontend's origin
         config.addAllowedOrigin("http://localhost:63343");
         config.addAllowedMethod("*"); // Allow all HTTP methods (GET, POST, PUT, DELETE, etc.)
-        config.addAllowedHeader("*"); // Allow all headers
+        config.addAllowedHeader("*");
+        config.setAllowedMethods(List.of("GET", "POST", "PUT", "DELETE", "OPTIONS"));// Allow all headers
         return config;
       }))
       // Disable CSRF and CORS checks. Without this it will be hard to make automated tests.
       // Authentication and signup are accessible for everyone
       // Configure authorization for your endpoints
       .authorizeHttpRequests(auth -> auth
-        .requestMatchers("/api/authenticate").permitAll() // Allow unauthenticated access to login
-        .requestMatchers("/api/signup").permitAll() // Allow unauthenticated access to signup
-        .requestMatchers(HttpMethod.GET, "/api/amenities/**").hasAnyRole("USER", "ADMIN") // Allow GET requests for amenities for both USER and ADMIN
-        .requestMatchers(HttpMethod.POST, "/api/amenities/**").hasRole("ADMIN") // Only ADMIN can create amenities
-        .requestMatchers(HttpMethod.PUT, "/api/amenities/**").hasRole("ADMIN") // Only ADMIN can update amenities
-        .requestMatchers(HttpMethod.DELETE, "/api/amenities/**").hasRole("ADMIN") // Only ADMIN can delete amenities
-        .requestMatchers(HttpMethod.OPTIONS).permitAll() // Allow HTTP OPTIONS (CORS pre-flight)
-        .anyRequest().authenticated() // Other requests require authentication
-      )
+        // Public endpoints
+        .requestMatchers(HttpMethod.GET, "/api/viewed-hotels/**").permitAll()
+        .requestMatchers(HttpMethod.GET, "/api/amenities/**").permitAll()
+        .requestMatchers("/api/authenticate").permitAll()
+        .requestMatchers("/api/signup").permitAll()
+
+        // Admin-only endpoints
+        .requestMatchers(HttpMethod.POST, "/api/amenities/**").hasRole("ADMIN")
+        .requestMatchers(HttpMethod.PUT, "/api/amenities/**").hasRole("ADMIN")
+        .requestMatchers(HttpMethod.DELETE, "/api/amenities/**").hasRole("ADMIN")
+
+        // CORS preflight
+        .requestMatchers(HttpMethod.OPTIONS).permitAll()
+
+        // Everything else
+        .anyRequest().permitAll()
+
+)
       // Enable stateless session policy
       .sessionManagement(session ->
         session.sessionCreationPolicy(SessionCreationPolicy.STATELESS)
