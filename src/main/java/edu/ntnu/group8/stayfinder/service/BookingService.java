@@ -8,8 +8,11 @@ import edu.ntnu.group8.stayfinder.entity.User;
 import edu.ntnu.group8.stayfinder.repository.BookedRoomRepository;
 import edu.ntnu.group8.stayfinder.repository.RoomRepository;
 import edu.ntnu.group8.stayfinder.repository.UserRepository;
+import java.security.SecureRandom;
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.Map;
+import java.util.Set;
 import java.util.stream.Collectors;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -93,12 +96,30 @@ public class BookingService {
   }
 
   /**
-   * Generates a random booking number.
+   * Generates a random booking number that is unique within the booked_rooms table.
    *
-   * @return a random booking number.
+   * @return a unique random booking number.
    */
-  private int generateBookingNumber() { //TODO: Improve to avoid duplicates
-    return (int) (Math.random() * 100000);  // Random number generation
+  private synchronized int generateBookingNumber() {
+    int bookingNumber;
+    SecureRandom random = new SecureRandom();
+
+    // Try generating a unique number until it doesn't already exist in the database
+    do {
+      bookingNumber = 10000 + random.nextInt(90000);// 5-digit random number
+    } while (bookingNumberExists(bookingNumber));
+
+    return bookingNumber;
+  }
+
+  /**
+   * Checks if the booking number already exists in the booked_rooms table.
+   *
+   * @param bookingNumber the booking number to check
+   * @return true if the booking number exists, false otherwise
+   */
+  private boolean bookingNumberExists(int bookingNumber) {
+    return bookedRoomRepository.existsByBookingNumber(bookingNumber);
   }
 
   /**

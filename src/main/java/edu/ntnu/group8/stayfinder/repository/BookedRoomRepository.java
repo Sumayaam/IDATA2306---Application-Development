@@ -7,4 +7,5 @@ import java.util.List;
 public interface BookedRoomRepository extends JpaRepository<BookedRoom, Integer> {
   List<BookedRoom> findByUserId(int userId);
   List<BookedRoom> findByRoomId(int roomId);
+  boolean existsByBookingNumber(int bookingNumber);
 }
