@@ -1,11 +1,16 @@
 package edu.ntnu.group8.stayfinder.service;
 
+import edu.ntnu.group8.stayfinder.dto.BookingResponse;
+import edu.ntnu.group8.stayfinder.dto.RoomInfo;
 import edu.ntnu.group8.stayfinder.entity.BookedRoom;
 import edu.ntnu.group8.stayfinder.entity.Room;
 import edu.ntnu.group8.stayfinder.entity.User;
 import edu.ntnu.group8.stayfinder.repository.BookedRoomRepository;
 import edu.ntnu.group8.stayfinder.repository.RoomRepository;
 import edu.ntnu.group8.stayfinder.repository.UserRepository;
+import java.util.ArrayList;
+import java.util.Map;
+import java.util.stream.Collectors;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -103,7 +108,38 @@ public class BookingService {
    *
    * @return a list of booked rooms for the user
    */
-  public List<BookedRoom> getBookingsForUser(int userId) {
-    return bookedRoomRepository.findByUserId(userId);
+  public List<BookingResponse> getBookingsForUser(int userId) {
+    List<BookedRoom> bookedRooms = bookedRoomRepository.findByUserId(userId);
+
+    // Group by booking number
+    Map<Integer, List<BookedRoom>> grouped = bookedRooms.stream()
+      .collect(Collectors.groupingBy(BookedRoom::getBookingNumber));
+
+    List<BookingResponse> responses = new ArrayList<>();
+
+    for (Map.Entry<Integer, List<BookedRoom>> entry : grouped.entrySet()) {
+      int bookingNumber = entry.getKey();
+      List<BookedRoom> roomsInBooking = entry.getValue();
+
+      LocalDate bookedFrom = roomsInBooking.get(0).getBookedFrom();
+      LocalDate bookedTo = roomsInBooking.get(0).getBookedTo();
+
+      List<RoomInfo> roomInfos = roomsInBooking.stream()
+        .map(bookedRoom -> {
+          Room room = bookedRoom.getRoom();
+          return new RoomInfo(
+            room.getId(),
+            room.getRoomNumber(),
+            room.getHotel().getId()
+          );
+        })
+        .collect(Collectors.toList());
+
+      responses.add(new BookingResponse(bookingNumber, bookedFrom, bookedTo, roomInfos));
+    }
+
+    return responses;
   }
+
+
 }

@@ -26,9 +26,6 @@ public class Room {
   @Column(name = "room_number")
   private int roomNumber;
 
-  @Column(name = "availability_status")
-  private boolean availabilityStatus;
-
   /**
    * Default constructor
    */
@@ -39,13 +36,11 @@ public class Room {
    *
    * @param hotel              Hotel object
    * @param roomNumber         Room number
-   * @param availabilityStatus Availability status
    */
-  public Room(Hotel hotel,RoomType roomtype, int roomNumber, boolean availabilityStatus) {
+  public Room(Hotel hotel,RoomType roomtype, int roomNumber) {
     this.hotel = hotel;
     this.roomType = roomtype;
     this.roomNumber = roomNumber;
-    this.availabilityStatus = availabilityStatus;
   }
 
   /**
@@ -100,24 +95,6 @@ public class Room {
    */
   public void setRoomNumber(int roomNumber) {
     this.roomNumber = roomNumber;
-  }
-
-  /**
-   * Checks if the room is available.
-   *
-   * @return true if available, false otherwise
-   */
-  public boolean isAvailabilityStatus() {
-    return availabilityStatus;
-  }
-
-  /**
-   * Sets the availability status of the room.
-   *
-   * @param availabilityStatus true if available, false otherwise
-   */
-  public void setAvailabilityStatus(boolean availabilityStatus) {
-    this.availabilityStatus = availabilityStatus;
   }
 }
 

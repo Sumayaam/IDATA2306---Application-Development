@@ -70,7 +70,6 @@ public class HotelService {
     existingHotel.setCity(updatedHotel.getCity());
     existingHotel.setCountry(updatedHotel.getCountry());
     existingHotel.setLocationType(updatedHotel.getLocationType());
-    existingHotel.setPhotoFolderPath(updatedHotel.getPhotoFolderPath());
     existingHotel.setDescription(updatedHotel.getDescription());
     existingHotel.setStars(updatedHotel.getStars());
 

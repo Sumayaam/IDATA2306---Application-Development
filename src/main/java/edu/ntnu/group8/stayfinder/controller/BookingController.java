@@ -1,12 +1,16 @@
 package edu.ntnu.group8.stayfinder.controller;
 
+import edu.ntnu.group8.stayfinder.dto.BookingRequest;
+import edu.ntnu.group8.stayfinder.dto.BookingResponse;
 import edu.ntnu.group8.stayfinder.entity.BookedRoom;
 import edu.ntnu.group8.stayfinder.service.BookingService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
+import java.util.Collections;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.format.annotation.DateTimeFormat;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -34,13 +38,13 @@ public class BookingController {
     @ApiResponse(responseCode = "500", description = "Internal server error")
   })
   @PostMapping
-  public ResponseEntity<String> createBooking(
-    @RequestParam int userId,
-    @RequestParam List<Integer> roomIds,
-    @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate from,
-    @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate to) {
-
-    int bookingNumber = bookingService.createBooking(userId, roomIds, from, to);
+  public ResponseEntity<String> createBooking(@RequestBody BookingRequest request) {
+    int bookingNumber = bookingService.createBooking(
+      request.getUserId(),
+      request.getRoomIds(),
+      request.getFrom(),
+      request.getTo()
+    );
     return ResponseEntity.ok("Booking successful. Booking number: " + bookingNumber);
   }
 
@@ -54,8 +58,12 @@ public class BookingController {
     @ApiResponse(responseCode = "500", description = "Internal server error")
   })
   @GetMapping("/user/{userId}")
-  public ResponseEntity<List<BookedRoom>> getUserBookings(@PathVariable int userId) {
-    List<BookedRoom> bookings = bookingService.getBookingsForUser(userId);
+  public ResponseEntity<List<BookingResponse>> getUserBookings(@PathVariable int userId) {
+    List<BookingResponse> bookings = bookingService.getBookingsForUser(userId);
+    if (bookings.isEmpty()) {
+      return ResponseEntity.status(HttpStatus.NOT_FOUND).body(Collections.emptyList());
+    }
     return ResponseEntity.ok(bookings);
   }
+
 }

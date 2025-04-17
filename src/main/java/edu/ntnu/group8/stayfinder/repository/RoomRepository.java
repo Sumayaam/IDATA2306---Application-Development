@@ -26,13 +26,6 @@ public interface RoomRepository extends JpaRepository<Room, Integer> {
    */
   List<Room> findByRoomType(RoomType roomType);
 
-  /**
-   * Find rooms by availability status.
-   *
-   * @param availabilityStatus Availability status to search for
-   * @return List of rooms matching the availability status
-   */
-  List<Room> findByAvailabilityStatus(boolean availabilityStatus);
 
   /**
    * Find a room by its room number and hotel.
@@ -43,11 +36,4 @@ public interface RoomRepository extends JpaRepository<Room, Integer> {
    */
   Room findByRoomNumberAndHotel(int roomNumber, Hotel hotel);
 
-  /**
-   * Find available rooms in a specific hotel.
-   *
-   * @param hotel Hotel to search for
-   * @return List of available rooms in the given hotel
-   */
-  List<Room> findByHotelAndAvailabilityStatus(Hotel hotel, boolean availabilityStatus);
 }
