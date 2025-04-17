@@ -129,8 +129,8 @@ public class BookingService {
           Room room = bookedRoom.getRoom();
           return new RoomInfo(
             room.getId(),
-            room.getRoomNumber(),
-            room.getHotel().getId()
+            room.getHotel().getId(),
+            room.getRoomNumber()
           );
         })
         .collect(Collectors.toList());
