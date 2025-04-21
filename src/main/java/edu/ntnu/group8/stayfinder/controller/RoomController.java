@@ -1,36 +1,180 @@
 package edu.ntnu.group8.stayfinder.controller;
 
-import edu.ntnu.group8.stayfinder.entity.Hotel;
 import edu.ntnu.group8.stayfinder.entity.Room;
 import edu.ntnu.group8.stayfinder.entity.RoomType;
 import edu.ntnu.group8.stayfinder.service.RoomService;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.media.Content;
+import io.swagger.v3.oas.annotations.media.Schema;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.responses.ApiResponses;
+import java.util.List;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.*;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
 
-import java.util.List;
-import java.util.Optional;
-
+/**
+ * Controller for handling HTTP requests related to Room entities.
+ * Provides endpoints to create, read, and delete room data.
+ */
 @RestController
 @RequestMapping("/api/rooms")
 public class RoomController {
+
   private RoomService roomService;
+  private static final Logger logger = LoggerFactory.getLogger(RoomController.class);
 
   /**
-   * Constructor for the RoomController.
+   * Constructs a RoomController with the provided RoomService.
    *
-   * @param roomService the service class for managing Room entities
+   * @param roomService the RoomService to be used for room operations
    */
   @Autowired
   public RoomController(RoomService roomService) {
     this.roomService = roomService;
   }
 
-  // TODO: Implement the methods for the RoomController here!
+  /**
+   * Retrieves all rooms in the system.
+   *
+   * @return a list of all rooms
+   */
+  @Operation(summary = "Get all rooms")
+  @ApiResponses(value = {
+    @ApiResponse(responseCode = "200", description = "List of all rooms")
+  })
+  @GetMapping
+  public List<Room> getAllRooms() {
+    return roomService.getAllRooms();
+  }
 
+  /**
+   * Retrieves a room by its ID.
+   *
+   * @param id the ID of the room
+   * @return the room if found, or 404 if not found
+   */
+  @Operation(summary = "Get a room by ID")
+  @ApiResponses(value = {
+    @ApiResponse(responseCode = "200", description = "Room found",
+      content = @Content(schema = @Schema(implementation = Room.class))),
+    @ApiResponse(responseCode = "404", description = "Room not found")
+  })
+  @GetMapping("/{id}")
+  public ResponseEntity<Room> getRoomById(@PathVariable int id) {
+    try {
+      Room room = roomService.getRoomById(id);
+      return ResponseEntity.ok(room);
+    } catch (RuntimeException e) {
+      logger.error("Error getting room by ID: {}", e.getMessage());
+      return ResponseEntity.status(HttpStatus.NOT_FOUND).body(null);
+    }
+  }
+
+  /**
+   * Retrieves rooms associated with a specific hotel.
+   *
+   * @param hotelId the ID of the hotel
+   * @return a list of rooms in the hotel
+   */
+  @Operation(summary = "Get rooms by hotel ID")
+  @ApiResponses(value = {
+    @ApiResponse(responseCode = "200", description = "List of rooms for the hotel"),
+    @ApiResponse(responseCode = "404", description = "Hotel not found")
+  })
+  @GetMapping("/hotel/{hotelId}")
+  public ResponseEntity<List<Room>> getRoomsByHotelId(@PathVariable int hotelId) {
+    try {
+      List<Room> rooms = roomService.getRoomsByHotelId(hotelId);
+      return ResponseEntity.ok(rooms);
+    } catch (RuntimeException e) {
+      logger.error("Error getting rooms by hotel ID: {}", e.getMessage());
+      return ResponseEntity.status(HttpStatus.NOT_FOUND).body(null);
+    }
+  }
+
+  /**
+   * Adds a new room to the system.
+   *
+   * @param room the Room object to add
+   * @return the created room, or 400 if input is invalid
+   */
+  @Operation(summary = "Add a new room")
+  @ApiResponses(value = {
+    @ApiResponse(responseCode = "201", description = "Room created"
+    ),
+    @ApiResponse(responseCode = "400", description = "Invalid input")
+  })
+  @PostMapping
+  public ResponseEntity<Room> addRoom(@RequestBody Room room) {
+    try {
+      Room newRoom = roomService.addRoom(room);
+      return ResponseEntity.status(HttpStatus.CREATED).body(newRoom);
+    } catch (RuntimeException e) {
+      logger.error("Error adding room: {}", e.getMessage());
+      return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(null);
+    }
+  }
+
+  /**
+   * Deletes a room by its ID.
+   *
+   * @param id the ID of the room to delete
+   * @return 204 No Content if successful, 404 if not found
+   */
+  @Operation(summary = "Delete a room")
+  @ApiResponses(value = {
+    @ApiResponse(responseCode = "204", description = "Room deleted"),
+    @ApiResponse(responseCode = "404", description = "Room not found")
+  })
+  @DeleteMapping("/{id}")
+  public ResponseEntity<Void> deleteRoom(@PathVariable int id) {
+    try {
+      roomService.deleteRoom(id);
+      return ResponseEntity.noContent().build();
+    } catch (RuntimeException e) {
+      logger.error("Error deleting room: {}", e.getMessage());
+      return ResponseEntity.status(HttpStatus.NOT_FOUND).build();
+    }
+  }
+
+  /**
+   * Retrieves rooms by their type.
+   *
+   * @param roomType the type of the room (e.g., SINGLE, DOUBLE)
+   * @return list of rooms with the specified type
+   */
+  @Operation(summary = "Get rooms by room type")
+  @ApiResponses(value = {
+    @ApiResponse(responseCode = "200", description = "List of rooms with specified type")
+  })
+  @GetMapping("/type/{roomType}")
+  public List<Room> getRoomsByType(@PathVariable RoomType roomType) {
+    return roomService.getRoomsByType(roomType);
+  }
+
+  /**
+   * Retrieves rooms by hotel ID and room type.
+   *
+   * @param hotelId  the ID of the hotel
+   * @param roomType the type of the room
+   * @return list of rooms that match the given hotel and type
+   */
+  @Operation(summary = "Get rooms by hotel ID and room type")
+  @ApiResponses(value = {
+    @ApiResponse(responseCode = "200", description = "List of rooms matching criteria")
+  })
+  @GetMapping("/hotel/{hotelId}/type/{roomType}")
+  public List<Room> getRoomsByHotelIdAndType(@PathVariable int hotelId, @PathVariable RoomType roomType) {
+    return roomService.getRoomsByHotelIdAndType(hotelId, roomType);
+  }
 }
-
-

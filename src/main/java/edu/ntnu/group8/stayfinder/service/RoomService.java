@@ -3,28 +3,111 @@ package edu.ntnu.group8.stayfinder.service;
 import edu.ntnu.group8.stayfinder.entity.Hotel;
 import edu.ntnu.group8.stayfinder.entity.Room;
 import edu.ntnu.group8.stayfinder.entity.RoomType;
+import edu.ntnu.group8.stayfinder.repository.HotelRepository;
 import edu.ntnu.group8.stayfinder.repository.RoomRepository;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
-import java.util.Optional;
 
 @Service
 public class RoomService {
 
-  private RoomRepository roomRepository;
+  private final RoomRepository roomRepository;
+  private final HotelRepository hotelRepository;
+  private static final Logger logger = LoggerFactory.getLogger(RoomService.class);
+
+  @Autowired
+  public RoomService(RoomRepository roomRepository, HotelRepository hotelRepository) {
+    this.roomRepository = roomRepository;
+    this.hotelRepository = hotelRepository;
+  }
 
   /**
-   * Constructor for RoomService.
+   * Get all rooms.
    *
-   * @param roomRepository The repository for rooms
+   * @return List of all rooms.
    */
-  @Autowired
-  public RoomService(RoomRepository roomRepository) {
-    this.roomRepository = roomRepository;
+  public List<Room> getAllRooms() {
+    return roomRepository.findAll();
+  }
+
+  /**
+   * Get room by ID.
+   *
+   * @param id Room ID.
+   * @return The room with the given ID.
+   */
+  public Room getRoomById(int id) {
+    return roomRepository.findById(id)
+      .orElseThrow(() -> new RuntimeException("Room not found with ID: " + id));
+  }
+
+  /**
+   * Get rooms by hotel ID.
+   *
+   * @param hotelId Hotel ID.
+   * @return List of rooms for the given hotel.
+   */
+  public List<Room> getRoomsByHotelId(int hotelId) {
+    // Verify hotel exists
+    if (!hotelRepository.existsById(hotelId)) {
+      throw new RuntimeException("Hotel not found with ID: " + hotelId);
+    }
+    return roomRepository.findByHotelId(hotelId);
+  }
+
+  /**
+   * Add a new room.
+   *
+   * @param room Room to add.
+   * @return The saved room.
+   */
+  public Room addRoom(Room room) {
+    // Verify hotel exists
+    if (!hotelRepository.existsById(room.getHotel().getId())) {
+      throw new RuntimeException("Hotel not found with ID: " + room.getHotel().getId());
+    }
+    logger.info("Adding room to hotel ID: {}", room.getHotel().getId());
+    return roomRepository.save(room);
+  }
+
+
+  /**
+   * Delete a room by ID.
+   *
+   * @param id Room ID.
+   */
+  public void deleteRoom(int id) {
+    if (!roomRepository.existsById(id)) {
+      throw new RuntimeException("Room not found with ID: " + id);
+    }
+    roomRepository.deleteById(id);
+    logger.info("Deleted room with ID: {}", id);
+  }
+
+  /**
+   * Get rooms by room type.
+   *
+   * @param roomType Room type.
+   * @return List of rooms with the given type.
+   */
+  public List<Room> getRoomsByType(RoomType roomType) {
+    return roomRepository.findByRoomType(roomType);
   }
 
 
 
+  /**
+   * Get rooms by hotel ID and room type.
+   *
+   * @param hotelId Hotel ID.
+   * @param roomType Room type.
+   * @return List of rooms for the given hotel with the specified type.
+   */
+  public List<Room> getRoomsByHotelIdAndType(int hotelId, RoomType roomType) {
+    return roomRepository.findByHotelIdAndRoomType(hotelId, roomType);
+  }
 }
