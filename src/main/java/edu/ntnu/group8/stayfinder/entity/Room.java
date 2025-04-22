@@ -96,6 +96,25 @@ public class Room {
   public void setRoomNumber(int roomNumber) {
     this.roomNumber = roomNumber;
   }
+
+  /**
+   * Gets the room type.
+   *
+   * @return the room type
+   */
+
+  public RoomType getRoomType() {
+    return roomType;
+  }
+
+  /**
+   * Sets the room type.
+   *
+   * @param roomType the room type
+   */
+  public void setRoomType(RoomType roomType) {
+    this.roomType = roomType;
+  }
 }
 
 

@@ -18,6 +18,8 @@ public class RoomType {
   private String name;
   @Column(name = "description")
   private String description;
+  @Column(name = "capacity")
+  private int capacity;
 
 
   /**
@@ -31,9 +33,10 @@ public class RoomType {
    * @param name the name of the room type, e.g. "Single room"
    * @param description the description of the room type
    */
-  public RoomType( String name, String description) {
+  public RoomType( String name, String description, int capacity) {
     this.name = name;
     this.description = description;
+    this.capacity = capacity;
   }
 
   /**
@@ -69,6 +72,22 @@ public class RoomType {
   }
 
   /**
+   * Gets the room type capacity
+   * @return the room type capacity
+   */
+  public int getCapacity() {
+    return capacity;
+  }
+
+  /**
+   * Sets the room type capacity
+   * @param capacity the room type capacity
+   */
+  public void setCapacity(int capacity) {
+    this.capacity = capacity;
+  }
+
+  /**
    * Gets the room type ID.
    * @return the room type ID
    */
@@ -83,4 +102,6 @@ public class RoomType {
     public void setId(int id) {
         this.id = id;
 }
+
+
 }

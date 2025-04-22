@@ -1,9 +1,16 @@
 package edu.ntnu.group8.stayfinder.service;
 
+import edu.ntnu.group8.stayfinder.entity.BookedRoom;
 import edu.ntnu.group8.stayfinder.entity.Hotel;
+import edu.ntnu.group8.stayfinder.entity.Room;
+import edu.ntnu.group8.stayfinder.entity.RoomType;
 import edu.ntnu.group8.stayfinder.repository.HotelRepository;
+import edu.ntnu.group8.stayfinder.repository.RoomRepository;
+import edu.ntnu.group8.stayfinder.repository.RoomTypeRepository;
+import java.time.LocalDate;
 import java.util.HashSet;
 import java.util.Set;
+import java.util.stream.Collectors;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -15,14 +22,91 @@ import java.util.Optional;
 
 @Service
 public class HotelService {
-
   private final HotelRepository hotelRepository;
+  private final RoomRepository roomRepository;
+  private final BookingService bookingService;
   private static final Logger logger = LoggerFactory.getLogger(HotelService.class);
 
   @Autowired
-  public HotelService(HotelRepository hotelRepository) {
+  public HotelService(HotelRepository hotelRepository, RoomRepository roomRepository,
+                      BookingService bookingService) {
     this.hotelRepository = hotelRepository;
+    this.roomRepository = roomRepository;
+    this.bookingService = bookingService;
   }
+
+  /**
+   * Find hotels based on the destination and availability for the specified dates.
+   *
+   * @param destination The destination to search for (hotel name, city, or country).
+   * @param fromDate The start date for the booking.
+   * @param toDate The end date for the booking.
+   * @return A list of hotels with available rooms during the specified dates.
+   */
+  public List<Hotel> findAvailableHotelsByDestinationAndDate(String destination, LocalDate fromDate, LocalDate toDate) {
+    return hotelRepository.findHotelsWithAvailableRoomsByDestinationAndDate(destination, fromDate, toDate);
+  }
+
+
+  /**
+   * Check if a hotel has enough available rooms for the requested number of guests.
+   *
+   * @param hotelId The ID of the hotel to check.
+   * @param fromDate The start date for the booking.
+   * @param toDate The end date for the booking.
+   * @param numberOfRooms The number of rooms requested.
+   * @param guests The number of guests.
+   *
+   * @return true if the hotel has enough available rooms for the requested number of guests, false otherwise.
+   */
+  private boolean isHotelAvailableForGuests(int hotelId, LocalDate fromDate, LocalDate toDate, int numberOfRooms, int guests) {
+    // Fetch all rooms for the hotel
+    List<Room> rooms = roomRepository.findByHotelId(hotelId);
+
+    // Filter rooms based on availability
+    List<Room> availableRooms = rooms.stream()
+      .filter(room -> bookingService.isRoomAvailable(room.getId(), fromDate, toDate))
+      .collect(Collectors.toList());
+
+    // Check if there are enough rooms and if they can accommodate the guests
+    boolean enoughRooms = availableRooms.size() >= numberOfRooms;
+    boolean sufficientCapacity = availableRooms.stream()
+      .allMatch(room -> room.getRoomType().getCapacity() >= (guests + numberOfRooms - 1) / numberOfRooms);
+
+    return enoughRooms && sufficientCapacity;
+  }
+
+  /**
+   * Find hotels based on the destination, availability for the specified dates,
+   * number of rooms, and number of guests.
+   *
+   * @param destination The destination to search for (hotel name, city, or country).
+   * @param fromDate The start date for the booking.
+   * @param toDate The end date for the booking.
+   * @param numberOfRooms The number of rooms requested.
+   * @param guests The number of guests.
+   *
+   * @return A list of hotels that meet the criteria.
+   */
+  public List<Hotel> findAvailableHotelsByDestinationAndGuestCriteria(
+    String destination,
+    LocalDate fromDate,
+    LocalDate toDate,
+    int numberOfRooms,
+    int guests
+  ) {
+    // Get all hotels that match destination + have at least one available room
+    List<Hotel> prelimHotels = this.findAvailableHotelsByDestinationAndDate(destination, fromDate, toDate);
+
+    // Filter by whether they have enough available rooms and sufficient capacity
+    return prelimHotels.stream()
+      .filter(hotel -> isHotelAvailableForGuests(hotel.getId(), fromDate, toDate, numberOfRooms, guests))
+      .collect(Collectors.toList());
+  }
+
+
+
+
 
   /**
    * Get all hotels.

@@ -5,7 +5,9 @@ import edu.ntnu.group8.stayfinder.service.HotelService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
+import java.time.LocalDate;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -35,13 +37,34 @@ public class HotelController {
     return new ResponseEntity<>(hotels, HttpStatus.OK);
   }
 
+  @Operation(summary = "Search hotels by destination, check-in and check-out date, and rooms and guests", description = "Returns a list of hotels available for the specified criteria.")
+  @ApiResponses(value = {
+      @ApiResponse(responseCode = "200", description = "Successfully fetched hotels"),
+      @ApiResponse(responseCode = "500", description = "Internal server error")
+  })
+  @GetMapping("/search")
+  public ResponseEntity<List<Hotel>> searchHotels(
+    @RequestParam String destination,
+    @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate fromDate,
+    @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate toDate,
+    @RequestParam int numberOfRooms,
+    @RequestParam int guests
+  ) {
+    List<Hotel> hotels = hotelService.findAvailableHotelsByDestinationAndGuestCriteria(
+      destination, fromDate, toDate, numberOfRooms, guests
+    );
+    return ResponseEntity.ok(hotels);
+  }
+
+
+
   @Operation(summary = "Get hotels by name", description = "Returns a list of hotels whose name contains any of the given search terms.")
   @ApiResponses(value = {
       @ApiResponse(responseCode = "200", description = "Successfully fetched hotels"),
       @ApiResponse(responseCode = "500", description = "Internal server error")
   })
   @CrossOrigin(origins = "http://localhost:63342")
-  @GetMapping("/search")
+  @GetMapping("/search/by-names")
   public ResponseEntity<List<Hotel>> getHotelsByNames(@RequestParam List<String> hotelNames) {
     List<Hotel> hotels = hotelService.getHotelsByNames(hotelNames);
     return new ResponseEntity<>(hotels, HttpStatus.OK);

@@ -85,7 +85,7 @@ public class BookingService {
    *
    * @return true if the room is available, false otherwise
    */
-  private boolean isRoomAvailable(int roomId, LocalDate fromDate, LocalDate toDate) {
+  public boolean isRoomAvailable(int roomId, LocalDate fromDate, LocalDate toDate) {
     List<BookedRoom> bookedRooms = bookedRoomRepository.findByRoomId(roomId);
     for (BookedRoom bookedRoom : bookedRooms) {
       if ((fromDate.isBefore(bookedRoom.getBookedTo()) && toDate.isAfter(bookedRoom.getBookedFrom()))) {
