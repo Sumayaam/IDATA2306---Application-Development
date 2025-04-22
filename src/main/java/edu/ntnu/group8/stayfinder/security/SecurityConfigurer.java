@@ -75,7 +75,7 @@ public class SecurityConfigurer {
         // Everything else
         .anyRequest().permitAll()
 
-)
+      )
       // Enable stateless session policy
       .sessionManagement(session ->
         session.sessionCreationPolicy(SessionCreationPolicy.STATELESS)
@@ -85,7 +85,6 @@ public class SecurityConfigurer {
 
     return http.build();
   }
-
 
   @Bean
   public AuthenticationManager authenticationManager(AuthenticationConfiguration config)

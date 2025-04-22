@@ -2,6 +2,7 @@ package edu.ntnu.group8.stayfinder.controller;
 
 import edu.ntnu.group8.stayfinder.entity.Room;
 import edu.ntnu.group8.stayfinder.entity.RoomType;
+import edu.ntnu.group8.stayfinder.entity.RoomWebsitePricing;
 import edu.ntnu.group8.stayfinder.service.RoomService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.media.Content;
@@ -147,20 +148,6 @@ public class RoomController {
     }
   }
 
-  /**
-   * Retrieves rooms by their type.
-   *
-   * @param roomType the type of the room (e.g., SINGLE, DOUBLE)
-   * @return list of rooms with the specified type
-   */
-  @Operation(summary = "Get rooms by room type")
-  @ApiResponses(value = {
-    @ApiResponse(responseCode = "200", description = "List of rooms with specified type")
-  })
-  @GetMapping("/type/{roomType}")
-  public List<Room> getRoomsByType(@PathVariable RoomType roomType) {
-    return roomService.getRoomsByType(roomType);
-  }
 
   /**
    * Retrieves rooms by hotel ID and room type.
@@ -177,4 +164,51 @@ public class RoomController {
   public List<Room> getRoomsByHotelIdAndType(@PathVariable int hotelId, @PathVariable RoomType roomType) {
     return roomService.getRoomsByHotelIdAndType(hotelId, roomType);
   }
+
+  /**
+   * Retrieves the room with the minimum price for a specific hotel.
+   * @param hotelId the ID of the hotel
+   * @return the room with the minimum price
+   */
+  @Operation(summary = "Get room with the minimum price for a specific hotel")
+  @GetMapping("/hotel/{hotelId}/price/min")
+  public RoomWebsitePricing getRoomWithMinPriceByHotel(@PathVariable int hotelId) {
+    return roomService.getRoomWithMinPriceByHotel(hotelId);
+  }
+
+  /**
+   * Retrieves the room with the maximum price for a specific hotel.
+   * @param hotelId the ID of the hotel
+   * @return the room with the maximum price
+   */
+  @Operation(summary = "Get room with the maximum price for a specific hotel")
+  @GetMapping("/hotel/{hotelId}/price/max")
+  public RoomWebsitePricing getRoomWithMaxPriceByHotel(@PathVariable int hotelId) {
+    return roomService.getRoomWithMaxPriceByHotel(hotelId);
+  }
+
+    /**
+     * Retrieves rooms by their capacity.
+     *
+     * @param hotelId the ID of the hotel
+     * @param capacity the capacity of the room
+     * @return list of rooms with the specified capacity
+     */
+    @Operation(summary = "Get rooms by hotel ID and capacity")
+    @ApiResponses(value = {
+        @ApiResponse(responseCode = "200", description = "List of rooms matching criteria")
+    })
+    @GetMapping("/hotel/{hotelId}/capacity/{capacity}")
+    public ResponseEntity<Object> getRoomsByHotelIdAndCapacity(@PathVariable int hotelId, @PathVariable int capacity) {
+      try {
+        logger.debug("Received request to fetch rooms for hotelId: {} and capacity: {}", hotelId, capacity);
+        List<Room> rooms = roomService.getRoomsByHotelIdAndCapacity(hotelId, capacity);
+        return ResponseEntity.ok(rooms);
+      } catch (IllegalArgumentException e) {
+        logger.error("Error: {}", e.getMessage());
+        return ResponseEntity.status(HttpStatus.NOT_FOUND).body("Hotel not found");
+      }
+    }
+
+
 }
