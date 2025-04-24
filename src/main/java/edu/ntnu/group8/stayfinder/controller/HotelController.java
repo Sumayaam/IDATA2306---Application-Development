@@ -1,5 +1,6 @@
 package edu.ntnu.group8.stayfinder.controller;
 
+import edu.ntnu.group8.stayfinder.entity.Amenity;
 import edu.ntnu.group8.stayfinder.entity.Hotel;
 import edu.ntnu.group8.stayfinder.service.HotelService;
 import io.swagger.v3.oas.annotations.Operation;
@@ -140,6 +141,13 @@ public class HotelController {
   @GetMapping("/search/country")
   public ResponseEntity<List<Hotel>> searchByCountry(@RequestParam String country) {
     return ResponseEntity.ok(hotelService.searchHotelsByCountry(country));
+  }
+
+  @CrossOrigin(origins = "http://localhost:63342")
+  @GetMapping("/{hotelId}/amenities")
+  public ResponseEntity<List<Amenity>> getAmenitiesForHotel(@PathVariable int hotelId) {
+    List<Amenity> amenities = hotelService.getAmenitiesForHotel(hotelId);
+    return ResponseEntity.ok(amenities);
   }
 
   @GetMapping("/search/location-type")

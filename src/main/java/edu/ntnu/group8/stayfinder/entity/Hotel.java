@@ -201,4 +201,22 @@ public class Hotel {
     }
     this.stars = stars;
   }
+  /**
+   * Gets the set of amenities for the hotel.
+   *
+   * @return Set of amenities.
+   */
+  public Set<Amenity> getAmenities() {
+    return amenities;
+  }
+
+  /**
+   * Sets the amenities for the hotel.
+   *
+   * @param amenities Set of amenities.
+   */
+  public void setAmenities(Set<Amenity> amenities) {
+    this.amenities = amenities;
+  }
+
 }
