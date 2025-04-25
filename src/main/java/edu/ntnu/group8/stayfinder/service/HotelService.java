@@ -21,7 +21,7 @@ import java.util.List;
 import java.util.Optional;
 
 @Service
-public class HotelService {
+public class HotelService { //TODO: Consider using a DTO for hotel data transfer
   private final HotelRepository hotelRepository;
   private final RoomRepository roomRepository;
   private final BookingService bookingService;
