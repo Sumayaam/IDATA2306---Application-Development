@@ -116,13 +116,26 @@ public class RoomController {
     @ApiResponse(responseCode = "400", description = "Invalid input")
   })
   @PostMapping
-  public ResponseEntity<Room> addRoom(@RequestBody Room room) {
+  public ResponseEntity<Object> addRoom(@RequestBody Room room) {
     try {
+      // Check if room with same number exists in the same hotel
+      List<Room> hotelRooms = roomService.getRoomsByHotelId(room.getHotel().getId());
+      boolean roomExists = hotelRooms.stream()
+        .anyMatch(existingRoom -> existingRoom.getRoomNumber() ==(room.getRoomNumber()));
+
+      if (roomExists) {
+        logger.warn("Room with number {} already exists in hotel {}",
+          room.getRoomNumber(), room.getHotel().getId());
+        return ResponseEntity.status(HttpStatus.CONFLICT)
+          .body("Room with number " + room.getRoomNumber() +
+            " already exists in this hotel");
+      }
+
       Room newRoom = roomService.addRoom(room);
       return ResponseEntity.status(HttpStatus.CREATED).body(newRoom);
     } catch (RuntimeException e) {
       logger.error("Error adding room: {}", e.getMessage());
-      return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(null);
+      return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(e.getMessage());
     }
   }
 

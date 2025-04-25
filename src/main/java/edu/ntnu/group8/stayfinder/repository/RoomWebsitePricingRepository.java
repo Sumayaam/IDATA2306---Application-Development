@@ -1,5 +1,6 @@
 package edu.ntnu.group8.stayfinder.repository;
 
+import edu.ntnu.group8.stayfinder.entity.Currency;
 import edu.ntnu.group8.stayfinder.entity.RoomWebsitePricing;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
@@ -42,7 +43,9 @@ public interface RoomWebsitePricingRepository extends JpaRepository<RoomWebsiteP
    * @param currency Currency to search for.
    * @return List of RoomWebsitePricing for the specified currency.
    */
-  List<RoomWebsitePricing> findByCurrency(String currency);
+  List<RoomWebsitePricing> findByCurrency(Currency currency);
+
+  public List<RoomWebsitePricing> findByCurrencyCurrencyCode(String currencyCode);
 
   @Query("""
     SELECT rp

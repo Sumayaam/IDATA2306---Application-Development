@@ -29,7 +29,6 @@ public class RoomService {
     this.hotelRepository = hotelRepository;
     this.roomWebsitePricingRepository = roomWebsitePricingRepository;
   }
-
   /**
    * Get all rooms.
    *
@@ -38,7 +37,6 @@ public class RoomService {
   public List<Room> getAllRooms() {
     return roomRepository.findAll();
   }
-
   /**
    * Get room by ID.
    *
