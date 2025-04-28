@@ -26,6 +26,12 @@ public interface RoomWebsitePricingRepository extends JpaRepository<RoomWebsiteP
   @Query("SELECT AVG(rwp.price) FROM RoomWebsitePricing rwp JOIN rwp.room r WHERE r.hotel.id = :hotelId")
   Double findAveragePriceByHotel(@Param("hotelId") int hotelId);
 
+  @Query("SELECT DISTINCT c.currencyCode " +
+    "FROM RoomWebsitePricing rwp " +
+    "JOIN rwp.room r " +
+    "JOIN rwp.currency c " +
+    "WHERE r.hotel.id = :hotelId")
+  List<String> findCurrencyCodeByHotelId(@Param("hotelId") int hotelId);
   // Find all room prices for a specific hotel
   @Query("SELECT rwp FROM RoomWebsitePricing rwp JOIN rwp.room r WHERE r.hotel.id = :hotelId")
   List<RoomWebsitePricing> findAllRoomPricesByHotel(@Param("hotelId") int hotelId);
