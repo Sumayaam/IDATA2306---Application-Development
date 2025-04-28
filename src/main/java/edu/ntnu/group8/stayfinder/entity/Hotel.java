@@ -51,6 +51,10 @@ public class Hotel {
   @Column(name = "photo_folder")
   private String photoFolder;
 
+  @Schema(description = "Visibility of the hotel", example = "true")
+  @Column(name = "visible", columnDefinition = "BOOLEAN DEFAULT true")
+  private boolean visible;
+
   @ManyToMany
   @JoinTable(
     name = "hotel_amenities",
@@ -221,4 +225,18 @@ public class Hotel {
    * @param photoFolder folder where the hotel photos are located
    */
   public void setPhotoFolder(String photoFolder) { this.photoFolder = photoFolder; }
+
+  /**
+   * Gets the visibility of the hotel.
+   *
+   * @return true if the hotel is visible, false if it is hidden
+   */
+  public boolean isVisible() { return visible; }
+
+  /**
+   * Sets the visibility of the hotel.
+   *
+   * @param visibility true if the hotel is visible, false if it is hidden
+   */
+  public void setVisibility(boolean visibility) { this.visible = visibility; }
 }

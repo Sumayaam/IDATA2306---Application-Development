@@ -21,6 +21,7 @@ public interface ViewedHotelRepository extends JpaRepository<ViewedHotel, Intege
   @Query("""
     SELECT v.hotel 
     FROM ViewedHotel v 
+    WHERE v.hotel.visible = true
     GROUP BY v.hotel.id 
     ORDER BY COUNT(v) DESC
 """)
@@ -38,9 +39,11 @@ public interface ViewedHotelRepository extends JpaRepository<ViewedHotel, Intege
     SELECT v.hotel 
     FROM ViewedHotel v 
     WHERE v.user.id = :userId 
+      AND v.hotel.visible = true
     ORDER BY v.viewedAt DESC
 """)
   List<Hotel> findRecentHotelsForUser(@Param("userId") int userId, Pageable pageable);
+
 
 
 

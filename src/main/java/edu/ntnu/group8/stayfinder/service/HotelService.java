@@ -180,7 +180,7 @@ public class HotelService { //TODO: Consider using a DTO for hotel data transfer
    * @return List of matching hotels.
    */
   public List<Hotel> searchHotelsByName(String name) {
-    return hotelRepository.findByNameContainingIgnoreCase(name);
+    return hotelRepository.findByNameContainingIgnoreCaseAndVisibleTrue(name);
   }
 
   /**
@@ -190,7 +190,7 @@ public class HotelService { //TODO: Consider using a DTO for hotel data transfer
    * @return List of matching hotels.
    */
   public List<Hotel> searchHotelsByCity(String city) {
-    return hotelRepository.findByCityContainingIgnoreCase(city);
+    return hotelRepository.findByCityContainingIgnoreCaseAndVisibleTrue(city);
   }
 
   /**
@@ -200,7 +200,7 @@ public class HotelService { //TODO: Consider using a DTO for hotel data transfer
    * @return List of matching hotels.
    */
   public List<Hotel> searchHotelsByCountry(String country) {
-    return hotelRepository.findByCountryContainingIgnoreCase(country);
+    return hotelRepository.findByCountryContainingIgnoreCaseAndVisibleTrue(country);
   }
 
   /**
@@ -210,7 +210,7 @@ public class HotelService { //TODO: Consider using a DTO for hotel data transfer
    * @return List of matching hotels.
    */
   public List<Hotel> searchHotelsByLocationType(String locationType) {
-    return hotelRepository.findByLocationTypeContainingIgnoreCase(locationType);
+    return hotelRepository.findByLocationTypeContainingIgnoreCaseAndVisibleTrue(locationType);
   }
 
   /**
@@ -220,7 +220,7 @@ public class HotelService { //TODO: Consider using a DTO for hotel data transfer
    * @return List of matching hotels.
    */
   public List<Hotel> searchHotelsByDescription(String description) {
-    return hotelRepository.findByDescriptionContainingIgnoreCase(description);
+    return hotelRepository.findByDescriptionContainingIgnoreCaseAndVisibleTrue(description);
   }
 
   /**
@@ -230,7 +230,7 @@ public class HotelService { //TODO: Consider using a DTO for hotel data transfer
    * @return List of matching hotels.
    */
   public List<Hotel> searchHotelsByStars(int stars) {
-    return hotelRepository.findByStars(stars);
+    return hotelRepository.findByStarsAndVisibleTrue(stars);
   }
 
     /**
@@ -242,7 +242,7 @@ public class HotelService { //TODO: Consider using a DTO for hotel data transfer
   public List<Hotel> getHotelsByNames(List<String> hotelNames) {
     Set<Hotel> result = new HashSet<>();
     for (String name : hotelNames) {
-      result.addAll(hotelRepository.findByNameContainingIgnoreCase(name));
+      result.addAll(hotelRepository.findByNameContainingIgnoreCaseAndVisibleTrue(name));
     }
     return new ArrayList<>(result);
   }
