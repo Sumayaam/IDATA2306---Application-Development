@@ -11,6 +11,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -27,13 +28,26 @@ public class HotelController {
     this.hotelService = hotelService;
   }
 
-  @Operation(summary = "Get all hotels", description = "Returns a list of all hotels available.")
+  @Operation(summary = "Get all hotels", description = "Returns a list of all hotels available (not hidden).")
   @ApiResponses(value = {
       @ApiResponse(responseCode = "200", description = "Successfully fetched hotels"),
       @ApiResponse(responseCode = "500", description = "Internal server error")
   })
   @GetMapping
   public ResponseEntity<List<Hotel>> getAllHotels() {
+    List<Hotel> hotels = hotelService.getAllVisibleHotels();
+    return new ResponseEntity<>(hotels, HttpStatus.OK);
+  }
+
+  @Operation(summary = "Admin: Get all hotels (including hidden)", description = "Admin endpoint to view all hotels.")
+  @ApiResponses(value = {
+    @ApiResponse(responseCode = "200", description = "Successfully fetched all hotels"),
+    @ApiResponse(responseCode = "403", description = "Forbidden - Admins only"),
+    @ApiResponse(responseCode = "500", description = "Internal server error")
+  })
+  @GetMapping("/admin/all")
+  @PreAuthorize("hasRole('ADMIN')")
+  public ResponseEntity<List<Hotel>> getAllHotelsAdmin() {
     List<Hotel> hotels = hotelService.getAllHotels();
     return new ResponseEntity<>(hotels, HttpStatus.OK);
   }

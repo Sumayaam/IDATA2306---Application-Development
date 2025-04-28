@@ -98,6 +98,14 @@ public interface HotelRepository extends JpaRepository<Hotel, Integer> {
   List<Hotel> findAllHotelsForAdmin();
 
   /**
+   * Find all hotels that are visible (not hidden).
+   *
+   * @return List of visible hotels.
+   */
+  List<Hotel> findByVisibleTrue();
+
+
+  /**
    * Check if a hotel exists by its ID.
    *
    * @param id The ID of the hotel.

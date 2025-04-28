@@ -119,6 +119,15 @@ public class HotelService { //TODO: Consider using a DTO for hotel data transfer
   }
 
   /**
+   * Get all visible hotels.
+   *
+   * @return List of visible hotels.
+   */
+  public List<Hotel> getAllVisibleHotels() {
+    return hotelRepository.findByVisibleTrue();
+  }
+
+  /**
    * Get a hotel by ID.
    *
    * @param id Hotel ID.
