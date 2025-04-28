@@ -2,6 +2,7 @@ package edu.ntnu.group8.stayfinder.entity;
 
 import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.persistence.*;
+import java.util.Collection;
 import java.util.Set;
 
 /**
@@ -47,11 +48,19 @@ public class Hotel {
   @Column(name = "stars")
   private int stars;
 
+  @Schema(description = "Folder where the hotel photos are located, based on the hotel name", example = "andante")
+  @Column(name = "photo_folder")
+  private String photoFolder;
+
+  @Schema(description = "Visibility of the hotel", example = "true")
+  @Column(name = "visible", columnDefinition = "BOOLEAN DEFAULT true")
+  private boolean visible;
+
   @ManyToMany
   @JoinTable(
-    name = "hotel_amenities",
-    joinColumns = @JoinColumn(name = "hotel_id"),
-    inverseJoinColumns = @JoinColumn(name = "amenity_id")
+      name = "hotel_amenities",
+      joinColumns = @JoinColumn(name = "hotel_id"),
+      inverseJoinColumns = @JoinColumn(name = "amenity_id")
   )
   private Set<Amenity> amenities;
 
@@ -70,9 +79,10 @@ public class Hotel {
    * @param locationType Type of location (e.g. city, beach, mountain)
    * @param description Description of the hotel
    * @param stars Rating of the hotel in number of stars (1-5)
+   * @param photoFolder Folder where the hotel photos are located
    */
   public Hotel(String name, int establishedYear, String city, String country,
-               String locationType, String description, int stars) {
+               String locationType, String description, int stars, String photoFolder) {
     this.name = name;
     this.establishedYear = establishedYear;
     this.city = city;
@@ -80,6 +90,7 @@ public class Hotel {
     this.locationType = locationType;
     this.description = description;
     this.setStars(stars);
+    this.photoFolder = photoFolder;
   }
 
   /**
@@ -197,8 +208,55 @@ public class Hotel {
   public void setStars(int stars) {
     if (stars < 1 || stars > 5) {
       throw new IllegalArgumentException(
-        "Stars must be a whole number between 1 and 5 (including).");
+          "Stars must be a whole number between 1 and 5 (including).");
     }
     this.stars = stars;
   }
+
+  /**
+   * Gets the amenities of the hotel.
+   *
+   * @return a collection of amenities
+   */
+  public Collection<? extends Amenity> getAmenities() {
+    return amenities;
+  }
+
+  /**
+   * Sets the amenities of the hotel.
+   * @param amenities a set of amenities
+   */
+    public void setAmenities(Set<Amenity> amenities) {
+        this.amenities = amenities;
+    }
+
+  /**
+   * Gets the folder where the hotel photos are located.
+   *
+   * @return folder where the hotel photos are located
+   */
+  public String getPhotoFolder() { return photoFolder; }
+
+  /**
+   * Sets the folder where the hotel photos are located.
+   *
+   * @param photoFolder folder where the hotel photos are located
+   */
+  public void setPhotoFolder(String photoFolder) { this.photoFolder = photoFolder; }
+
+  /**
+   * Gets the visibility of the hotel.
+   *
+   * @return true if the hotel is visible, false if it is hidden
+   */
+  public boolean isVisible() { return visible; }
+
+  /**
+   * Sets the visibility of the hotel.
+   *
+   * @param visibility true if the hotel is visible, false if it is hidden
+   */
+  public void setVisibility(boolean visibility) { this.visible = visibility; }
+
+
 }
