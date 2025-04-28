@@ -2,6 +2,7 @@ package edu.ntnu.group8.stayfinder.entity;
 
 import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.persistence.*;
+import java.util.Collection;
 import java.util.Set;
 
 /**
@@ -57,9 +58,9 @@ public class Hotel {
 
   @ManyToMany
   @JoinTable(
-    name = "hotel_amenities",
-    joinColumns = @JoinColumn(name = "hotel_id"),
-    inverseJoinColumns = @JoinColumn(name = "amenity_id")
+      name = "hotel_amenities",
+      joinColumns = @JoinColumn(name = "hotel_id"),
+      inverseJoinColumns = @JoinColumn(name = "amenity_id")
   )
   private Set<Amenity> amenities;
 
@@ -207,10 +208,27 @@ public class Hotel {
   public void setStars(int stars) {
     if (stars < 1 || stars > 5) {
       throw new IllegalArgumentException(
-        "Stars must be a whole number between 1 and 5 (including).");
+          "Stars must be a whole number between 1 and 5 (including).");
     }
     this.stars = stars;
   }
+
+  /**
+   * Gets the amenities of the hotel.
+   *
+   * @return a collection of amenities
+   */
+  public Collection<? extends Amenity> getAmenities() {
+    return amenities;
+  }
+
+  /**
+   * Sets the amenities of the hotel.
+   * @param amenities a set of amenities
+   */
+    public void setAmenities(Set<Amenity> amenities) {
+        this.amenities = amenities;
+    }
 
   /**
    * Gets the folder where the hotel photos are located.
@@ -239,4 +257,5 @@ public class Hotel {
    * @param visibility true if the hotel is visible, false if it is hidden
    */
   public void setVisibility(boolean visibility) { this.visible = visibility; }
+
 }

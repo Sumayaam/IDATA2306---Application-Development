@@ -1,5 +1,6 @@
 package edu.ntnu.group8.stayfinder.service;
 
+import edu.ntnu.group8.stayfinder.entity.Amenity;
 import edu.ntnu.group8.stayfinder.entity.BookedRoom;
 import edu.ntnu.group8.stayfinder.entity.Hotel;
 import edu.ntnu.group8.stayfinder.entity.Room;
@@ -191,6 +192,11 @@ public class HotelService { //TODO: Consider using a DTO for hotel data transfer
    */
   public List<Hotel> searchHotelsByCity(String city) {
     return hotelRepository.findByCityContainingIgnoreCaseAndVisibleTrue(city);
+  }
+  public List<Amenity> getAmenitiesForHotel(int hotelId) {
+    Hotel hotel = hotelRepository.findById(hotelId)
+        .orElseThrow(() -> new IllegalArgumentException("Hotel not found with id: " + hotelId));
+    return List.copyOf(hotel.getAmenities());
   }
 
   /**
