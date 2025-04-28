@@ -1,5 +1,6 @@
 package edu.ntnu.group8.stayfinder.controller;
 
+import edu.ntnu.group8.stayfinder.dto.HotelSummary;
 import edu.ntnu.group8.stayfinder.entity.Hotel;
 import edu.ntnu.group8.stayfinder.service.ViewedHotelService;
 import io.swagger.v3.oas.annotations.Operation;
@@ -65,9 +66,17 @@ public class ViewedHotelController {
   })
   @CrossOrigin(origins = "http://localhost:63342")  // TODO: Temporary for testing
   @GetMapping("/popular-hotels")
-  public List<Hotel> getPopularHotels(@RequestParam(defaultValue = "10") int limit) {
+  public List<HotelSummary> getPopularHotels(@RequestParam(defaultValue = "10") int limit) {
     logger.info("Fetching top {} most viewed hotels", limit);
-    return viewedHotelService.getMostViewedHotels(limit);
+    List<Hotel> hotels = viewedHotelService.getMostViewedHotels(limit);
+    return hotels.stream()
+      .map(hotel -> new HotelSummary(
+        hotel.getName(),
+        hotel.getCity(),
+        hotel.getCountry(),
+        hotel.getPhotoFolder()
+      ))
+      .toList();
   }
 
   @Operation(summary = "Get recently viewed hotels for a specific user")
@@ -77,10 +86,18 @@ public class ViewedHotelController {
   })
   @CrossOrigin(origins = "http://localhost:63342")  // TODO: Temporary for testing
   @GetMapping("/users/{userId}/recent-views")
-  public List<Hotel> getRecentViews(@PathVariable int userId,
-                                    @RequestParam(defaultValue = "10") int limit) {
+  public List<HotelSummary> getRecentViews(@PathVariable int userId,
+                                           @RequestParam(defaultValue = "10") int limit) {
     logger.info("Fetching {} most recent views for userId={}", limit, userId);
-    return viewedHotelService.getRecentHotelsForUser(userId, limit);
+    List<Hotel> hotels = viewedHotelService.getRecentHotelsForUser(userId, limit);
+    return hotels.stream()
+      .map(hotel -> new HotelSummary(
+        hotel.getName(),
+        hotel.getCity(),
+        hotel.getCountry(),
+        hotel.getPhotoFolder()
+      ))
+      .toList();
   }
 
 }

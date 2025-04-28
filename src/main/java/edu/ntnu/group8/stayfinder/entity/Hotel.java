@@ -47,6 +47,10 @@ public class Hotel {
   @Column(name = "stars")
   private int stars;
 
+  @Schema(description = "Folder where the hotel photos are located, based on the hotel name", example = "andante")
+  @Column(name = "photo_folder")
+  private String photoFolder;
+
   @ManyToMany
   @JoinTable(
     name = "hotel_amenities",
@@ -70,9 +74,10 @@ public class Hotel {
    * @param locationType Type of location (e.g. city, beach, mountain)
    * @param description Description of the hotel
    * @param stars Rating of the hotel in number of stars (1-5)
+   * @param photoFolder Folder where the hotel photos are located
    */
   public Hotel(String name, int establishedYear, String city, String country,
-               String locationType, String description, int stars) {
+               String locationType, String description, int stars, String photoFolder) {
     this.name = name;
     this.establishedYear = establishedYear;
     this.city = city;
@@ -80,6 +85,7 @@ public class Hotel {
     this.locationType = locationType;
     this.description = description;
     this.setStars(stars);
+    this.photoFolder = photoFolder;
   }
 
   /**
@@ -201,4 +207,18 @@ public class Hotel {
     }
     this.stars = stars;
   }
+
+  /**
+   * Gets the folder where the hotel photos are located.
+   *
+   * @return folder where the hotel photos are located
+   */
+  public String getPhotoFolder() { return photoFolder; }
+
+  /**
+   * Sets the folder where the hotel photos are located.
+   *
+   * @param photoFolder folder where the hotel photos are located
+   */
+  public void setPhotoFolder(String photoFolder) { this.photoFolder = photoFolder; }
 }

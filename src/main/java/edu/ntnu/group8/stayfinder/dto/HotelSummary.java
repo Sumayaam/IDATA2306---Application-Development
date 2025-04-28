@@ -1,0 +1,61 @@
+package edu.ntnu.group8.stayfinder.dto;
+
+/**
+ * Data Transfer Object (DTO) for hotel summary, showing only the most needed information about a hotel.
+ *
+ * <p> Includes name, city, country, and the name of the folder where the hotel images are stored.
+ */
+public class HotelSummary {
+  private String name;
+  private String city;
+  private String country;
+  private String photoFolder;
+
+  /**
+   * Constructs a HotelSummary DTO
+   *
+   * @param name the name of the hotel
+   * @param city the city where the hotel is located
+   * @param country the country where the hotel is located
+   * @param photoFolder the name of the folder where the hotel images are stored
+   */
+  public HotelSummary(String name, String city, String country, String photoFolder) {
+    this.name = name;
+    this.city = city;
+    this.country = country;
+    this.photoFolder = photoFolder;
+  }
+
+  // Getters and Setters
+  public String getName() {
+    return name;
+  }
+
+  public void setName(String name) {
+    this.name = name;
+  }
+
+  public String getCity() {
+    return city;
+  }
+
+  public void setCity(String city) {
+    this.city = city;
+  }
+
+  public String getCountry() {
+    return country;
+  }
+
+  public void setCountry(String country) {
+    this.country = country;
+  }
+
+  public String getPhotoFolder() {
+    return photoFolder;
+  }
+
+  public void setPhotoFolder(String photoFolder) {
+    this.photoFolder = photoFolder;
+  }
+}
