@@ -1,7 +1,10 @@
 package edu.ntnu.group8.stayfinder.repository;
 
+import edu.ntnu.group8.stayfinder.entity.Currency;
 import edu.ntnu.group8.stayfinder.entity.RoomWebsitePricing;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
@@ -40,7 +43,24 @@ public interface RoomWebsitePricingRepository extends JpaRepository<RoomWebsiteP
    * @param currency Currency to search for.
    * @return List of RoomWebsitePricing for the specified currency.
    */
-  List<RoomWebsitePricing> findByCurrency(String currency);
+  List<RoomWebsitePricing> findByCurrency(Currency currency);
 
+  public List<RoomWebsitePricing> findByCurrencyCurrencyCode(String currencyCode);
 
+  @Query("""
+    SELECT rp
+    FROM RoomWebsitePricing rp
+    JOIN rp.room r
+    WHERE r.hotel.id = :hotelId AND rp.price = (SELECT MIN(rp2.price) FROM RoomWebsitePricing rp2 JOIN rp2.room r2 WHERE r2.hotel.id = :hotelId)
+  """)
+  RoomWebsitePricing findRoomWithMinPriceByHotel(@Param("hotelId") int hotelId);
+
+  @Query("""
+    SELECT rp
+    FROM RoomWebsitePricing rp
+    JOIN rp.room r
+    WHERE r.hotel.id = :hotelId AND rp.price = (SELECT MAX(rp2.price) FROM RoomWebsitePricing rp2 JOIN rp2.room r2 WHERE r2.hotel.id = :hotelId)
+  """)
+  RoomWebsitePricing findRoomWithMaxPriceByHotel(@Param("hotelId") int hotelId);
 }
+

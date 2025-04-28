@@ -40,8 +40,9 @@ public class RoomWebsitePricing {
   @Column(name = "price")
   private double price;
 
-  @Column(name = "currency")
-  private String currency;
+  @ManyToOne
+  @JoinColumn(name = "currency_id", nullable = false)
+  private Currency currency;
 
   /**
    * Default constructor for RoomWebsitePricing.
@@ -56,7 +57,7 @@ public class RoomWebsitePricing {
    * @param price The price of the room.
    * @param currency The currency in which the price is stated.
    */
-  public RoomWebsitePricing(Website website, Room room, double price, String currency) {
+  public RoomWebsitePricing(Website website, Room room, double price, Currency currency) {
     this.website = website;
     this.room = room;
     this.id = new RoomWebsitePricingId(website.getId(), room.getId()); // Initialize composite key
@@ -105,7 +106,7 @@ public class RoomWebsitePricing {
    *
    * @return the currency of the room price.
    */
-  public String getCurrency() {
+  public Currency getCurrency() {
     return currency;
   }
 
@@ -150,7 +151,7 @@ public class RoomWebsitePricing {
    *
    * @param currency the currency to set.
    */
-  public void setCurrency(String currency) {
+  public void setCurrency(Currency currency) {
     this.currency = currency;
   }
 

@@ -40,9 +40,6 @@ public interface HotelRepository extends JpaRepository<Hotel, Integer> {
   );
 
 
-
-
-
   /**
    * Find hotels by name (case-insensitive, partial match).
    *
@@ -90,4 +87,6 @@ public interface HotelRepository extends JpaRepository<Hotel, Integer> {
    * @return List of matching hotels.
    */
   List<Hotel> findByStars(int stars);
+
+  boolean existsById(int id);
 }

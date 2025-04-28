@@ -28,10 +28,10 @@ public class ViewedHotelService {
   /**
    * Tracks a hotel view by a user.
    *
-   * @param userId The ID of the user who viewed the hotel
+   * @param userId The ID of the user who viewed the hotel. Can be NULL if not logged in.
    * @param hotelId The ID of the hotel that was viewed
    */
-  public void trackHotelView(int userId, int hotelId) {
+  public void trackHotelView(Integer userId, int hotelId) {
     User user = userRepository.findById(userId).orElseThrow();
     Hotel hotel = hotelRepository.findById(hotelId).orElseThrow();
     ViewedHotel view = new ViewedHotel(user, hotel, LocalDateTime.now());

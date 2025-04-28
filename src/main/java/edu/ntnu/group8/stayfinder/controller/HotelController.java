@@ -38,7 +38,8 @@ public class HotelController {
     return new ResponseEntity<>(hotels, HttpStatus.OK);
   }
 
-  @Operation(summary = "Search hotels by destination, check-in and check-out date, and rooms and guests", description = "Returns a list of hotels available for the specified criteria.")
+  @Operation(summary = "Search hotels by destination, check-in and check-out date, and rooms and guests",
+    description = "Returns a list of hotels available for the specified criteria.")
   @ApiResponses(value = {
       @ApiResponse(responseCode = "200", description = "Successfully fetched hotels"),
       @ApiResponse(responseCode = "500", description = "Internal server error")
@@ -56,8 +57,6 @@ public class HotelController {
     );
     return ResponseEntity.ok(hotels);
   }
-
-
 
   @Operation(summary = "Get hotels by name", description = "Returns a list of hotels whose name contains any of the given search terms.")
   @ApiResponses(value = {

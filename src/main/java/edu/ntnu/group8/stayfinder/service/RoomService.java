@@ -3,8 +3,10 @@ package edu.ntnu.group8.stayfinder.service;
 import edu.ntnu.group8.stayfinder.entity.Hotel;
 import edu.ntnu.group8.stayfinder.entity.Room;
 import edu.ntnu.group8.stayfinder.entity.RoomType;
+import edu.ntnu.group8.stayfinder.entity.RoomWebsitePricing;
 import edu.ntnu.group8.stayfinder.repository.HotelRepository;
 import edu.ntnu.group8.stayfinder.repository.RoomRepository;
+import edu.ntnu.group8.stayfinder.repository.RoomWebsitePricingRepository;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -17,14 +19,16 @@ public class RoomService {
 
   private final RoomRepository roomRepository;
   private final HotelRepository hotelRepository;
+  private final RoomWebsitePricingRepository roomWebsitePricingRepository;
   private static final Logger logger = LoggerFactory.getLogger(RoomService.class);
 
   @Autowired
-  public RoomService(RoomRepository roomRepository, HotelRepository hotelRepository) {
+  public RoomService(RoomRepository roomRepository, HotelRepository hotelRepository,
+                     RoomWebsitePricingRepository roomWebsitePricingRepository) {
     this.roomRepository = roomRepository;
     this.hotelRepository = hotelRepository;
+    this.roomWebsitePricingRepository = roomWebsitePricingRepository;
   }
-
   /**
    * Get all rooms.
    *
@@ -33,7 +37,6 @@ public class RoomService {
   public List<Room> getAllRooms() {
     return roomRepository.findAll();
   }
-
   /**
    * Get room by ID.
    *
@@ -87,27 +90,52 @@ public class RoomService {
     roomRepository.deleteById(id);
     logger.info("Deleted room with ID: {}", id);
   }
-
-  /**
-   * Get rooms by room type.
-   *
-   * @param roomType Room type.
-   * @return List of rooms with the given type.
-   */
-  public List<Room> getRoomsByType(RoomType roomType) {
-    return roomRepository.findByRoomType(roomType);
-  }
-
-
-
   /**
    * Get rooms by hotel ID and room type.
    *
-   * @param hotelId Hotel ID.
+   * @param hotelId  Hotel ID.
    * @param roomType Room type.
    * @return List of rooms for the given hotel with the specified type.
    */
   public List<Room> getRoomsByHotelIdAndType(int hotelId, RoomType roomType) {
     return roomRepository.findByHotelIdAndRoomType(hotelId, roomType);
+  }
+
+  /**
+   * Get room with minimum price for a specific hotel.
+   *
+   * @param hotelId Hotel ID.
+   * @return RoomWebsitePricing with minimum price.
+   */
+  public RoomWebsitePricing getRoomWithMinPriceByHotel(int hotelId) {
+    return roomWebsitePricingRepository.findRoomWithMinPriceByHotel(hotelId);
+  }
+
+  /**
+   * Get room with maximum price for a specific hotel.
+   *
+   * @param hotelId Hotel ID.
+   * @return RoomWebsitePricing with maximum price.
+   */
+  public RoomWebsitePricing getRoomWithMaxPriceByHotel(int hotelId) {
+    return roomWebsitePricingRepository.findRoomWithMaxPriceByHotel(hotelId);
+  }
+
+  /**
+   * Get rooms by  hotel ID and capacity.
+   *
+   * @param hotelId  hotel ID
+   * @param capacity capacity
+   * @return
+   */
+  public List<Room> getRoomsByHotelIdAndCapacity(int hotelId, int capacity) {
+    logger.debug("Checking if hotel with ID {} exists", hotelId);
+    if (!hotelRepository.existsById(hotelId)) {
+      throw new IllegalArgumentException("Hotel with ID " + hotelId + " does not exist");
+    }
+    logger.debug("Fetching rooms for hotelId: {} and capacity: {}", hotelId, capacity);
+    List<Room> rooms = roomRepository.findByHotelIdAndRoomTypeCapacity(hotelId, capacity);
+    logger.debug("Rooms fetched: {}", rooms);
+    return rooms;
   }
 }

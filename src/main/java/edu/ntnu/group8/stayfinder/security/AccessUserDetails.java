@@ -15,6 +15,7 @@ import org.springframework.security.core.userdetails.UserDetails;
 public class AccessUserDetails implements UserDetails {
   private final String email;
   private final String password;
+  private final Integer userId;
   private final List<GrantedAuthority> authorities = new LinkedList<>();
 
   /**
@@ -25,6 +26,7 @@ public class AccessUserDetails implements UserDetails {
   public AccessUserDetails(User user) {
     this.email = user.getEmail();
     this.password = user.getPassword();
+    this.userId = user.getId();
     this.convertRoles(user.getRole());
   }
 
@@ -65,6 +67,14 @@ public class AccessUserDetails implements UserDetails {
   @Override
   public String getUsername() {
     return this.email;
+  }
+
+  /**
+   * Get the user ID.
+   * @return userId
+   */
+  public Integer getUserId() {
+    return userId;
   }
 
   /**
