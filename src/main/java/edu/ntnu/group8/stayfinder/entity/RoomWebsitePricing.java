@@ -1,11 +1,9 @@
 package edu.ntnu.group8.stayfinder.entity;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.Column;
 import jakarta.persistence.EmbeddedId;
 import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.MapsId;
@@ -30,11 +28,13 @@ public class RoomWebsitePricing {
   @ManyToOne
   @MapsId("websiteId")  // Links to websiteId in RoomWebsitePricingId
   @JoinColumn(name = "website_id", nullable = false)
+  @JsonIgnore
   private Website website;
 
   @ManyToOne
   @MapsId("roomId")  // Links to roomId in RoomWebsitePricingId
   @JoinColumn(name = "room_id", nullable = false)
+  @JsonIgnore
   private Room room;
 
   @Column(name = "price")
@@ -42,7 +42,7 @@ public class RoomWebsitePricing {
 
   @ManyToOne
   @JoinColumn(name = "currency_id", nullable = false)
-  private Currency currency;
+  private Currencies currency;
 
   /**
    * Default constructor for RoomWebsitePricing.
@@ -57,7 +57,7 @@ public class RoomWebsitePricing {
    * @param price The price of the room.
    * @param currency The currency in which the price is stated.
    */
-  public RoomWebsitePricing(Website website, Room room, double price, Currency currency) {
+  public RoomWebsitePricing(Website website, Room room, double price, Currencies currency) {
     this.website = website;
     this.room = room;
     this.id = new RoomWebsitePricingId(website.getId(), room.getId()); // Initialize composite key
@@ -106,7 +106,7 @@ public class RoomWebsitePricing {
    *
    * @return the currency of the room price.
    */
-  public Currency getCurrency() {
+  public Currencies getCurrency() {
     return currency;
   }
 
@@ -151,7 +151,7 @@ public class RoomWebsitePricing {
    *
    * @param currency the currency to set.
    */
-  public void setCurrency(Currency currency) {
+  public void setCurrency(Currencies currency) {
     this.currency = currency;
   }
 

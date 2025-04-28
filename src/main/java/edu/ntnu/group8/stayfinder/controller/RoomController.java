@@ -1,5 +1,6 @@
 package edu.ntnu.group8.stayfinder.controller;
 
+import edu.ntnu.group8.stayfinder.dto.RoomPricing;
 import edu.ntnu.group8.stayfinder.entity.Room;
 import edu.ntnu.group8.stayfinder.entity.RoomType;
 import edu.ntnu.group8.stayfinder.entity.RoomWebsitePricing;
@@ -179,25 +180,89 @@ public class RoomController {
   }
 
   /**
-   * Retrieves the room with the minimum price for a specific hotel.
-   * @param hotelId the ID of the hotel
-   * @return the room with the minimum price
+   * Get the room with the minimum price for a specific hotel.
    */
   @Operation(summary = "Get room with the minimum price for a specific hotel")
+    @ApiResponses(value = {
+        @ApiResponse(responseCode = "200", description = "Room with minimum price found",
+        content = @Content(schema = @Schema(implementation = RoomWebsitePricing.class))),
+        @ApiResponse(responseCode = "404", description = "Room not found")
+    })
   @GetMapping("/hotel/{hotelId}/price/min")
-  public RoomWebsitePricing getRoomWithMinPriceByHotel(@PathVariable int hotelId) {
-    return roomService.getRoomWithMinPriceByHotel(hotelId);
+  public ResponseEntity<RoomPricing> getRoomWithMinPriceByHotel(@PathVariable int hotelId) {
+    RoomPricing result = roomService.getRoomWithMinPriceByHotel(hotelId);
+    if (result == null) {
+      return ResponseEntity.notFound().build();
+    }
+    return ResponseEntity.ok(result);
   }
 
   /**
-   * Retrieves the room with the maximum price for a specific hotel.
-   * @param hotelId the ID of the hotel
-   * @return the room with the maximum price
+   * Get the room with the maximum price for a specific hotel.
    */
   @Operation(summary = "Get room with the maximum price for a specific hotel")
   @GetMapping("/hotel/{hotelId}/price/max")
-  public RoomWebsitePricing getRoomWithMaxPriceByHotel(@PathVariable int hotelId) {
-    return roomService.getRoomWithMaxPriceByHotel(hotelId);
+    @ApiResponses(value = {
+        @ApiResponse(responseCode = "200", description = "Room with maximum price found",
+        content = @Content(schema = @Schema(implementation = RoomWebsitePricing.class))),
+        @ApiResponse(responseCode = "404", description = "Room not found")
+    })
+  public ResponseEntity<RoomPricing> getRoomWithMaxPriceByHotel(@PathVariable int hotelId) {
+    RoomPricing result = roomService.getRoomWithMaxPriceByHotel(hotelId);
+    if (result == null) {
+      return ResponseEntity.notFound().build();
+    }
+    return ResponseEntity.ok(result);
+  }
+
+  /**
+   * Get the average price of all rooms in a specific hotel.
+   */
+  @Operation(summary = "Get average price of all rooms in a specific hotel")
+  @GetMapping("/hotel/{hotelId}/price/avg")
+    @ApiResponses(value = {
+        @ApiResponse(responseCode = "200", description = "Average price found",
+        content = @Content(schema = @Schema(implementation = Double.class))),
+        @ApiResponse(responseCode = "404", description = "Hotel not found")
+    })
+  public ResponseEntity<Double> getAveragePriceByHotel(@PathVariable int hotelId) {
+    Double result = roomService.getAveragePriceByHotel(hotelId);
+    if (result == null) {
+      return ResponseEntity.notFound().build();
+    }
+    return ResponseEntity.ok(result);
+  }
+
+  /**
+   * Get all room prices for a specific hotel.
+   */
+  @Operation(summary = "Get all room prices for a specific hotel")
+  @GetMapping("/hotel/{hotelId}/prices")
+    @ApiResponses(value = {
+        @ApiResponse(responseCode = "200", description = "List of room prices found",
+        content = @Content(schema = @Schema(implementation = RoomPricing.class))),
+        @ApiResponse(responseCode = "404", description = "Hotel not found")
+    })
+  public ResponseEntity<List<RoomPricing>> getAllRoomPricesByHotel(@PathVariable int hotelId) {
+    List<RoomPricing> results = roomService.getAllRoomPricesByHotel(hotelId);
+    return ResponseEntity.ok(results);
+  }
+
+  /**
+   * Get room prices for a specific hotel filtered by room type.
+   */
+  @Operation(summary = "Get room prices for a specific hotel filtered by room type")
+  @GetMapping("/hotel/{hotelId}/type/{roomTypeId}/prices")
+    @ApiResponses(value = {
+        @ApiResponse(responseCode = "200", description = "List of room prices found",
+        content = @Content(schema = @Schema(implementation = RoomPricing.class))),
+        @ApiResponse(responseCode = "404", description = "Hotel or room type not found")
+    })
+  public ResponseEntity<List<RoomPricing>> getRoomPricesByHotelAndRoomType(
+    @PathVariable int hotelId,
+    @PathVariable int roomTypeId) {
+    List<RoomPricing> results = roomService.getRoomPricesByHotelAndRoomType(hotelId, roomTypeId);
+    return ResponseEntity.ok(results);
   }
 
     /**

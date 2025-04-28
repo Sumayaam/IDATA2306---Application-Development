@@ -10,7 +10,7 @@ import jakarta.persistence.Id;
  * Class to represent a currency.
  */
 @Entity
-public class Currency {
+public class Currencies {
   @Id
   @GeneratedValue(strategy = GenerationType.IDENTITY)
   @Column(name = "currency_id")
@@ -22,7 +22,7 @@ public class Currency {
   /**
    * Default constructor.
    */
-  public Currency() {
+  public Currencies() {
   }
 
   /**
@@ -30,7 +30,7 @@ public class Currency {
    *
    * @param currencyCode The currency code (e.g., USD, EUR)
    */
-  public Currency(String currencyCode) {
+  public Currencies(String currencyCode) {
     this.currencyCode = currencyCode;
 
   }

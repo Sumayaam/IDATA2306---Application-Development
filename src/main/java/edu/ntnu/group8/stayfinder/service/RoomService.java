@@ -1,5 +1,6 @@
 package edu.ntnu.group8.stayfinder.service;
 
+import edu.ntnu.group8.stayfinder.dto.RoomPricing;
 import edu.ntnu.group8.stayfinder.entity.Hotel;
 import edu.ntnu.group8.stayfinder.entity.Room;
 import edu.ntnu.group8.stayfinder.entity.RoomType;
@@ -7,9 +8,12 @@ import edu.ntnu.group8.stayfinder.entity.RoomWebsitePricing;
 import edu.ntnu.group8.stayfinder.repository.HotelRepository;
 import edu.ntnu.group8.stayfinder.repository.RoomRepository;
 import edu.ntnu.group8.stayfinder.repository.RoomWebsitePricingRepository;
+import java.util.stream.Collectors;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -55,7 +59,6 @@ public class RoomService {
    * @return List of rooms for the given hotel.
    */
   public List<Room> getRoomsByHotelId(int hotelId) {
-    // Verify hotel exists
     if (!hotelRepository.existsById(hotelId)) {
       throw new RuntimeException("Hotel not found with ID: " + hotelId);
     }
@@ -100,25 +103,69 @@ public class RoomService {
   public List<Room> getRoomsByHotelIdAndType(int hotelId, RoomType roomType) {
     return roomRepository.findByHotelIdAndRoomType(hotelId, roomType);
   }
-
   /**
-   * Get room with minimum price for a specific hotel.
-   *
-   * @param hotelId Hotel ID.
-   * @return RoomWebsitePricing with minimum price.
+   * Get the room with the minimum price for a specific hotel.
    */
-  public RoomWebsitePricing getRoomWithMinPriceByHotel(int hotelId) {
-    return roomWebsitePricingRepository.findRoomWithMinPriceByHotel(hotelId);
+  public RoomPricing getRoomWithMinPriceByHotel(int hotelId) {
+    Page<RoomWebsitePricing>
+      result = roomWebsitePricingRepository.findRoomsByHotelOrderByPriceAsc(hotelId, PageRequest.of(0, 1));
+    if (result.hasContent()) {
+      return mapToDto(result.getContent().get(0));
+    }
+    return null;
   }
 
   /**
-   * Get room with maximum price for a specific hotel.
-   *
-   * @param hotelId Hotel ID.
-   * @return RoomWebsitePricing with maximum price.
+   * Get the room with the maximum price for a specific hotel.
    */
-  public RoomWebsitePricing getRoomWithMaxPriceByHotel(int hotelId) {
-    return roomWebsitePricingRepository.findRoomWithMaxPriceByHotel(hotelId);
+  public RoomPricing getRoomWithMaxPriceByHotel(int hotelId) {
+    Page<RoomWebsitePricing> result = roomWebsitePricingRepository.findRoomsByHotelOrderByPriceDesc(hotelId, PageRequest.of(0, 1));
+    if (result.hasContent()) {
+      return mapToDto(result.getContent().get(0));
+    }
+    return null;
+  }
+
+  /**
+   * Get the average price of all rooms in a specific hotel.
+   */
+  public Double getAveragePriceByHotel(int hotelId) {
+    return roomWebsitePricingRepository.findAveragePriceByHotel(hotelId);
+  }
+
+  /**
+   * Get all room prices for a specific hotel.
+   */
+  public List<RoomPricing> getAllRoomPricesByHotel(int hotelId) {
+    List<RoomWebsitePricing> pricings = roomWebsitePricingRepository.findAllRoomPricesByHotel(hotelId);
+    return pricings.stream().map(this::mapToDto).collect(Collectors.toList());
+  }
+
+  /**
+   * Get room prices for a specific hotel filtered by room type.
+   */
+  public List<RoomPricing> getRoomPricesByHotelAndRoomType(int hotelId, int roomTypeId) {
+    List<RoomWebsitePricing> pricings = roomWebsitePricingRepository.findRoomPricesByHotelAndRoomType(hotelId, roomTypeId);
+    return pricings.stream().map(this::mapToDto).collect(Collectors.toList());
+  }
+
+  /**
+   * Map RoomWebsitePricing entity to RoomPricingDto.
+   */
+  private RoomPricing mapToDto(RoomWebsitePricing rwp) {
+    if (rwp == null) return null;
+
+    RoomPricing dto = new RoomPricing();
+    dto.setRoomId(rwp.getRoom().getId());
+    dto.setRoomNumber(String.valueOf(rwp.getRoom().getRoomNumber()));
+    dto.setRoomType(rwp.getRoom().getRoomType().getName());
+    dto.setWebsiteId(rwp.getWebsite().getId());
+    dto.setWebsiteName(rwp.getWebsite().getName());
+    dto.setPrice(rwp.getPrice());
+    dto.setCurrencyCode(rwp.getCurrency().getCurrencyCode());
+    dto.setHotelName(rwp.getRoom().getHotel().getName());
+
+    return dto;
   }
 
   /**
