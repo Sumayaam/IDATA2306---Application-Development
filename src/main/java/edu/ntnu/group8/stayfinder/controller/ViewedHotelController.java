@@ -45,8 +45,8 @@ public class ViewedHotelController {
   })
   @PostMapping
   public ResponseEntity<Void> trackView(@RequestBody Map<String, Integer> payload) {
-    int userId = payload.get("userId");
-    int hotelId = payload.get("hotelId");
+    Integer userId = payload.get("userId"); // NULL allowed
+    Integer hotelId = payload.get("hotelId");
 
     logger.info("Tracking hotel view: userId={}, hotelId={}", userId, hotelId);
 
@@ -69,14 +69,7 @@ public class ViewedHotelController {
   public List<HotelSummary> getPopularHotels(@RequestParam(defaultValue = "10") int limit) {
     logger.info("Fetching top {} most viewed hotels", limit);
     List<Hotel> hotels = viewedHotelService.getMostViewedHotels(limit);
-    return hotels.stream()
-      .map(hotel -> new HotelSummary(
-        hotel.getName(),
-        hotel.getCity(),
-        hotel.getCountry(),
-        hotel.getPhotoFolder()
-      ))
-      .toList();
+    return convertToHotelSummaries(hotels);
   }
 
   @Operation(summary = "Get recently viewed hotels for a specific user")
@@ -90,6 +83,19 @@ public class ViewedHotelController {
                                            @RequestParam(defaultValue = "10") int limit) {
     logger.info("Fetching {} most recent views for userId={}", limit, userId);
     List<Hotel> hotels = viewedHotelService.getRecentHotelsForUser(userId, limit);
+    return convertToHotelSummaries(hotels);
+  }
+
+  /**
+   * Convert a list of Hotel entities to a list of HotelSummary DTOs.
+   *
+   * <p>HotelSummaryDTOs include hotel name, location (city + country), and the
+   * name of the folder where images are stored.</p>
+   *
+   * @param hotels the list of Hotel entities
+   * @return a list of HotelSummary DTOs
+   */
+  private List<HotelSummary> convertToHotelSummaries(List<Hotel> hotels) {
     return hotels.stream()
       .map(hotel -> new HotelSummary(
         hotel.getName(),
