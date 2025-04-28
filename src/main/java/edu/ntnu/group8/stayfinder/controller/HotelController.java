@@ -52,6 +52,28 @@ public class HotelController {
     return new ResponseEntity<>(hotels, HttpStatus.OK);
   }
 
+  @Operation(summary = "Admin: Update hotel visibility", description = "Allows admin to hide or unhide a hotel.")
+  @ApiResponses(value = {
+    @ApiResponse(responseCode = "200", description = "Hotel visibility updated successfully"),
+    @ApiResponse(responseCode = "404", description = "Hotel not found"),
+    @ApiResponse(responseCode = "403", description = "Forbidden - Admins only"),
+    @ApiResponse(responseCode = "500", description = "Internal server error")
+  })
+  @PutMapping("/admin/{id}/visibility")
+  @PreAuthorize("hasRole('ADMIN')")
+  public ResponseEntity<Hotel> updateHotelVisibility(
+    @PathVariable int id,
+    @RequestParam boolean visible
+  ) {
+    try {
+      Hotel updatedHotel = hotelService.updateHotelVisibility(id, visible);
+      return ResponseEntity.ok(updatedHotel);
+    } catch (RuntimeException e) {
+      throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Hotel not found", e);
+    }
+  }
+
+
   @Operation(summary = "Search hotels by destination, check-in and check-out date, and rooms and guests",
     description = "Returns a list of hotels available for the specified criteria.")
   @ApiResponses(value = {

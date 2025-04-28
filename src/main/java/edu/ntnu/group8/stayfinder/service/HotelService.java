@@ -8,6 +8,7 @@ import edu.ntnu.group8.stayfinder.entity.RoomType;
 import edu.ntnu.group8.stayfinder.repository.HotelRepository;
 import edu.ntnu.group8.stayfinder.repository.RoomRepository;
 import edu.ntnu.group8.stayfinder.repository.RoomTypeRepository;
+import jakarta.transaction.Transactional;
 import java.time.LocalDate;
 import java.util.HashSet;
 import java.util.Set;
@@ -261,6 +262,23 @@ public class HotelService { //TODO: Consider using a DTO for hotel data transfer
     }
     return new ArrayList<>(result);
   }
+
+  /**
+   * Update the visibility of a hotel.
+   *
+   * @param hotelId The ID of the hotel to update.
+   * @param visible The new visibility status (true for visible, false for hidden).
+   *
+   * @return The updated hotel.
+   */
+  @Transactional
+  public Hotel updateHotelVisibility(int hotelId, boolean visible) {
+    Hotel hotel = hotelRepository.findById(hotelId)
+      .orElseThrow(() -> new RuntimeException("Hotel not found"));
+    hotel.setVisibility(visible);
+    return hotelRepository.save(hotel);
+  }
+
 
 
 }
