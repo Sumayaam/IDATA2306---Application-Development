@@ -10,6 +10,19 @@ public class RoomPricing {
   private String currencyCode;
   private String hotelName;
 
+  public RoomPricing(int roomId, String roomNumber, String roomType,
+                     int websiteId, String websiteName, double price,
+                     String currencyCode, String hotelName) {
+    this.roomId = roomId;
+    this.roomNumber = roomNumber;
+    this.roomType = roomType;
+    this.websiteId = websiteId;
+    this.websiteName = websiteName;
+    this.price = price;
+    this.currencyCode = currencyCode;
+    this.hotelName = hotelName;
+  }
+
   // Getters and setters
   public int getRoomId() {
     return roomId;

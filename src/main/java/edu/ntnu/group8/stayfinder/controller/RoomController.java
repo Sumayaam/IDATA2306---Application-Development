@@ -1,6 +1,8 @@
 package edu.ntnu.group8.stayfinder.controller;
 
+import edu.ntnu.group8.stayfinder.dto.AveragePriceResponse;
 import edu.ntnu.group8.stayfinder.dto.RoomPricing;
+import edu.ntnu.group8.stayfinder.dto.RoomPricingSummary;
 import edu.ntnu.group8.stayfinder.entity.Room;
 import edu.ntnu.group8.stayfinder.entity.RoomType;
 import edu.ntnu.group8.stayfinder.entity.RoomWebsitePricing;
@@ -11,6 +13,7 @@ import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import java.util.List;
+import java.util.Map;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -219,18 +222,25 @@ public class RoomController {
    * Get the average price of all rooms in a specific hotel.
    */
   @Operation(summary = "Get average price of all rooms in a specific hotel")
-  @GetMapping("/hotel/{hotelId}/price/avg")
     @ApiResponses(value = {
         @ApiResponse(responseCode = "200", description = "Average price found",
-        content = @Content(schema = @Schema(implementation = Double.class))),
+        content = @Content(schema = @Schema(implementation = AveragePriceResponse.class))),
         @ApiResponse(responseCode = "404", description = "Hotel not found")
     })
-  public ResponseEntity<Double> getAveragePriceByHotel(@PathVariable int hotelId) {
-    Double result = roomService.getAveragePriceByHotel(hotelId);
-    if (result == null) {
+  @GetMapping("/hotel/{hotelId}/price/avg")
+
+  public ResponseEntity<AveragePriceResponse> getAveragePriceByHotel(@PathVariable int hotelId) {
+    Map<String, Object> result = roomService.getAveragePriceByHotel(hotelId);
+
+    if (result == null || result.isEmpty() || !result.containsKey("averagePrice")) {
       return ResponseEntity.notFound().build();
     }
-    return ResponseEntity.ok(result);
+
+    Double averagePrice = (Double) result.get("averagePrice");
+    String currencyCode = (String) result.get("currencyCode");
+
+    AveragePriceResponse response = new AveragePriceResponse(averagePrice, currencyCode);
+    return ResponseEntity.ok(response);
   }
 
   /**
@@ -288,5 +298,19 @@ public class RoomController {
       }
     }
 
+  /**
+   * Get summarized room pricing for a specific hotel.
+   *
+   * @param hotelId the ID of the hotel
+   * @return a list of maps containing room type, website name, and price
+   */
+  @GetMapping("/hotel/{hotelId}/pricing-summary")
+  public ResponseEntity<List<RoomPricingSummary>> getPricingSummary(@PathVariable int hotelId) {
+    List<RoomPricingSummary> summaries = roomService.getRoomPricingSummary(hotelId);
+    return ResponseEntity.ok(summaries);
+  }
 
 }
+
+
+
