@@ -1,4 +1,4 @@
-package edu.ntnu.group8.stayfinder.price;
+package edu.ntnu.group8.stayfinder.service;
 
 import org.json.JSONObject;
 import org.springframework.stereotype.Service;
