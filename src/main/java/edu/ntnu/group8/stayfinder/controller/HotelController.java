@@ -28,6 +28,11 @@ public class HotelController {
     this.hotelService = hotelService;
   }
 
+  /**
+   * Get all hotels (not hidden).
+   *
+   * @return all hotels that are not hidden.
+   */
   @Operation(summary = "Get all hotels (not hidden)", description = "Returns a list of all hotels available (not hidden).")
   @ApiResponses(value = {
       @ApiResponse(responseCode = "200", description = "Successfully fetched hotels"),
@@ -39,6 +44,11 @@ public class HotelController {
     return new ResponseEntity<>(hotels, HttpStatus.OK);
   }
 
+  /**
+   * Get all hotels (including hidden).
+   *
+   * @return all hotels, with any visibility status.
+   */
   @Operation(summary = "Admin: Get all hotels (including hidden)", description = "Admin endpoint to view all hotels.")
   @ApiResponses(value = {
     @ApiResponse(responseCode = "200", description = "Successfully fetched all hotels"),
@@ -52,6 +62,13 @@ public class HotelController {
     return new ResponseEntity<>(hotels, HttpStatus.OK);
   }
 
+  /**
+   * Update hotel visibility.
+   *
+   * @param id the ID of the hotel to update.
+   * @param visible {@code true} to show the hotel, {@code false} to hide it.
+   * @return the updated hotel.
+   */
   @Operation(summary = "Admin: Update hotel visibility", description = "Allows admin to hide or unhide a hotel.")
   @ApiResponses(value = {
     @ApiResponse(responseCode = "200", description = "Hotel visibility updated successfully"),
@@ -73,7 +90,16 @@ public class HotelController {
     }
   }
 
-
+  /**
+   * Search hotels by destination, check-in and check-out date, number of rooms, and guests.
+   *
+   * @param destination the destination to search for. Can be a hotel name, a city, or country.
+   * @param fromDate the check-in date.
+   * @param toDate the check-out date.
+   * @param numberOfRooms the number of rooms to book.
+   * @param guests the total number of guests.
+   * @return a list of hotels that match the search criteria.
+   */
   @Operation(summary = "Search hotels by destination, check-in and check-out date, and rooms and guests",
     description = "Returns a list of hotels available for the specified criteria.")
   @ApiResponses(value = {
@@ -94,18 +120,29 @@ public class HotelController {
     return ResponseEntity.ok(hotels);
   }
 
+  /**
+   * Get hotels by name.
+   *
+   * @param hotelNames the list of hotel names to search for.
+   * @return a list of hotels whose names contain any of the given search terms.
+   */
   @Operation(summary = "Get hotels by name", description = "Returns a list of hotels whose name contains any of the given search terms.")
   @ApiResponses(value = {
       @ApiResponse(responseCode = "200", description = "Successfully fetched hotels"),
       @ApiResponse(responseCode = "500", description = "Internal server error")
   })
-  @CrossOrigin(origins = "http://localhost:63342")
   @GetMapping("/search/by-names")
   public ResponseEntity<List<Hotel>> getHotelsByNames(@RequestParam List<String> hotelNames) {
     List<Hotel> hotels = hotelService.getHotelsByNames(hotelNames);
     return new ResponseEntity<>(hotels, HttpStatus.OK);
   }
 
+  /**
+   * Get a hotel by ID.
+   *
+   * @param id the ID of the hotel to retrieve.
+   * @return the hotel with the specified ID.
+   */
   @Operation(summary = "Get a hotel by ID", description = "Retrieves a specific hotel from the database.")
   @ApiResponses(value = {
       @ApiResponse(responseCode = "200", description = "Hotel found"),
@@ -121,6 +158,12 @@ public class HotelController {
     }
   }
 
+  /**
+   * Add a new hotel.
+   *
+   * @param hotel the hotel to add.
+   * @return the created hotel.
+   */
   @Operation(summary = "Add a new hotel", description = "Adds a new hotel to the database.")
   @ApiResponses(value = {
       @ApiResponse(responseCode = "201", description = "Hotel successfully created"),
@@ -136,6 +179,13 @@ public class HotelController {
     }
   }
 
+  /**
+   * Update an existing hotel.
+   *
+   * @param id the ID of the hotel to update.
+   * @param hotel the updated hotel information.
+   * @return the updated hotel.
+   */
   @Operation(summary = "Update an existing hotel", description = "Updates an existing hotel in the database.")
   @ApiResponses(value = {
       @ApiResponse(responseCode = "200", description = "Hotel successfully updated"),
@@ -151,6 +201,12 @@ public class HotelController {
     }
   }
 
+  /**
+   * Delete a hotel.
+   *
+   * @param id the ID of the hotel to delete.
+   * @return a message indicating the result of the operation.
+   */
   @Operation(summary = "Delete a hotel", description = "Deletes a hotel from the database.")
   @ApiResponses(value = {
       @ApiResponse(responseCode = "200", description = "Hotel successfully deleted"),
@@ -167,7 +223,7 @@ public class HotelController {
     }
   }
 
-  @CrossOrigin(origins = "http://localhost:63342")
+
   @GetMapping("/search/city")
   public ResponseEntity<List<Hotel>> searchByCity(@RequestParam String city) {
     return ResponseEntity.ok(hotelService.searchHotelsByCity(city));
@@ -178,12 +234,31 @@ public class HotelController {
     return ResponseEntity.ok(hotelService.searchHotelsByCountry(country));
   }
 
-  @CrossOrigin(origins = "http://localhost:63342")
+  /**
+   * Get amenities for a specific hotel.
+   *
+   * @param hotelId the ID of the hotel for which to fetch amenities.
+   * @return a ResponseEntity containing a list of amenities.
+   * @throws ResponseStatusException if the hotel is not found.
+   */
+  @Operation(summary = "Get amenities for a specific hotel", description = "Returns a list of amenities for the specified hotel.")
+  @ApiResponses(value = {
+    @ApiResponse(responseCode = "200", description = "Successfully fetched amenities"),
+    @ApiResponse(responseCode = "404", description = "Hotel not found"),
+    @ApiResponse(responseCode = "500", description = "Internal server error")
+  })
   @GetMapping("/{hotelId}/amenities")
   public ResponseEntity<List<Amenity>> getAmenitiesForHotel(@PathVariable int hotelId) {
-    List<Amenity> amenities = hotelService.getAmenitiesForHotel(hotelId);
-    return ResponseEntity.ok(amenities);
+    try {
+      List<Amenity> amenities = hotelService.getAmenitiesForHotel(hotelId);
+      return ResponseEntity.ok(amenities);
+    } catch (RuntimeException e) {
+      throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Hotel not found", e);
+    } catch (Exception e) {
+      return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).build();
+    }
   }
+
 
   @GetMapping("/search/location-type")
   public ResponseEntity<List<Hotel>> searchByLocationType(@RequestParam String locationType) {

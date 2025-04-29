@@ -48,7 +48,7 @@ public class BookingController {
     return ResponseEntity.ok("Booking successful. Booking number: " + bookingNumber);
   }
 
-  @Operation(
+  @Operation( //TODO: Secure this endpoint
     summary = "Get all bookings for a user",
     description = "Returns a list of all rooms booked by the specified user."
   )

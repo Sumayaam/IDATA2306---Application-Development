@@ -79,7 +79,7 @@ public class JwtUtil {
 
 
   /**
-   * Extract the user ID from the JWT token.
+   * Extract the expiration date from the JWT token.
    *
    * @param token JWT token to extract from
    *
