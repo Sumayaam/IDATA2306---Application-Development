@@ -6,6 +6,7 @@ package edu.ntnu.group8.stayfinder.dto;
  * <p> Includes name, city, country, and the name of the folder where the hotel images are stored.
  */
 public class HotelSummary {
+  private int hotel_id;
   private String name;
   private String city;
   private String country;
@@ -14,19 +15,24 @@ public class HotelSummary {
   /**
    * Constructs a HotelSummary DTO
    *
+   * @param hotel_id the ID of the hotel
    * @param name the name of the hotel
    * @param city the city where the hotel is located
    * @param country the country where the hotel is located
    * @param photoFolder the name of the folder where the hotel images are stored
    */
-  public HotelSummary(String name, String city, String country, String photoFolder) {
+  public HotelSummary(int hotel_id, String name, String city, String country, String photoFolder) {
+    this.hotel_id = hotel_id;
     this.name = name;
     this.city = city;
     this.country = country;
     this.photoFolder = photoFolder;
   }
 
-  // Getters and Setters
+  public int getId() { return hotel_id; }
+
+  public void setId(int hotel_id) { this.hotel_id = hotel_id; }
+
   public String getName() {
     return name;
   }

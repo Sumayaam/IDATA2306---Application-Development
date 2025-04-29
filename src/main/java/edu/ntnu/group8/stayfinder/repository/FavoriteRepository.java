@@ -1,5 +1,6 @@
 package edu.ntnu.group8.stayfinder.repository;
 
+import edu.ntnu.group8.stayfinder.entity.Folder;
 import java.util.List;
 import org.springframework.data.jpa.repository.JpaRepository;
 import edu.ntnu.group8.stayfinder.entity.Favorite;
@@ -20,4 +21,12 @@ public interface FavoriteRepository extends JpaRepository<Favorite, Integer> {
    * @param folderId the ID of the folder whose favorites should be deleted
    */
   void deleteByFolderId(int folderId);
+
+  /**
+   * Find all favorites associated with a specific folder.
+   *
+   * @param folder the Folder entity
+   * @return a list of Favorite entities associated with the given folder
+   */
+  List<Favorite> findByFolder(Folder folder);
 }

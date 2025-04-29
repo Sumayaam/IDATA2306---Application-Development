@@ -1,6 +1,8 @@
 package edu.ntnu.group8.stayfinder.service;
 
+import edu.ntnu.group8.stayfinder.dto.FavoriteDTO;
 import edu.ntnu.group8.stayfinder.dto.FolderDTO;
+import edu.ntnu.group8.stayfinder.dto.HotelSummary;
 import edu.ntnu.group8.stayfinder.entity.Favorite;
 import edu.ntnu.group8.stayfinder.entity.Folder;
 import edu.ntnu.group8.stayfinder.entity.Hotel;
@@ -10,6 +12,7 @@ import edu.ntnu.group8.stayfinder.repository.FolderRepository;
 import edu.ntnu.group8.stayfinder.repository.HotelRepository;
 import edu.ntnu.group8.stayfinder.dto.AddFavoriteDTO;
 import edu.ntnu.group8.stayfinder.repository.UserRepository;
+import java.util.stream.Collectors;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -48,7 +51,7 @@ public class FolderFavoriteService {
    * @param dto the DTO containing folderId and hotelId
    * @return the created Favorite entity
    */
-  public Favorite addFavoriteToFolder(AddFavoriteDTO dto) {
+  public FavoriteDTO addFavorite(AddFavoriteDTO dto) {
     Folder folder = folderRepository.findById(dto.getFolderId())
       .orElseThrow(() -> new IllegalArgumentException("Folder not found"));
 
@@ -60,8 +63,20 @@ public class FolderFavoriteService {
     favorite.setHotel(hotel);
     favorite.setFavoritedAt(LocalDateTime.now());
 
-    return favoriteRepository.save(favorite);
+    Favorite saved = favoriteRepository.save(favorite);
+
+    HotelSummary hotelSummary = new HotelSummary(
+      hotel.getId(),
+      hotel.getName(),
+      hotel.getCity(),
+      hotel.getCountry(),
+      hotel.getPhotoFolder()
+    );
+
+    return new FavoriteDTO(saved.getId(), saved.getFavoritedAt(), hotelSummary);
   }
+
+
 
   /**
    * Get all favorites in a folder.
@@ -69,9 +84,26 @@ public class FolderFavoriteService {
    * @param folderId the ID of the folder to retrieve favorites from
    * @return a list of Favorite entities in the specified folder
    */
-  public List<Favorite> getFavoritesInFolder(int folderId) {
-    return favoriteRepository.findByFolderId(folderId);
+  public List<HotelSummary> getFavoritesInFolder(int folderId) {
+    Folder folder = folderRepository.findById(folderId)
+      .orElseThrow(() -> new IllegalArgumentException("Folder not found"));
+
+    List<Favorite> favorites = favoriteRepository.findByFolder(folder);
+
+    return favorites.stream()
+      .map(fav -> {
+        Hotel hotel = fav.getHotel();
+        return new HotelSummary(
+          hotel.getId(),
+          hotel.getName(),
+          hotel.getCity(),
+          hotel.getCountry(),
+          hotel.getPhotoFolder()
+        );
+      })
+      .collect(Collectors.toList());
   }
+
 
   /**
    * Move a favorite to a new folder.
@@ -97,9 +129,14 @@ public class FolderFavoriteService {
    * @param favoriteId the ID of the favorite to delete
    */
   public void deleteFavorite(int favoriteId) {
-    favoriteRepository.deleteById(favoriteId);
-  }
+    Favorite favorite = favoriteRepository.findById(favoriteId)
+      .orElseThrow(() -> new IllegalArgumentException("Favorite not found"));
 
+    int ownerId = favorite.getFolder().getUser().getId();
+    //TODO: Verify that this user is the owner of the folder
+
+    favoriteRepository.delete(favorite);
+  }
   /**
    * Delete a folder and all its favorites.
    *

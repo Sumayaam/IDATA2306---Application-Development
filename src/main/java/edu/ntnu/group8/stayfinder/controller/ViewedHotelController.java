@@ -98,6 +98,7 @@ public class ViewedHotelController {
   private List<HotelSummary> convertToHotelSummaries(List<Hotel> hotels) {
     return hotels.stream()
       .map(hotel -> new HotelSummary(
+        hotel.getId(),
         hotel.getName(),
         hotel.getCity(),
         hotel.getCountry(),

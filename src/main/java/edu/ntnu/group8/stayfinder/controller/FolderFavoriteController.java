@@ -1,6 +1,8 @@
 package edu.ntnu.group8.stayfinder.controller;
 
+import edu.ntnu.group8.stayfinder.dto.FavoriteDTO;
 import edu.ntnu.group8.stayfinder.dto.FolderDTO;
+import edu.ntnu.group8.stayfinder.dto.HotelSummary;
 import edu.ntnu.group8.stayfinder.entity.Favorite;
 import edu.ntnu.group8.stayfinder.entity.Folder;
 import edu.ntnu.group8.stayfinder.service.FolderFavoriteService;
@@ -31,9 +33,12 @@ public class FolderFavoriteController {
    * @return the created Favorite entity
    */
   @PostMapping("/{folderId}/favorites")
-  public ResponseEntity<Favorite> addFavoriteToFolder(@PathVariable int folderId, @RequestBody AddFavoriteDTO dto) {
+  public ResponseEntity<FavoriteDTO> addFavorite(
+    @PathVariable int folderId,
+    @RequestBody AddFavoriteDTO dto
+  ) {
     dto.setFolderId(folderId);
-    Favorite favorite = folderFavoriteService.addFavoriteToFolder(dto);
+    FavoriteDTO favorite = folderFavoriteService.addFavorite(dto);
     return ResponseEntity.ok(favorite);
   }
 
@@ -44,8 +49,8 @@ public class FolderFavoriteController {
    * @return a list of Favorite entities in the specified folder
    */
   @GetMapping("/{folderId}/favorites")
-  public ResponseEntity<List<Favorite>> getFavoritesInFolder(@PathVariable int folderId) {
-    List<Favorite> favorites = folderFavoriteService.getFavoritesInFolder(folderId);
+  public ResponseEntity<List<HotelSummary>> getFavoritesInFolder(@PathVariable int folderId) {
+    List<HotelSummary> favorites = folderFavoriteService.getFavoritesInFolder(folderId);
     return ResponseEntity.ok(favorites);
   }
 
