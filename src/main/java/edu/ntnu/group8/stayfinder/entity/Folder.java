@@ -1,12 +1,12 @@
 package edu.ntnu.group8.stayfinder.entity;
 
 import jakarta.persistence.*;
+import java.time.LocalDateTime;
 import java.time.LocalTime;
 
 /**
- * edu.ntnu.group8.stayfinder.entity.Folder class
+ * Represents a folder that can contain favorites.
  */
-
 @Entity
 @Table (name = "folders")
 public class Folder {
@@ -20,10 +20,11 @@ public class Folder {
   private String name;
 
   @Column(name = "created_at")
-  private LocalTime createdAt;
+  private LocalDateTime createdAt;
 
-  //TODO: Add user_id as foreign key when creating user class
-
+  @ManyToOne
+  @JoinColumn(name = "user_id", nullable = false) //foreign key
+  private User user;
 
   /**
    * Default constructor
@@ -37,7 +38,7 @@ public class Folder {
      * @param name the name of the folder
      * @param createdAt the timestamp when the folder was created
      */
-    public Folder(String name, LocalTime createdAt) {
+    public Folder(String name, LocalDateTime createdAt) {
         this.name = name;
         this.createdAt = createdAt;
     }
@@ -65,7 +66,7 @@ public class Folder {
    *
    * @return the timestamp when the folder was created
    */
-  public LocalTime getCreatedAt() {
+  public LocalDateTime getCreatedAt() {
     return createdAt;
   }
 
@@ -74,7 +75,7 @@ public class Folder {
    *
    * @param createdAt the new creation timestamp
    */
-  public void setCreatedAt(LocalTime createdAt) {
+  public void setCreatedAt(LocalDateTime createdAt) {
     this.createdAt = createdAt;
   }
 
@@ -83,8 +84,35 @@ public class Folder {
    *
    * @return the folder ID
    */
-  public int getId() {
+  public int getFolderId() {
     return id;
+  }
+
+  /**
+   * Sets the unique ID of the folder.
+   *
+   * @param id the new folder ID
+   */
+  public void setFolderId(int id) {
+    this.id = id;
+  }
+
+  /**
+   * Gets the user associated with the folder.
+   *
+   * @return the user object
+   */
+  public User getUser() {
+    return user;
+  }
+
+  /**
+   * Sets the user associated with the folder.
+   *
+   * @param user the user object
+   */
+  public void setUser(User user) {
+    this.user = user;
   }
 
 

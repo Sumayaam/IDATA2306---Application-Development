@@ -1,6 +1,7 @@
 package edu.ntnu.group8.stayfinder.entity;
 
 import jakarta.persistence.*;
+import java.time.LocalDateTime;
 import java.time.LocalTime;
 
 @Entity
@@ -21,7 +22,7 @@ public class Favorite {
   private Hotel hotel;
 
   @Column(name = "favorited_at")
-  private LocalTime favoritedAt;
+  private LocalDateTime favoritedAt;
 
 
   /**
@@ -31,7 +32,7 @@ public class Favorite {
 
   }
 
-  public Favorite(Folder folder, Hotel hotel, LocalTime favoritedAt) {
+  public Favorite(Folder folder, Hotel hotel, LocalDateTime favoritedAt) {
     this.folder = folder;
     this.hotel = hotel;
     this.favoritedAt = favoritedAt;
@@ -78,7 +79,7 @@ public class Favorite {
    *
    * @return the date and time when the hotel was added to favorites
    */
-  public LocalTime getFavoritedAt() {
+  public LocalDateTime getFavoritedAt() {
     return favoritedAt;
   }
 
@@ -87,7 +88,7 @@ public class Favorite {
    *
    * @param favoritedAt the date and time to set
    */
-  public void setFavoritedAt(LocalTime favoritedAt) {
+  public void setFavoritedAt(LocalDateTime favoritedAt) {
     this.favoritedAt = favoritedAt;
   }
 

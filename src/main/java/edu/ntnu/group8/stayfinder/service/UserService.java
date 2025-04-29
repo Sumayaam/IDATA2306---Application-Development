@@ -29,6 +29,18 @@ public class UserService implements UserDetailsService {
   UserRepository userRepository;
 
   /**
+   * Find a user by their ID.
+   *
+   * @param userId the ID of the user to find
+   * @return the User object if found
+   * @throws IllegalArgumentException if the user is not found
+   */
+  public User findUserById(int userId) {
+    return userRepository.findById(userId)
+      .orElseThrow(() -> new IllegalArgumentException("User not found: " + userId));
+  }
+
+  /**
    * Load user by username, where email is used as username.
    *
    * @param email Email of the user

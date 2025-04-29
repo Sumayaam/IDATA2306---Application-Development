@@ -29,4 +29,11 @@ public interface FolderRepository extends JpaRepository<Folder, Integer> {
    */
   List<Folder> findByCreatedAt(LocalTime createdAt);
 
+  /**
+   * Find folders by the user ID.
+   *
+   * @param userId the ID of the user
+   * @return a list of folders associated with the given user ID
+   */
+  List<Folder> findByUserId(int userId);
 }
