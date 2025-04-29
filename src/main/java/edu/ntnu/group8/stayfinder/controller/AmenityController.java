@@ -98,10 +98,11 @@ public class AmenityController {
    * @return The created amenity.
    */
   @PreAuthorize("hasRole('ADMIN')")
-  @Operation(summary = "Add new amenity", description = "Adds a new amenity to the database.")
+  @Operation(summary = "Admin: Add new amenity", description = "Adds a new amenity to the database.")
   @ApiResponses({
     @ApiResponse(responseCode = "201", description = "Amenity successfully created"),
-    @ApiResponse(responseCode = "400", description = "Invalid input")
+    @ApiResponse(responseCode = "400", description = "Invalid input"),
+    @ApiResponse(responseCode = "403", description = "Forbidden - Admins only")
   })
   @PostMapping
   public ResponseEntity<Amenity> addAmenity(@RequestBody Amenity amenity) {
@@ -124,10 +125,11 @@ public class AmenityController {
    * @return The updated amenity.
    */
   @PreAuthorize("hasRole('ADMIN')")
-  @Operation(summary = "Update existing amenity", description = "Updates an existing amenity in the database.")
+  @Operation(summary = "Admin: Update existing amenity", description = "Updates an existing amenity in the database.")
   @ApiResponses({
     @ApiResponse(responseCode = "200", description = "Amenity successfully updated"),
     @ApiResponse(responseCode = "400", description = "Invalid input"),
+    @ApiResponse(responseCode = "403", description = "Forbidden - Admins only"),
     @ApiResponse(responseCode = "404", description = "Amenity not found")
   })
   @PutMapping("/{id}")
@@ -150,9 +152,10 @@ public class AmenityController {
    * @return A success message if deletion was successful.
    */
   @PreAuthorize("hasRole('ADMIN')")
-  @Operation(summary = "Delete amenity", description = "Deletes an amenity from the database.")
+  @Operation(summary = "Admin: Delete amenity", description = "Deletes an amenity from the database.")
   @ApiResponses({
     @ApiResponse(responseCode = "200", description = "Amenity successfully deleted"),
+    @ApiResponse(responseCode = "403", description = "Forbidden - Admins only"),
     @ApiResponse(responseCode = "500", description = "Internal server error")
   })
   @DeleteMapping("/{id}")
