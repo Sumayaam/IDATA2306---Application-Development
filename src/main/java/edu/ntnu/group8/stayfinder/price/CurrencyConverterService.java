@@ -16,7 +16,7 @@ import java.util.logging.Logger;
  * The conversion is done using an external API that provides the latest exchange rates.
  */
 @Service
-public class CurrencyConverter {
+public class CurrencyConverterService {
 
     // Logger for logging errors and information
     private static final Logger LOGGER = Logger.getLogger(CurrencyConverterService.class.getName());
