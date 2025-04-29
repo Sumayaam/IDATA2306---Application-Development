@@ -28,7 +28,7 @@ public class HotelController {
     this.hotelService = hotelService;
   }
 
-  @Operation(summary = "Get all hotels", description = "Returns a list of all hotels available (not hidden).")
+  @Operation(summary = "Get all hotels (not hidden)", description = "Returns a list of all hotels available (not hidden).")
   @ApiResponses(value = {
       @ApiResponse(responseCode = "200", description = "Successfully fetched hotels"),
       @ApiResponse(responseCode = "500", description = "Internal server error")

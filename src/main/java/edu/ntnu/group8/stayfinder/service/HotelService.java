@@ -1,16 +1,16 @@
 package edu.ntnu.group8.stayfinder.service;
 
 import edu.ntnu.group8.stayfinder.entity.Amenity;
-import edu.ntnu.group8.stayfinder.entity.BookedRoom;
 import edu.ntnu.group8.stayfinder.entity.Hotel;
 import edu.ntnu.group8.stayfinder.entity.Room;
-import edu.ntnu.group8.stayfinder.entity.RoomType;
 import edu.ntnu.group8.stayfinder.repository.HotelRepository;
 import edu.ntnu.group8.stayfinder.repository.RoomRepository;
-import edu.ntnu.group8.stayfinder.repository.RoomTypeRepository;
 import jakarta.transaction.Transactional;
 import java.time.LocalDate;
+import java.util.ArrayList;
 import java.util.HashSet;
+import java.util.List;
+import java.util.Optional;
 import java.util.Set;
 import java.util.stream.Collectors;
 import org.slf4j.Logger;
@@ -18,12 +18,11 @@ import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Optional;
-
+/**
+ * Service class for managing hotels and hotel-related operations.
+ */
 @Service
-public class HotelService { //TODO: Consider using a DTO for hotel data transfer
+public class HotelService {
   private final HotelRepository hotelRepository;
   private final RoomRepository roomRepository;
   private final BookingService bookingService;
@@ -38,126 +37,131 @@ public class HotelService { //TODO: Consider using a DTO for hotel data transfer
   }
 
   /**
-   * Find hotels based on the destination and availability for the specified dates.
+   * Find hotels based on destination and availability for the specified dates.
    *
-   * @param destination The destination to search for (hotel name, city, or country).
-   * @param fromDate The start date for the booking.
-   * @param toDate The end date for the booking.
-   * @return A list of hotels with available rooms during the specified dates.
+   * @param destination the destination to search for (hotel name, city, or country)
+   * @param fromDate the start date for the booking
+   * @param toDate the end date for the booking
+   * @return a list of hotels with available rooms during the specified dates
    */
   public List<Hotel> findAvailableHotelsByDestinationAndDate(String destination, LocalDate fromDate, LocalDate toDate) {
+    logger.debug("Searching for hotels at '{}' from {} to {}", destination, fromDate, toDate);
     return hotelRepository.findHotelsWithAvailableRoomsByDestinationAndDate(destination, fromDate, toDate);
   }
-
 
   /**
    * Check if a hotel has enough available rooms for the requested number of guests.
    *
-   * @param hotelId The ID of the hotel to check.
-   * @param fromDate The start date for the booking.
-   * @param toDate The end date for the booking.
-   * @param numberOfRooms The number of rooms requested.
-   * @param guests The number of guests.
-   *
-   * @return true if the hotel has enough available rooms for the requested number of guests, false otherwise.
+   * @param hotelId the ID of the hotel to check
+   * @param fromDate the start date for the booking
+   * @param toDate the end date for the booking
+   * @param numberOfRooms the number of rooms requested
+   * @param guests the total number of guests
+   * @return {@code true} if the hotel has enough available rooms with sufficient capacity, {@code false} otherwise
    */
   private boolean isHotelAvailableForGuests(int hotelId, LocalDate fromDate, LocalDate toDate, int numberOfRooms, int guests) {
-    // Fetch all rooms for the hotel
-    List<Room> rooms = roomRepository.findByHotelId(hotelId);
+    logger.debug("Checking availability for Hotel ID {} for {} guests requiring {} rooms from {} to {}",
+      hotelId, guests, numberOfRooms, fromDate, toDate);
 
-    // Filter rooms based on availability
+    List<Room> rooms = roomRepository.findByHotelId(hotelId);
     List<Room> availableRooms = rooms.stream()
       .filter(room -> bookingService.isRoomAvailable(room.getId(), fromDate, toDate))
       .collect(Collectors.toList());
 
-    // Check if there are enough rooms and if they can accommodate the guests
     boolean enoughRooms = availableRooms.size() >= numberOfRooms;
     boolean sufficientCapacity = availableRooms.stream()
       .allMatch(room -> room.getRoomType().getCapacity() >= (guests + numberOfRooms - 1) / numberOfRooms);
+
+    if (!enoughRooms) {
+      logger.debug("Hotel ID {} does not have enough available rooms.", hotelId);
+    }
+    if (!sufficientCapacity) {
+      logger.debug("Hotel ID {} does not have sufficient capacity per room.", hotelId);
+    }
 
     return enoughRooms && sufficientCapacity;
   }
 
   /**
-   * Find hotels based on the destination, availability for the specified dates,
-   * number of rooms, and number of guests.
+   * Find hotels based on destination, availability, number of rooms, and number of guests.
    *
-   * @param destination The destination to search for (hotel name, city, or country).
-   * @param fromDate The start date for the booking.
-   * @param toDate The end date for the booking.
-   * @param numberOfRooms The number of rooms requested.
-   * @param guests The number of guests.
-   *
-   * @return A list of hotels that meet the criteria.
+   * @param destination the destination to search for
+   * @param fromDate the start date for the booking
+   * @param toDate the end date for the booking
+   * @param numberOfRooms the number of rooms requested
+   * @param guests the number of guests
+   * @return a list of hotels that meet the search criteria
    */
   public List<Hotel> findAvailableHotelsByDestinationAndGuestCriteria(
-    String destination,
-    LocalDate fromDate,
-    LocalDate toDate,
-    int numberOfRooms,
-    int guests
-  ) {
-    // Get all hotels that match destination + have at least one available room
-    List<Hotel> prelimHotels = this.findAvailableHotelsByDestinationAndDate(destination, fromDate, toDate);
+    String destination, LocalDate fromDate, LocalDate toDate, int numberOfRooms, int guests) {
+    logger.debug("Finding hotels for '{}' from {} to {} with {} rooms for {} guests",
+      destination, fromDate, toDate, numberOfRooms, guests);
 
-    // Filter by whether they have enough available rooms and sufficient capacity
-    return prelimHotels.stream()
+    List<Hotel> prelimHotels = findAvailableHotelsByDestinationAndDate(destination, fromDate, toDate);
+    List<Hotel> matchingHotels = prelimHotels.stream()
       .filter(hotel -> isHotelAvailableForGuests(hotel.getId(), fromDate, toDate, numberOfRooms, guests))
       .collect(Collectors.toList());
+
+    logger.debug("Found {} matching hotels.", matchingHotels.size());
+    return matchingHotels;
   }
 
-
-
-
-
   /**
-   * Get all hotels.
+   * Retrieve all hotels.
    *
-   * @return List of all hotels.
+   * @return a list of all hotels
    */
   public List<Hotel> getAllHotels() {
+    logger.debug("Fetching all hotels.");
     return hotelRepository.findAll();
   }
 
   /**
-   * Get all visible hotels.
+   * Retrieve all visible hotels.
    *
-   * @return List of visible hotels.
+   * @return a list of hotels marked as visible
    */
   public List<Hotel> getAllVisibleHotels() {
+    logger.debug("Fetching all visible hotels.");
     return hotelRepository.findByVisibleTrue();
   }
 
   /**
-   * Get a hotel by ID.
+   * Retrieve a hotel by its ID.
    *
-   * @param id Hotel ID.
-   * @return The hotel with the given ID.
+   * @param id the hotel ID
+   * @return the hotel with the given ID
+   * @throws RuntimeException if the hotel is not found
    */
   public Hotel getHotelById(int id) {
+    logger.debug("Fetching hotel with ID {}", id);
     return hotelRepository.findById(id)
-        .orElseThrow(() -> new RuntimeException("Hotel not found"));
+      .orElseThrow(() -> {
+        logger.warn("Hotel with ID {} not found.", id);
+        return new RuntimeException("Hotel not found");
+      });
   }
 
   /**
    * Add a new hotel.
    *
-   * @param hotel Hotel to add.
-   * @return The saved hotel.
+   * @param hotel the hotel to add
+   * @return the saved hotel
    */
   public Hotel addHotel(Hotel hotel) {
-    logger.info("Adding hotel: {}", hotel.getName());
+    logger.info("Adding hotel '{}'", hotel.getName());
     return hotelRepository.save(hotel);
   }
 
   /**
    * Update an existing hotel.
    *
-   * @param id ID of the hotel to update.
-   * @param updatedHotel New hotel data.
-   * @return The updated hotel.
+   * @param id the ID of the hotel to update
+   * @param updatedHotel the updated hotel data
+   * @return the updated hotel
    */
   public Hotel updateHotel(int id, Hotel updatedHotel) {
+    logger.info("Updating hotel with ID {}", id);
     Hotel existingHotel = getHotelById(id);
 
     existingHotel.setName(updatedHotel.getName());
@@ -172,90 +176,111 @@ public class HotelService { //TODO: Consider using a DTO for hotel data transfer
   }
 
   /**
-   * Delete a hotel by ID.
+   * Delete a hotel by its ID.
    *
-   * @param id Hotel ID.
+   * @param id the ID of the hotel to delete
+   * @throws RuntimeException if the hotel is not found
    */
   public void deleteHotel(int id) {
+    logger.info("Deleting hotel with ID {}", id);
     if (!hotelRepository.existsById(id)) {
+      logger.warn("Attempted to delete hotel with ID {}, but it does not exist.", id);
       throw new RuntimeException("Hotel not found");
     }
     hotelRepository.deleteById(id);
-    logger.info("Deleted hotel with ID: {}", id);
   }
 
   /**
-   * Search hotels by name (partial match, case-insensitive).
+   * Search for hotels by name (partial match, case-insensitive).
    *
-   * @param name Name keyword.
-   * @return List of matching hotels.
+   * @param name the name keyword
+   * @return a list of matching hotels
    */
   public List<Hotel> searchHotelsByName(String name) {
+    logger.debug("Searching hotels by name '{}'", name);
     return hotelRepository.findByNameContainingIgnoreCaseAndVisibleTrue(name);
   }
 
   /**
-   * Search hotels by city.
+   * Search for hotels by city (partial match, case-insensitive).
    *
-   * @param city City name.
-   * @return List of matching hotels.
+   * @param city the city name
+   * @return a list of matching hotels
    */
   public List<Hotel> searchHotelsByCity(String city) {
+    logger.debug("Searching hotels by city '{}'", city);
     return hotelRepository.findByCityContainingIgnoreCaseAndVisibleTrue(city);
   }
+
+  /**
+   * Retrieve the amenities for a given hotel.
+   *
+   * @param hotelId the hotel ID
+   * @return a list of amenities associated with the hotel
+   * @throws IllegalArgumentException if the hotel is not found
+   */
   public List<Amenity> getAmenitiesForHotel(int hotelId) {
+    logger.debug("Fetching amenities for hotel ID {}", hotelId);
     Hotel hotel = hotelRepository.findById(hotelId)
-        .orElseThrow(() -> new IllegalArgumentException("Hotel not found with id: " + hotelId));
+      .orElseThrow(() -> {
+        logger.warn("Hotel with ID {} not found when fetching amenities.", hotelId);
+        return new IllegalArgumentException("Hotel not found with id: " + hotelId);
+      });
     return List.copyOf(hotel.getAmenities());
   }
 
   /**
-   * Search hotels by country.
+   * Search for hotels by country (partial match, case-insensitive).
    *
-   * @param country Country name.
-   * @return List of matching hotels.
+   * @param country the country name
+   * @return a list of matching hotels
    */
   public List<Hotel> searchHotelsByCountry(String country) {
+    logger.debug("Searching hotels by country '{}'", country);
     return hotelRepository.findByCountryContainingIgnoreCaseAndVisibleTrue(country);
   }
 
   /**
-   * Search hotels by location type.
+   * Search for hotels by location type (partial match, case-insensitive).
    *
-   * @param locationType Location type (e.g., Urban, Mountain).
-   * @return List of matching hotels.
+   * @param locationType the location type (e.g., Urban, Mountain)
+   * @return a list of matching hotels
    */
   public List<Hotel> searchHotelsByLocationType(String locationType) {
+    logger.debug("Searching hotels by location type '{}'", locationType);
     return hotelRepository.findByLocationTypeContainingIgnoreCaseAndVisibleTrue(locationType);
   }
 
   /**
-   * Search hotels by description.
+   * Search for hotels by description (partial match, case-insensitive).
    *
-   * @param description Description keyword.
-   * @return List of matching hotels.
+   * @param description the description keyword
+   * @return a list of matching hotels
    */
   public List<Hotel> searchHotelsByDescription(String description) {
+    logger.debug("Searching hotels by description '{}'", description);
     return hotelRepository.findByDescriptionContainingIgnoreCaseAndVisibleTrue(description);
   }
 
   /**
-   * Search hotels by star rating.
+   * Search for hotels by star rating.
    *
-   * @param stars Star rating (1-5).
-   * @return List of matching hotels.
+   * @param stars the star rating (1-5)
+   * @return a list of matching hotels
    */
   public List<Hotel> searchHotelsByStars(int stars) {
+    logger.debug("Searching hotels by stars '{}'", stars);
     return hotelRepository.findByStarsAndVisibleTrue(stars);
   }
 
-    /**
-     * Get hotels by a list of names.
-     *
-     * @param hotelNames List of hotel names.
-     * @return List of hotels matching the names.
-     */
+  /**
+   * Retrieve hotels matching a list of names.
+   *
+   * @param hotelNames the list of hotel names
+   * @return a list of matching hotels
+   */
   public List<Hotel> getHotelsByNames(List<String> hotelNames) {
+    logger.debug("Fetching hotels matching names {}", hotelNames);
     Set<Hotel> result = new HashSet<>();
     for (String name : hotelNames) {
       result.addAll(hotelRepository.findByNameContainingIgnoreCaseAndVisibleTrue(name));
@@ -264,21 +289,22 @@ public class HotelService { //TODO: Consider using a DTO for hotel data transfer
   }
 
   /**
-   * Update the visibility of a hotel.
+   * Update the visibility status of a hotel.
    *
-   * @param hotelId The ID of the hotel to update.
-   * @param visible The new visibility status (true for visible, false for hidden).
-   *
-   * @return The updated hotel.
+   * @param hotelId the ID of the hotel to update
+   * @param visible {@code true} to make the hotel visible, {@code false} to hide it
+   * @return the updated hotel
+   * @throws RuntimeException if the hotel is not found
    */
   @Transactional
   public Hotel updateHotelVisibility(int hotelId, boolean visible) {
+    logger.info("Updating visibility of hotel ID {} to {}", hotelId, visible);
     Hotel hotel = hotelRepository.findById(hotelId)
-      .orElseThrow(() -> new RuntimeException("Hotel not found"));
+      .orElseThrow(() -> {
+        logger.warn("Hotel with ID {} not found when updating visibility.", hotelId);
+        return new RuntimeException("Hotel not found");
+      });
     hotel.setVisibility(visible);
     return hotelRepository.save(hotel);
   }
-
-
-
 }
