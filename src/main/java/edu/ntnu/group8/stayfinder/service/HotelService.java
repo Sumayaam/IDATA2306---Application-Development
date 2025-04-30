@@ -171,9 +171,11 @@ public class HotelService {
     existingHotel.setLocationType(updatedHotel.getLocationType());
     existingHotel.setDescription(updatedHotel.getDescription());
     existingHotel.setStars(updatedHotel.getStars());
+    existingHotel.setIntroduction(updatedHotel.getIntroduction());
 
     return hotelRepository.save(existingHotel);
   }
+
 
   /**
    * Delete a hotel by its ID.
@@ -287,6 +289,7 @@ public class HotelService {
     }
     return new ArrayList<>(result);
   }
+
 
   /**
    * Update the visibility status of a hotel.
