@@ -1,8 +1,6 @@
 package edu.ntnu.group8.stayfinder.service;
 
 import edu.ntnu.group8.stayfinder.dto.RoomPricing;
-import edu.ntnu.group8.stayfinder.dto.RoomPricingSummary;
-import edu.ntnu.group8.stayfinder.entity.Hotel;
 import edu.ntnu.group8.stayfinder.entity.Room;
 import edu.ntnu.group8.stayfinder.entity.RoomType;
 import edu.ntnu.group8.stayfinder.entity.RoomWebsitePricing;
@@ -211,13 +209,17 @@ public class RoomService {
    * @param hotelId hotel ID
    * @return List of room pricing summaries
    */
-  public List<RoomPricingSummary> getRoomPricingSummary(int hotelId) {
+  public List<RoomPricing> getRoomPricingSummary(int hotelId) {
     return roomWebsitePricingRepository.findAllRoomPricesByHotel(hotelId).stream()
-      .map(rwp -> new RoomPricingSummary(
+      .map(rwp -> new RoomPricing(
+        rwp.getRoom().getId(),
+        null,
         rwp.getRoom().getRoomType().getName(),
+        0,
         rwp.getWebsite().getName(),
         rwp.getPrice(),
-        rwp.getCurrency().getCurrencyCode()
+        rwp.getCurrency().getCurrencyCode(),
+        null
       ))
       .collect(Collectors.toList());
   }

@@ -4,6 +4,7 @@ import edu.ntnu.group8.stayfinder.entity.User;
 import edu.ntnu.group8.stayfinder.repository.UserRepository;
 import edu.ntnu.group8.stayfinder.security.AccessUserDetails;
 import java.io.IOException;
+import java.util.List;
 import java.util.Optional;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -154,4 +155,20 @@ public class UserService implements UserDetailsService {
     private String createHash (String password){
       return BCrypt.hashpw(password, BCrypt.gensalt());
     }
+
+
+
+  public void deleteUser(int userId) {
+    User user = userRepository.findById(userId).orElseThrow(() -> new RuntimeException("User not found"));
+    userRepository.delete(user);
+    logger.info("User successfully deleted: {}", user.getEmail());
+  }
+
+  public List<User> getAllUsers() {
+    return userRepository.findAll();
+  }
+
+  public User getUserById(int userId) {
+    return userRepository.findById(userId).orElseThrow(() -> new RuntimeException("User not found"));
+  }
 }

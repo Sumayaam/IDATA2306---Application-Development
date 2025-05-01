@@ -201,6 +201,7 @@ public class HotelController {
     }
   }
 
+
   /**
    * Delete a hotel.
    *

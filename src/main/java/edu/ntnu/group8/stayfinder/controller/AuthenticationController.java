@@ -5,6 +5,7 @@ import edu.ntnu.group8.stayfinder.dto.AuthenticationResponse;
 import edu.ntnu.group8.stayfinder.dto.SignupDTO;
 import edu.ntnu.group8.stayfinder.security.JwtUtil;
 import edu.ntnu.group8.stayfinder.service.UserService;
+import io.swagger.v3.oas.annotations.Operation;
 import java.io.IOException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -67,6 +68,7 @@ public class AuthenticationController {
    * @return ResponseEntity with a message and status code
    * @throws IOException If an error occurs during user registration
    */
+
   @PostMapping("/signup")
   public ResponseEntity<?> signUpUser(@RequestBody SignupDTO signUpInfo) throws IOException {
     try {
@@ -86,3 +88,4 @@ public class AuthenticationController {
 
 
 }
+

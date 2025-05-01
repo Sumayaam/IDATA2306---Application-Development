@@ -43,6 +43,10 @@ public class Hotel {
   @Column(name = "description", columnDefinition = "TEXT")
   private String description;
 
+  @Schema(description = "Introduction of the hotel")
+  @Column(name = "introduction", columnDefinition = "TEXT")
+  private String introduction;
+
   @Schema(description = "Rating of the hotel in number of stars", example = "4")
   @Column(name = "stars")
   private int stars;
@@ -93,13 +97,15 @@ public class Hotel {
    * @param longitude       Longitude of the hotel location
    */
   public Hotel(String name, int establishedYear, String city, String country,
-               String locationType, String description, int stars, String photoFolder, double latitude, double longitude) {
+               String locationType, String description, int stars, String photoFolder,
+               double latitude, double longitude) {
     this.name = name;
     this.establishedYear = establishedYear;
     this.city = city;
     this.country = country;
     this.locationType = locationType;
     this.description = description;
+    this.introduction = description;
     this.setStars(stars);
     this.photoFolder = photoFolder;
     this.latitude = latitude;
@@ -230,6 +236,25 @@ public class Hotel {
    */
   public void setDescription(String description) {
     this.description = description;
+  }
+
+
+  /**
+   * Returns the introduction of the hotel.
+   *
+   * @return hotel introduction
+   */
+  public String getIntroduction() {
+    return introduction;
+  }
+
+  /**
+   * Sets the introduction of the hotel.
+   *
+   * @param introduction hotel introduction
+   */
+  public void setIntroduction(String introduction) {
+    this.introduction = introduction;
   }
 
   /**
