@@ -35,10 +35,10 @@ public class AccessUserDetails implements UserDetails {
      *
      * @param role The roles to convert
      */
-  private void convertRoles(String role) {
-    authorities.clear();
-    authorities.add(new SimpleGrantedAuthority(role));
-  }
+    private void convertRoles(String role) {
+      authorities.clear();
+      authorities.add(new SimpleGrantedAuthority("ROLE_" + role));
+    }
 
     /**
      * Get the authorities granted to the user.
