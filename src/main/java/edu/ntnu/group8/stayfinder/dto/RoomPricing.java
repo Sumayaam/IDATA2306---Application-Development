@@ -89,4 +89,7 @@ public class RoomPricing {
   }
 
 
+  public String getCurrency() {
+    return currencyCode;
+  }
 }
