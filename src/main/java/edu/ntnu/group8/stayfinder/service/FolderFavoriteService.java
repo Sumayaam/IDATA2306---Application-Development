@@ -3,6 +3,7 @@ package edu.ntnu.group8.stayfinder.service;
 import edu.ntnu.group8.stayfinder.dto.FavoriteDTO;
 import edu.ntnu.group8.stayfinder.dto.FolderDTO;
 import edu.ntnu.group8.stayfinder.dto.HotelSummary;
+import edu.ntnu.group8.stayfinder.dto.UpdateFolderNameDTO;
 import edu.ntnu.group8.stayfinder.entity.Favorite;
 import edu.ntnu.group8.stayfinder.entity.Folder;
 import edu.ntnu.group8.stayfinder.entity.Hotel;
@@ -143,7 +144,38 @@ public class FolderFavoriteService {
    * @param folderId the ID of the folder to delete
    */
   public void deleteFolder(int folderId) {
-    favoriteRepository.deleteByFolderId(folderId);
-    folderRepository.deleteById(folderId);
+    Folder folder = folderRepository.findById(folderId)
+      .orElseThrow(() -> new IllegalArgumentException("Folder not found"));
+
+    folderRepository.delete(folder); // Favorites will be deleted by DB cascade
   }
+
+  /**
+   * Update the name of a folder.
+   *
+   * @param dto the DTO containing the folder ID and new name
+   * @return the updated Folder entity
+   */
+  public Folder updateFolderName(UpdateFolderNameDTO dto) {
+    Folder folder = folderRepository.findById(dto.getFolderId())
+      .orElseThrow(() -> new IllegalArgumentException("Folder not found"));
+
+    folder.setName(dto.getNewName());
+    return folderRepository.save(folder);
+  }
+
+  public List<Folder> getFoldersByUserId(int userId) {
+    return folderRepository.findByUserId(userId);
+  }
+
+  public Folder getFolderById(int folderId) {
+    return folderRepository.findById(folderId)
+      .orElseThrow(() -> new IllegalArgumentException("Folder not found"));
+  }
+
+  public Favorite getFavoriteById(int favoriteId) {
+    return favoriteRepository.findById(favoriteId)
+      .orElseThrow(() -> new IllegalArgumentException("Favorite not found"));
+  }
+
 }
