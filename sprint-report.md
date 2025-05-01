@@ -103,3 +103,17 @@ This sprint went well. We got most of the things done that we aimed for. We mana
 - Create more custom currency for the database.
 - Test out postman 
 - Fix all authentication and login processes.
+### Review 
+We  have completed all tasks as planned. Custom currency has been added to the database. All API endpoint are ready and currently being tested in Postman. The main focus is on strengthening authentication, including securing login and improving overall access control before final deployment.
+### Retrospective
+The sprint went well, and the team is satisfied with the work. All planned task were delivered on time, and collaboration within the group was effective throughout the sprint.
+## Sprint 6
+-  Complete all Postman testing 
+- Clean up the code and create proper documentation
+- Deploy the project 
+- Create a presentation video
+- Make general diagram of the database.
+
+
+
+
