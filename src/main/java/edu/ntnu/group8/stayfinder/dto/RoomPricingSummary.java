@@ -14,36 +14,4 @@ public class RoomPricingSummary {
     this.currency = currency;
   }
 
-  // Getters and Setters
-  public String getRoomType() {
-    return roomType;
-  }
-
-  public void setRoomType(String roomType) {
-    this.roomType = roomType;
-  }
-
-  public String getWebsiteName() {
-    return websiteName;
-  }
-
-  public void setWebsiteName(String websiteName) {
-    this.websiteName = websiteName;
-  }
-
-  public double getPrice() {
-    return price;
-  }
-
-  public void setPrice(double price) {
-    this.price = price;
-  }
-
-  public String getCurrency() {
-    return currency;
-  }
-
-  public void setCurrency(String currency) {
-    this.currency = currency;
-  }
 }
