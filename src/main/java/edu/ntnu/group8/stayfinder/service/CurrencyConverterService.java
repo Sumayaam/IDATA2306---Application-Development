@@ -1,5 +1,6 @@
 package edu.ntnu.group8.stayfinder.service;
 
+import edu.ntnu.group8.stayfinder.dto.RoomPricing;
 import edu.ntnu.group8.stayfinder.entity.Currencies;
 import edu.ntnu.group8.stayfinder.repository.CurrenciesRepository;
 import org.json.JSONObject;
@@ -19,7 +20,13 @@ import java.util.stream.Collectors;
 public class CurrencyConverterService {
 
     private static final Logger LOGGER = LoggerFactory.getLogger(CurrencyConverterService.class);
-    private static final String API_URL = "https://api.exchangerate.host/latest?base=";
+    private static final String API_URL = "https://api.frankfurter.app/latest?from=";
+    private String selectedCurrency = "NOK";
+    private final Map<String, Map<String, Double>> exchangeRateCache = new HashMap<>();
+    private final Map<String, Long> cacheTimestamps = new HashMap<>();
+    private static final long CACHE_EXPIRY_MS = 5 * 60 * 1000; // 5 minutes
+
+    private List<String> cachedSupportedCurrencies = null;
 
     private final CurrenciesRepository currenciesRepository;
 
@@ -32,12 +39,16 @@ public class CurrencyConverterService {
      * Returns all supported currency codes from the database.
      */
     public List<String> getSupportedCurrencyCodes() {
-        return currenciesRepository.findAll()
-                .stream()
-                .map(Currencies::getCurrencyCode)
-                .map(String::toUpperCase)
-                .collect(Collectors.toList());
+        if (cachedSupportedCurrencies == null) {
+            cachedSupportedCurrencies = currenciesRepository.findAll()
+              .stream()
+              .map(Currencies::getCurrencyCode)
+              .map(String::toUpperCase)
+              .collect(Collectors.toList());
+        }
+        return cachedSupportedCurrencies;
     }
+
 
     /**
      * Gets a currency code by its ID (from DB).
@@ -63,42 +74,69 @@ public class CurrencyConverterService {
 
             List<String> supported = getSupportedCurrencyCodes();
 
-            if (!supported.contains(fromCurrency) || !supported.contains(toCurrency)) {
-                LOGGER.warn("Unsupported currency code: {} or {}", fromCurrency, toCurrency);
+            if (!supported.contains(fromCurrency)) {
+                LOGGER.warn("Unsupported source currency: {}", fromCurrency);
+                return Optional.empty();
+            }
+            if (!supported.contains(toCurrency)) {
+                LOGGER.warn("Unsupported target currency: {}", toCurrency);
                 return Optional.empty();
             }
 
-            String urlStr = API_URL + fromCurrency;
-            URL url = new URL(urlStr);
+            // Check if cache is valid
+            boolean useCache = exchangeRateCache.containsKey(fromCurrency)
+              && cacheTimestamps.containsKey(fromCurrency)
+              && (System.currentTimeMillis() - cacheTimestamps.get(fromCurrency)) < CACHE_EXPIRY_MS;
 
-            HttpURLConnection conn = (HttpURLConnection) url.openConnection();
-            conn.setRequestMethod("GET");
-            conn.setConnectTimeout(5000);
-            conn.setReadTimeout(5000);
+            Map<String, Double> rates;
+            if (useCache) {
+                rates = exchangeRateCache.get(fromCurrency);
+            } else {
+                String urlStr = API_URL + fromCurrency;
+                URL url = new URL(urlStr);
+                HttpURLConnection conn = (HttpURLConnection) url.openConnection();
+                conn.setRequestMethod("GET");
+                conn.setConnectTimeout(5000);
+                conn.setReadTimeout(5000);
 
-            int responseCode = conn.getResponseCode();
-            if (responseCode != 200) {
-                LOGGER.error("Currency API call failed. Response code: {}", responseCode);
-                return Optional.empty();
+                int responseCode = conn.getResponseCode();
+                if (responseCode != 200) {
+                    LOGGER.error("Currency API call failed. Response code: {}", responseCode);
+                    return Optional.empty();
+                }
+
+                BufferedReader in = new BufferedReader(new InputStreamReader(conn.getInputStream()));
+                StringBuilder response = new StringBuilder();
+                String line;
+                while ((line = in.readLine()) != null) {
+                    response.append(line);
+                }
+                in.close();
+
+                JSONObject json = new JSONObject(response.toString());
+
+                if (!json.has("rates")) {
+                    LOGGER.error("Currency API response missing 'rates': {}", response);
+                    return Optional.empty();
+                }
+
+                JSONObject ratesJson = json.getJSONObject("rates");
+
+                rates = new HashMap<>();
+                for (String key : ratesJson.keySet()) {
+                    rates.put(key.toUpperCase(), ratesJson.getDouble(key));
+                }
+
+                exchangeRateCache.put(fromCurrency, rates);
+                cacheTimestamps.put(fromCurrency, System.currentTimeMillis());
             }
 
-            BufferedReader in = new BufferedReader(new InputStreamReader(conn.getInputStream()));
-            StringBuilder response = new StringBuilder();
-            String line;
-            while ((line = in.readLine()) != null) {
-                response.append(line);
-            }
-            in.close();
-
-            JSONObject json = new JSONObject(response.toString());
-            JSONObject rates = json.getJSONObject("rates");
-
-            if (!rates.has(toCurrency)) {
+            if (!rates.containsKey(toCurrency)) {
                 LOGGER.error("Target currency not found in rates: {}", toCurrency);
                 return Optional.empty();
             }
 
-            double rate = rates.getDouble(toCurrency);
+            double rate = rates.get(toCurrency);
             double convertedAmount = amount * rate;
             return Optional.of(convertedAmount);
 
@@ -107,4 +145,7 @@ public class CurrencyConverterService {
             return Optional.empty();
         }
     }
+
+
 }
+

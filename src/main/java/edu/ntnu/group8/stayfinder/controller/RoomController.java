@@ -201,17 +201,6 @@ public class RoomController {
       }
     }
 
-  /**
-   * Get summarized room pricing for a specific hotel.
-   *
-   * @param hotelId the ID of the hotel
-   * @return a list of maps containing room type, website name, and price
-   */
-  @GetMapping("/hotel/{hotelId}/pricing-summary")
-  public ResponseEntity<List<RoomPricing>> getPricingSummary(@PathVariable int hotelId) {
-    List<RoomPricing> summaries = roomService.getRoomPricingSummary(hotelId);
-    return ResponseEntity.ok(summaries);
-  }
 
 }
 

@@ -33,6 +33,7 @@ import java.util.*;
   private final RoomWebsitePricingService pricingService;
   private final CurrencyConverterService currencyService;
   private static final Logger logger = LoggerFactory.getLogger(RoomWebsitePricingController.class);
+;
 
   /**
    * Constructor for PricingController.
@@ -43,8 +44,9 @@ import java.util.*;
    */
   @Autowired
   public RoomWebsitePricingController(RoomService roomService,
-                           RoomWebsitePricingService pricingService,
-                           CurrencyConverterService currencyService) {
+                                      RoomWebsitePricingService pricingService,
+                                      CurrencyConverterService currencyService
+                                    ) {
     this.roomService = roomService;
     this.pricingService = pricingService;
     this.currencyService = currencyService;
@@ -64,15 +66,24 @@ import java.util.*;
     @ApiResponse(responseCode = "404", description = "Room not found")
   })
   @GetMapping("/hotel/{hotelId}/min")
-  public ResponseEntity<RoomPricing> getRoomWithMinPriceByHotel(@PathVariable int hotelId) {
-    logger.info("Getting room with minimum price for hotel: {}", hotelId);
-    RoomPricing result = roomService.getRoomWithMinPriceByHotel(hotelId);
-    if (result == null) {
-      logger.warn("No rooms with pricing found for hotel: {}", hotelId);
-      return ResponseEntity.notFound().build();
+  public ResponseEntity<RoomPricing> getRoomWithMinPriceByHotel(
+    @PathVariable int hotelId,
+    @RequestParam(required = false) String currency) {
+
+    RoomPricing result = pricingService.getRoomWithMinPriceByHotel(hotelId);
+    if (result == null) return ResponseEntity.notFound().build();
+
+    if (currency != null) {
+      Optional<Double> converted = currencyService.convert(result.getPrice(), result.getCurrency(), currency);
+      converted.ifPresent(value -> {
+        result.setPrice(value);
+        result.setCurrencyCode(currency.toUpperCase());
+      });
     }
+
     return ResponseEntity.ok(result);
   }
+
 
   /**
    * Get the room with the maximum price for a specific hotel.
@@ -87,15 +98,24 @@ import java.util.*;
     @ApiResponse(responseCode = "404", description = "Room not found")
   })
   @GetMapping("/hotel/{hotelId}/max")
-  public ResponseEntity<RoomPricing> getRoomWithMaxPriceByHotel(@PathVariable int hotelId) {
-    logger.info("Getting room with maximum price for hotel: {}", hotelId);
-    RoomPricing result = roomService.getRoomWithMaxPriceByHotel(hotelId);
-    if (result == null) {
-      logger.warn("No rooms with pricing found for hotel: {}", hotelId);
-      return ResponseEntity.notFound().build();
+  public ResponseEntity<RoomPricing> getRoomWithMaxPriceByHotel(
+    @PathVariable int hotelId,
+    @RequestParam(required = false) String currency) {
+
+    RoomPricing result = pricingService.getRoomWithMaxPriceByHotel(hotelId);
+    if (result == null) return ResponseEntity.notFound().build();
+
+    if (currency != null) {
+      Optional<Double> converted = currencyService.convert(result.getPrice(), result.getCurrency(), currency);
+      converted.ifPresent(value -> {
+        result.setPrice(value);
+        result.setCurrencyCode(currency.toUpperCase());
+      });
     }
+
     return ResponseEntity.ok(result);
   }
+
 
   /**
    * Get the average price of all rooms in a specific hotel.
@@ -110,21 +130,27 @@ import java.util.*;
     @ApiResponse(responseCode = "404", description = "Hotel not found")
   })
   @GetMapping("/hotel/{hotelId}/avg")
-  public ResponseEntity<AveragePriceResponse> getAveragePriceByHotel(@PathVariable int hotelId) {
-    logger.info("Getting average price for hotel: {}", hotelId);
-    Map<String, Object> result = roomService.getAveragePriceByHotel(hotelId);
+  public ResponseEntity<AveragePriceResponse> getAveragePriceByHotel(
+    @PathVariable int hotelId,
+    @RequestParam(required = false) String currency) {
 
-    if (result == null || result.isEmpty() || !result.containsKey("averagePrice")) {
-      logger.warn("No average price data found for hotel: {}", hotelId);
-      return ResponseEntity.notFound().build();
+    Map<String, Object> result = pricingService.getAveragePriceByHotel(hotelId);
+    if (result == null || !result.containsKey("averagePrice")) return ResponseEntity.notFound().build();
+
+    Double avg = (Double) result.get("averagePrice");
+    String originalCurrency = (String) result.get("currencyCode");
+
+    if (currency != null) {
+      Optional<Double> converted = currencyService.convert(avg, originalCurrency, currency);
+      if (converted.isPresent()) {
+        avg = converted.get();
+        originalCurrency = currency.toUpperCase();
+      }
     }
 
-    Double averagePrice = (Double) result.get("averagePrice");
-    String currencyCode = (String) result.get("currencyCode");
-
-    AveragePriceResponse response = new AveragePriceResponse(averagePrice, currencyCode);
-    return ResponseEntity.ok(response);
+    return ResponseEntity.ok(new AveragePriceResponse(avg, originalCurrency));
   }
+
 
   /**
    * Get all room prices for a specific hotel.
@@ -139,11 +165,16 @@ import java.util.*;
     @ApiResponse(responseCode = "404", description = "Hotel not found")
   })
   @GetMapping("/hotel/{hotelId}")
-  public ResponseEntity<List<RoomPricing>> getAllRoomPricesByHotel(@PathVariable int hotelId) {
-    logger.info("Getting all room prices for hotel: {}", hotelId);
-    List<RoomPricing> results = roomService.getAllRoomPricesByHotel(hotelId);
+  public ResponseEntity<List<RoomPricing>> getAllRoomPricesByHotel(
+    @PathVariable int hotelId,
+    @RequestParam(required = false) String currency) {
+
+    List<RoomPricing> results = pricingService.getAllRoomPricesByHotel(hotelId);
+    convertPrices(results, currency);
+
     return ResponseEntity.ok(results);
   }
+
 
   /**
    * Get room prices for a specific hotel filtered by room type.
@@ -159,11 +190,14 @@ import java.util.*;
     @ApiResponse(responseCode = "404", description = "Hotel or room type not found")
   })
   @GetMapping("/hotel/{hotelId}/type/{roomTypeId}")
-  public ResponseEntity<List<RoomPricing>> getRoomPricesByHotelAndRoomType(
+  public ResponseEntity<List<RoomPricing>> getAllRoomPricesByHotel(
     @PathVariable int hotelId,
-    @PathVariable int roomTypeId) {
+    @PathVariable int roomTypeId,
+    @RequestParam(required = false) String currency) {
     logger.info("Getting room prices for hotel: {} and room type: {}", hotelId, roomTypeId);
-    List<RoomPricing> results = roomService.getRoomPricesByHotelAndRoomType(hotelId, roomTypeId);
+    List<RoomPricing> results = pricingService.getRoomPricesByHotelAndRoomType(hotelId, roomTypeId);
+    convertPrices(results, currency);
+
     return ResponseEntity.ok(results);
   }
 
@@ -179,44 +213,15 @@ import java.util.*;
     @ApiResponse(responseCode = "404", description = "Hotel not found")
   })
   @GetMapping("/hotel/{hotelId}/summary")
-  public ResponseEntity<List<RoomPricing>> getPricingSummary(@PathVariable int hotelId) {
-    logger.info("Getting pricing summary for hotel: {}", hotelId);
-    List<RoomPricing> summaries = roomService.getRoomPricingSummary(hotelId);
-    return ResponseEntity.ok(summaries);
-  }
+  public ResponseEntity<List<RoomPricing>> getPricingSummary(@PathVariable int hotelId,
+                                                             @RequestParam(required = false)
+                                                             String currency) {{
 
-  /**
-   * Get hotels sorted by different criteria.
-   *
-   * @param sort the sorting criterion (price_low_to_high, price_high_to_low, or rating)
-   * @return a list of room website pricings sorted according to the criterion
-   */
-  @Operation(summary = "Get hotels sorted by price or rating")
-  @ApiResponses(value = {
-    @ApiResponse(responseCode = "200", description = "Hotels sorted successfully"),
-    @ApiResponse(responseCode = "400", description = "Invalid sorting criterion")
-  })
-  @GetMapping("/sorted")
-  public ResponseEntity<List<RoomWebsitePricing>> getSortedHotels(@RequestParam String sort) {
-    logger.info("Getting hotels sorted by: {}", sort);
-    List<RoomWebsitePricing> sortedHotels;
+      List<RoomPricing> results = pricingService.getAllRoomPricesByHotel(hotelId);
+      convertPrices(results, currency);
 
-    switch (sort) {
-      case "price_low_to_high":
-        sortedHotels = pricingService.getHotelsSortedByPriceAsc();
-        break;
-      case "price_high_to_low":
-        sortedHotels = pricingService.getHotelsSortedByPriceDesc();
-        break;
-      case "rating":
-        sortedHotels = pricingService.getHotelsSortedByRating();
-        break;
-      default:
-        logger.warn("Invalid sorting criterion: {}", sort);
-        return ResponseEntity.badRequest().build();
+      return ResponseEntity.ok(results);
     }
-
-    return ResponseEntity.ok(sortedHotels);
   }
 
   /**
@@ -240,7 +245,7 @@ import java.util.*;
     try {
       logger.info("Getting hotel pricing in currency: {} for hotel: {}", targetCurrency, hotelId);
       // Get all pricing for the hotel
-      List<RoomPricing> pricings = roomService.getAllRoomPricesByHotel(hotelId);
+      List<RoomPricing> pricings = pricingService.getAllRoomPricesByHotel(hotelId);
 
       if (pricings.isEmpty()) {
         logger.warn("No pricing found for hotel: {}", hotelId);
@@ -335,5 +340,16 @@ import java.util.*;
     logger.info("Getting all supported currency codes");
     List<String> currencies = currencyService.getSupportedCurrencyCodes();
     return ResponseEntity.ok(currencies);
+  }
+
+  private void convertPrices(List<RoomPricing> prices, String currency) {
+    if (currency == null) return;
+    for (RoomPricing p : prices) {
+      currencyService.convert(p.getPrice(), p.getCurrency(), currency)
+        .ifPresent(converted -> {
+          p.setPrice(converted);
+          p.setCurrencyCode(currency.toUpperCase());
+        });
+    }
   }
 }

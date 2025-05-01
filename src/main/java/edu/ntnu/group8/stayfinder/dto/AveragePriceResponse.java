@@ -4,13 +4,12 @@ public class AveragePriceResponse {
   private Double averagePrice;
   private String currencyCode;
 
-  // Constructor
+
   public AveragePriceResponse(Double averagePrice, String currencyCode) {
     this.averagePrice = averagePrice;
     this.currencyCode = currencyCode;
   }
 
-  // Getters and Setters
   public Double getAveragePrice() {
     return averagePrice;
   }

@@ -7,8 +7,6 @@ import edu.ntnu.group8.stayfinder.entity.RoomWebsitePricing;
 import edu.ntnu.group8.stayfinder.repository.HotelRepository;
 import edu.ntnu.group8.stayfinder.repository.RoomRepository;
 import edu.ntnu.group8.stayfinder.repository.RoomWebsitePricingRepository;
-import java.util.HashMap;
-import java.util.Map;
 import java.util.stream.Collectors;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -24,16 +22,14 @@ public class RoomService {
 
   private final RoomRepository roomRepository;
   private final HotelRepository hotelRepository;
-  private final RoomWebsitePricingRepository roomWebsitePricingRepository;
   private static final Logger logger = LoggerFactory.getLogger(RoomService.class);
 
   @Autowired
-  public RoomService(RoomRepository roomRepository, HotelRepository hotelRepository,
-                     RoomWebsitePricingRepository roomWebsitePricingRepository) {
+  public RoomService(RoomRepository roomRepository, HotelRepository hotelRepository) {
     this.roomRepository = roomRepository;
     this.hotelRepository = hotelRepository;
-    this.roomWebsitePricingRepository = roomWebsitePricingRepository;
   }
+
   /**
    * Get all rooms.
    *
@@ -104,86 +100,6 @@ public class RoomService {
   public List<Room> getRoomsByHotelIdAndType(int hotelId, RoomType roomType) {
     return roomRepository.findByHotelIdAndRoomType(hotelId, roomType);
   }
-  /**
-   * Get the room with the minimum price for a specific hotel.
-   */
-  public RoomPricing getRoomWithMinPriceByHotel(int hotelId) {
-    Page<RoomWebsitePricing>
-      result = roomWebsitePricingRepository.findRoomsByHotelOrderByPriceAsc(hotelId, PageRequest.of(0, 1));
-    if (result.hasContent()) {
-      return mapToDto(result.getContent().get(0));
-    }
-    return null;
-  }
-
-  /**
-   * Get the room with the maximum price for a specific hotel.
-   */
-  public RoomPricing getRoomWithMaxPriceByHotel(int hotelId) {
-    Page<RoomWebsitePricing> result = roomWebsitePricingRepository.findRoomsByHotelOrderByPriceDesc(hotelId, PageRequest.of(0, 1));
-    if (result.hasContent()) {
-      return mapToDto(result.getContent().get(0));
-    }
-    return null;
-  }
-
-  /**
-   * Get the average price of all rooms in a specific hotel.
-   */
-  public Map<String, Object> getAveragePriceByHotel(int hotelId) {
-    // Get average price
-    Double averagePrice = roomWebsitePricingRepository.findAveragePriceByHotel(hotelId);
-
-    // Get currency code
-    List<String> currencyCodes = roomWebsitePricingRepository.findCurrencyCodeByHotelId(hotelId);
-    String currencyCode = null;
-    if (currencyCodes != null && !currencyCodes.isEmpty()) {
-      currencyCode = currencyCodes.get(0); // Take the first currency code if there are multiple
-    }
-
-    // Create a map to return both values
-    Map<String, Object> result = new HashMap<>();
-    result.put("averagePrice", averagePrice != null ? averagePrice : 0.0);
-    result.put("currencyCode", currencyCode != null ? currencyCode : "N/A"); // Default to "N/A" if null
-
-    return result;
-  }
-
-
-  /**
-   * Get all room prices for a specific hotel.
-   */
-  public List<RoomPricing> getAllRoomPricesByHotel(int hotelId) {
-    List<RoomWebsitePricing> pricings = roomWebsitePricingRepository.findAllRoomPricesByHotel(hotelId);
-    return pricings.stream().map(this::mapToDto).collect(Collectors.toList());
-  }
-
-  /**
-   * Get room prices for a specific hotel filtered by room type.
-   */
-  public List<RoomPricing> getRoomPricesByHotelAndRoomType(int hotelId, int roomTypeId) {
-    List<RoomWebsitePricing> pricings = roomWebsitePricingRepository.findRoomPricesByHotelAndRoomType(hotelId, roomTypeId);
-    return pricings.stream().map(this::mapToDto).collect(Collectors.toList());
-  }
-
-  /**
-   * Map RoomWebsitePricing entity to RoomPricingDto.
-   */
-  private RoomPricing mapToDto(RoomWebsitePricing rwp) {
-    if (rwp == null) return null;
-
-    return new RoomPricing(
-      rwp.getRoom().getId(),
-      String.valueOf(rwp.getRoom().getRoomNumber()),
-      rwp.getRoom().getRoomType().getName(),
-      rwp.getWebsite().getId(),
-      rwp.getWebsite().getName(),
-      rwp.getPrice(),
-      rwp.getCurrency().getCurrencyCode(),
-      rwp.getRoom().getHotel().getName()
-    );
-  }
-
 
   /**
    * Get rooms by  hotel ID and capacity.
@@ -204,23 +120,4 @@ public class RoomService {
   }
 
 
-  /**
-   * Get room pricing summary for a specific hotel.
-   * @param hotelId hotel ID
-   * @return List of room pricing summaries
-   */
-  public List<RoomPricing> getRoomPricingSummary(int hotelId) {
-    return roomWebsitePricingRepository.findAllRoomPricesByHotel(hotelId).stream()
-      .map(rwp -> new RoomPricing(
-        rwp.getRoom().getId(),
-        null,
-        rwp.getRoom().getRoomType().getName(),
-        0,
-        rwp.getWebsite().getName(),
-        rwp.getPrice(),
-        rwp.getCurrency().getCurrencyCode(),
-        null
-      ))
-      .collect(Collectors.toList());
-  }
 }
