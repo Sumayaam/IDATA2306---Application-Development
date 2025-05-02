@@ -84,7 +84,7 @@ public class RoomPricing {
 
   /**
    * Set the curreny of
-   * @param currency code
+   * @param currencyCode code
    */
   public void setCurrencyCode(String currencyCode) {
     this.currencyCode = currencyCode;
@@ -97,5 +97,13 @@ public class RoomPricing {
   public String getCurrency() {
     return currencyCode;
   }
+
+  public String getRoomType() {
+    return roomType;
+  }
+  public void setRoomType(String roomType) {
+    this.roomType = roomType;
+  }
+
 
 }
