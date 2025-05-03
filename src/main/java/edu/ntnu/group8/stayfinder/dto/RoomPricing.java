@@ -59,7 +59,7 @@ public class RoomPricing {
   }
 
   /**
-   * setss the website name
+   * Sets the website name
    * @param websiteName
    */
   public void setWebsiteName(String websiteName) {
