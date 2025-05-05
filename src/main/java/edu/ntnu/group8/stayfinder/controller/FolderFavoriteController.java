@@ -56,7 +56,7 @@ public class FolderFavoriteController {
       throw new ResponseStatusException(HttpStatus.FORBIDDEN, "Cannot create folder for another user");
     }
 
-    Folder createdFolder = folderFavoriteService.createFolder(userDetails.getUserId(), folderDTO);
+    Folder createdFolder = folderFavoriteService.createFolder(folderDTO);
     return ResponseEntity.ok(createdFolder);
   }
 

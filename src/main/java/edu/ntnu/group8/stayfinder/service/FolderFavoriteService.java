@@ -33,24 +33,29 @@ public class FolderFavoriteService {
   private UserRepository userRepository;
 
 
-  public Folder createFolder(int userId, FolderDTO folderDTO) {
-    User user = userRepository.findById(userId)
+  /**
+   * Creates a new folder for a user.
+   *
+   * @param dto the DTO containing folder name and user ID
+   * @return the created Folder entity
+   */
+  public Folder createFolder(FolderDTO dto) {
+    User user = userRepository.findById(dto.getUserId())
       .orElseThrow(() -> new IllegalArgumentException("User not found"));
 
     Folder folder = new Folder();
     folder.setUser(user);
-    folder.setName(folderDTO.getFolderName());
+    folder.setName(dto.getFolderName());
     folder.setCreatedAt(LocalDateTime.now());
 
     return folderRepository.save(folder);
   }
 
-
   /**
    * Add a favorite to a folder.
    *
    * @param dto the DTO containing folderId and hotelId
-   * @return the created Favorite entity
+   * @return A FavoriteDTO object containing the favorite ID, favoritedAt timestamp, and HotelSummary
    */
   public FavoriteDTO addFavorite(AddFavoriteDTO dto) {
     Folder folder = folderRepository.findById(dto.getFolderId())
@@ -83,7 +88,7 @@ public class FolderFavoriteService {
    * Get all favorites in a folder.
    *
    * @param folderId the ID of the folder to retrieve favorites from
-   * @return a list of Favorite entities in the specified folder
+   * @return a list of HotelSummary objects representing the hotels in the folder
    */
   public List<HotelSummary> getFavoritesInFolder(int folderId) {
     Folder folder = folderRepository.findById(folderId)
@@ -104,7 +109,6 @@ public class FolderFavoriteService {
       })
       .collect(Collectors.toList());
   }
-
 
   /**
    * Move a favorite to a new folder.
@@ -133,11 +137,9 @@ public class FolderFavoriteService {
     Favorite favorite = favoriteRepository.findById(favoriteId)
       .orElseThrow(() -> new IllegalArgumentException("Favorite not found"));
 
-    int ownerId = favorite.getFolder().getUser().getId();
-    //TODO: Verify that this user is the owner of the folder
-
     favoriteRepository.delete(favorite);
   }
+
   /**
    * Delete a folder and all its favorites.
    *
@@ -164,15 +166,33 @@ public class FolderFavoriteService {
     return folderRepository.save(folder);
   }
 
+  /**
+   * Get all folders for a user.
+   *
+   * @param userId the ID of the user
+   * @return a list of Folder entities
+   */
   public List<Folder> getFoldersByUserId(int userId) {
     return folderRepository.findByUserId(userId);
   }
 
+  /**
+   * Get a folder by its ID.
+   *
+   * @param folderId the ID of the folder
+   * @return the Folder entity
+   */
   public Folder getFolderById(int folderId) {
     return folderRepository.findById(folderId)
       .orElseThrow(() -> new IllegalArgumentException("Folder not found"));
   }
 
+  /**
+   * Get a favorite by its ID.
+   *
+   * @param favoriteId the ID of the favorite
+   * @return the Favorite entity
+   */
   public Favorite getFavoriteById(int favoriteId) {
     return favoriteRepository.findById(favoriteId)
       .orElseThrow(() -> new IllegalArgumentException("Favorite not found"));
