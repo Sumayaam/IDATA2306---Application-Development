@@ -36,13 +36,14 @@ public interface ViewedHotelRepository extends JpaRepository<ViewedHotel, Intege
    * @return a list of recently viewed {@link Hotel} entities for the given user
    */
   @Query("""
-    SELECT v.hotel 
+    SELECT DISTINCT v.hotel 
     FROM ViewedHotel v 
     WHERE v.user.id = :userId 
       AND v.hotel.visible = true
     ORDER BY v.viewedAt DESC
 """)
   List<Hotel> findRecentHotelsForUser(@Param("userId") int userId, Pageable pageable);
+
 
 
 
