@@ -46,6 +46,9 @@ public class HotelService {
    */
   public List<Hotel> findAvailableHotelsByDestinationAndDate(String destination, LocalDate fromDate, LocalDate toDate) {
     logger.debug("Searching for hotels at '{}' from {} to {}", destination, fromDate, toDate);
+
+    validateBookingDates(fromDate, toDate);
+
     return hotelRepository.findHotelsWithAvailableRoomsByDestinationAndDate(destination, fromDate, toDate);
   }
 
@@ -97,6 +100,8 @@ public class HotelService {
     logger.debug("Finding hotels for '{}' from {} to {} with {} rooms for {} guests",
       destination, fromDate, toDate, numberOfRooms, guests);
 
+    validateBookingDates(fromDate, toDate);
+
     List<Hotel> prelimHotels = findAvailableHotelsByDestinationAndDate(destination, fromDate, toDate);
     List<Hotel> matchingHotels = prelimHotels.stream()
       .filter(hotel -> isHotelAvailableForGuests(hotel.getId(), fromDate, toDate, numberOfRooms, guests))
@@ -105,6 +110,26 @@ public class HotelService {
     logger.debug("Found {} matching hotels.", matchingHotels.size());
     return matchingHotels;
   }
+
+  /**
+   * Validates that the dates are not in the past and that the end date is after the start date.
+   *
+   * @param fromDate the start date
+   * @param toDate the end date
+   * @throws IllegalArgumentException if the dates are invalid
+   */
+  private void validateBookingDates(LocalDate fromDate, LocalDate toDate) {
+    LocalDate today = LocalDate.now();
+    if (fromDate.isBefore(today) || toDate.isBefore(today)) {
+      logger.warn("Booking dates are in the past: fromDate={}, toDate={}, today={}", fromDate, toDate, today);
+      throw new IllegalArgumentException("Booking dates cannot be in the past.");
+    }
+    if (toDate.isBefore(fromDate)) {
+      logger.warn("Invalid date range: fromDate={} is after toDate={}", fromDate, toDate);
+      throw new IllegalArgumentException("End date must be after or equal to start date.");
+    }
+  }
+
 
   /**
    * Retrieve all hotels.
