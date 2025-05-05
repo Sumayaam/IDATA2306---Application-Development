@@ -5,12 +5,15 @@ package edu.ntnu.group8.stayfinder.dto;
  *
  * <p> Includes name, city, country, and the name of the folder where the hotel images are stored.
  */
+
+
 public class HotelSummary {
-  private int hotel_id;
-  private String name;
-  private String city;
-  private String country;
-  private String photoFolder;
+    private int hotel_id;
+    private String name;
+    private String city;
+    private String country;
+    private String photoFolder;
+
 
   /**
    * Constructs a HotelSummary DTO
