@@ -248,6 +248,10 @@ public class HotelService {
    */
   public List<Amenity> getAmenitiesForHotel(int hotelId) {
     logger.debug("Fetching amenities for hotel ID {}", hotelId);
+    logger.debug("Debugging log test");
+    logger.info("Info log test");
+    logger.error("Error log test");
+
     Hotel hotel = hotelRepository.findById(hotelId)
       .orElseThrow(() -> {
         logger.warn("Hotel with ID {} not found when fetching amenities.", hotelId);
