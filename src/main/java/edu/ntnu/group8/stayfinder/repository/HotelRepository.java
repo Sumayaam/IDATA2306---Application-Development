@@ -39,6 +39,56 @@ public interface HotelRepository extends JpaRepository<Hotel, Integer> {
     @Param("toDate") LocalDate toDate
   );
 
+  @Query(value = """
+    SELECT h.*
+    FROM hotel h
+    JOIN room r ON r.hotel_id = h.id
+    JOIN room_website_pricing rwp ON rwp.room_id = r.id
+    LEFT JOIN hotel_amenities ha ON ha.hotel_id = h.id
+    LEFT JOIN amenity a ON ha.amenity_id = a.id
+    WHERE h.visible = true
+    /* destination search */
+    AND (:destination IS NULL OR LOWER(h.name) LIKE LOWER(CONCAT('%', :destination, '%'))
+         OR LOWER(h.city) LIKE LOWER(CONCAT('%', :destination, '%'))
+         OR LOWER(h.country) LIKE LOWER(CONCAT('%', :destination, '%')))
+    /* booked rooms exclusion */
+    AND (:fromDate IS NULL OR :toDate IS NULL OR r.id NOT IN (
+         SELECT br.room_id FROM booked_room br
+         WHERE :fromDate < br.booked_to AND :toDate > br.booked_from
+    ))
+    /* price filter */
+    GROUP BY h.id
+    HAVING (:minAvgPrice IS NULL OR AVG(rwp.price) >= :minAvgPrice)
+       AND (:maxAvgPrice IS NULL OR AVG(rwp.price) <= :maxAvgPrice)
+    /* amenities filter */
+    AND (:requiredAmenities IS NULL OR EXISTS (
+        SELECT 1
+        FROM hotel_amenities ha2
+        JOIN amenity a2 ON ha2.amenity_id = a2.id
+        WHERE ha2.hotel_id = h.id
+        AND a2.name IN (:requiredAmenities)
+    ))
+    ORDER BY
+      CASE WHEN :sortBy = 'price' AND :sortDirection = 'asc' THEN AVG(rwp.price) END ASC,
+      CASE WHEN :sortBy = 'price' AND :sortDirection = 'desc' THEN AVG(rwp.price) END DESC,
+      CASE WHEN :sortBy = 'stars' AND :sortDirection = 'asc' THEN h.stars END ASC,
+      CASE WHEN :sortBy = 'stars' AND :sortDirection = 'desc' THEN h.stars END DESC,
+      CASE WHEN :sortBy = 'name' AND :sortDirection = 'asc' THEN h.name END ASC,
+      CASE WHEN :sortBy = 'name' AND :sortDirection = 'desc' THEN h.name END DESC
+""", nativeQuery = true)
+  List<Hotel> findFilteredHotels(
+    @Param("destination") String destination,
+    @Param("fromDate") LocalDate fromDate,
+    @Param("toDate") LocalDate toDate,
+    @Param("minAvgPrice") Double minAvgPrice,
+    @Param("maxAvgPrice") Double maxAvgPrice,
+    @Param("requiredAmenities") List<String> requiredAmenities,
+    @Param("sortBy") String sortBy,
+    @Param("sortDirection") String sortDirection
+  );
+
+
+
 
   /**
    * Find hotels by name (case-insensitive, partial match), excluding hidden hotels.

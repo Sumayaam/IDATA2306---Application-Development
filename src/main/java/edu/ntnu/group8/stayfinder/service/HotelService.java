@@ -1,15 +1,20 @@
 package edu.ntnu.group8.stayfinder.service;
 
+import edu.ntnu.group8.stayfinder.dto.HotelFilterRequest;
 import edu.ntnu.group8.stayfinder.entity.Amenity;
 import edu.ntnu.group8.stayfinder.entity.Hotel;
 import edu.ntnu.group8.stayfinder.entity.Room;
 import edu.ntnu.group8.stayfinder.repository.HotelRepository;
 import edu.ntnu.group8.stayfinder.repository.RoomRepository;
+import jakarta.annotation.Nullable;
 import jakarta.transaction.Transactional;
 import java.time.LocalDate;
 import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Comparator;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
 import java.util.stream.Collectors;
@@ -26,14 +31,16 @@ public class HotelService {
   private final HotelRepository hotelRepository;
   private final RoomRepository roomRepository;
   private final BookingService bookingService;
+  private final RoomWebsitePricingService roomWebsitePricingService;
   private static final Logger logger = LoggerFactory.getLogger(HotelService.class);
 
   @Autowired
   public HotelService(HotelRepository hotelRepository, RoomRepository roomRepository,
-                      BookingService bookingService) {
+                      BookingService bookingService, RoomWebsitePricingService roomWebsitePricingService) {
     this.hotelRepository = hotelRepository;
     this.roomRepository = roomRepository;
     this.bookingService = bookingService;
+    this.roomWebsitePricingService = roomWebsitePricingService;
   }
 
   /**
@@ -110,6 +117,22 @@ public class HotelService {
     logger.debug("Found {} matching hotels.", matchingHotels.size());
     return matchingHotels;
   }
+
+  public List<Hotel> getFilteredHotels(HotelFilterRequest request) {
+    // convert request fields to query parameters
+    return hotelRepository.findFilteredHotels(
+      request.getDestination(),
+      request.getFromDate(),
+      request.getToDate(),
+      request.getMinAveragePrice(),
+      request.getMaxAveragePrice(),
+      request.getRequiredAmenities(),
+      request.getSortBy(),
+      request.getSortDirection()
+    );
+  }
+
+
 
   /**
    * Validates that the dates are not in the past and that the end date is after the start date.

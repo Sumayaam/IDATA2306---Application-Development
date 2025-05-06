@@ -1,5 +1,6 @@
 package edu.ntnu.group8.stayfinder.controller;
 
+import edu.ntnu.group8.stayfinder.dto.HotelFilterRequest;
 import edu.ntnu.group8.stayfinder.entity.Amenity;
 import edu.ntnu.group8.stayfinder.entity.Hotel;
 import edu.ntnu.group8.stayfinder.service.HotelService;
@@ -89,6 +90,13 @@ public class HotelController {
       throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Hotel not found", e);
     }
   }
+
+  @PostMapping("/filter")
+  public ResponseEntity<List<Hotel>> filterHotels(@RequestBody HotelFilterRequest request) {
+    List<Hotel> filteredHotels = hotelService.getFilteredHotels(request);
+    return ResponseEntity.ok(filteredHotels);
+  }
+
 
   /**
    * Search hotels by destination, check-in and check-out date, number of rooms, and guests.
