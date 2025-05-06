@@ -14,6 +14,8 @@ import edu.ntnu.group8.stayfinder.repository.HotelRepository;
 import edu.ntnu.group8.stayfinder.dto.AddFavoriteDTO;
 import edu.ntnu.group8.stayfinder.repository.UserRepository;
 import java.util.stream.Collectors;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -34,6 +36,7 @@ public class FolderFavoriteService {
   private HotelRepository hotelRepository;
   @Autowired
   private UserRepository userRepository;
+  private Logger logger = LoggerFactory.getLogger(FolderFavoriteService.class);
 
 
   /**
@@ -62,10 +65,23 @@ public class FolderFavoriteService {
    */
   public FavoriteDTO addFavorite(AddFavoriteDTO dto) {
     Folder folder = folderRepository.findById(dto.getFolderId())
-      .orElseThrow(() -> new IllegalArgumentException("Folder not found"));
+      .orElseThrow(() -> {
+        logger.warn("Folder with ID {} not found", dto.getFolderId());
+        return new IllegalArgumentException("Folder not found");
+      });
 
     Hotel hotel = hotelRepository.findById(dto.getHotelId())
-      .orElseThrow(() -> new IllegalArgumentException("Hotel not found"));
+      .orElseThrow(() -> {
+        logger.warn("Hotel with ID {} not found", dto.getHotelId());
+        return new IllegalArgumentException("Hotel not found");
+      });
+
+    // Check if the hotel already exists in the folder
+    boolean hotelExists = favoriteRepository.existsByFolderAndHotel(folder, hotel);
+    if (hotelExists) {
+      logger.warn("Hotel with ID {} is already in folder with ID {}", dto.getHotelId(), dto.getFolderId());
+      throw new IllegalArgumentException("This hotel is already in the folder");
+    }
 
     Favorite favorite = new Favorite();
     favorite.setFolder(folder);

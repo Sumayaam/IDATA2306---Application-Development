@@ -1,6 +1,7 @@
 package edu.ntnu.group8.stayfinder.repository;
 
 import edu.ntnu.group8.stayfinder.entity.Folder;
+import edu.ntnu.group8.stayfinder.entity.Hotel;
 import java.util.List;
 import org.springframework.data.jpa.repository.JpaRepository;
 import edu.ntnu.group8.stayfinder.entity.Favorite;
@@ -29,4 +30,6 @@ public interface FavoriteRepository extends JpaRepository<Favorite, Integer> {
    * @return a list of Favorite entities associated with the given folder
    */
   List<Favorite> findByFolder(Folder folder);
+
+  boolean existsByFolderAndHotel(Folder folder, Hotel hotel);
 }

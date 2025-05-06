@@ -151,7 +151,7 @@ public class FolderFavoriteController {
    * @param folderId the ID of the folder
    * @param dto the data transfer object containing the hotel details
    * @param userDetails the authenticated user details
-   * @return the created favorite
+   * @return the created favorite or appropriate error response
    */
   @Operation(
     summary = "Add a hotel to favorites in a folder",
@@ -159,19 +159,30 @@ public class FolderFavoriteController {
   )
   @ApiResponses(value = {
     @ApiResponse(responseCode = "200", description = "Hotel added to favorites"),
+    @ApiResponse(responseCode = "400", description = "Hotel already in folder"),
     @ApiResponse(responseCode = "403", description = "Not your folder"),
     @ApiResponse(responseCode = "404", description = "Folder not found")
   })
   @PostMapping("/{folderId}/favorites")
-  public ResponseEntity<FavoriteDTO> addFavorite(
+  public ResponseEntity<?> addFavorite(
     @PathVariable int folderId,
     @RequestBody AddFavoriteDTO dto,
     @AuthenticationPrincipal AccessUserDetails userDetails) {
 
     validateFolderOwnership(folderId, userDetails.getUserId());
     dto.setFolderId(folderId);
-    FavoriteDTO favorite = folderFavoriteService.addFavorite(dto);
-    return ResponseEntity.ok(favorite);
+
+    try {
+      FavoriteDTO favorite = folderFavoriteService.addFavorite(dto);
+      return ResponseEntity.ok(favorite);
+    } catch (IllegalArgumentException ex) {
+      if (ex.getMessage().contains("already in the folder")) {
+        Map<String, String> response = new HashMap<>();
+        response.put("message", ex.getMessage());
+        return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(response);
+      }
+      throw ex; // Re-throw other IllegalArgumentExceptions
+    }
   }
 
   /**
