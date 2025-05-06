@@ -38,20 +38,20 @@ public class JwtRequestFilter extends OncePerRequestFilter {
                                   FilterChain filterChain)
     throws jakarta.servlet.ServletException, java.io.IOException {
 
-    logger.info("Request Path: {}", request.getServletPath());
+    logger.debug("Request Path: {}", request.getServletPath());
 
     // Log all request headers
     Enumeration<String> headerNames = request.getHeaderNames();
     while (headerNames.hasMoreElements()) {
       String headerName = headerNames.nextElement();
-      logger.info("Header: {} = {}", headerName, request.getHeader(headerName));
+      logger.debug("Header: {} = {}", headerName, request.getHeader(headerName));
     }
 
     final String authorizationHeader = request.getHeader("Authorization");
 
     if (authorizationHeader == null) {
     } else {
-      logger.info(" Authorization Header received: {}", authorizationHeader);
+      logger.debug(" Authorization Header received: {}", authorizationHeader);
     }
 
     // Proceed with the normal JWT validation
@@ -62,7 +62,7 @@ public class JwtRequestFilter extends OncePerRequestFilter {
       if (authorizationHeader != null && authorizationHeader.startsWith("Bearer ")) {
         jwt = authorizationHeader.substring(7);
         email = jwtUtil.extractUsername(jwt);
-        logger.info("Extracted email: {}", email);
+        logger.debug("Extracted email: {}", email);
       }
 
       if (email != null && SecurityContextHolder.getContext().getAuthentication() == null) {
