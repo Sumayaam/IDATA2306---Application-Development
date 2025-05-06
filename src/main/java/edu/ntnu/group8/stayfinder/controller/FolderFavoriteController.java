@@ -77,6 +77,7 @@ public class FolderFavoriteController {
     @ApiResponse(responseCode = "404", description = "No folders found")
   })
   @GetMapping("/user/{userId}")
+
   public ResponseEntity<List<Folder>> getFoldersForUser(
     @PathVariable int userId,
     @AuthenticationPrincipal AccessUserDetails userDetails) {
