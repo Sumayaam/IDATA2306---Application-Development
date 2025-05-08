@@ -64,6 +64,9 @@ public class HotelService {
       validateBookingDates(request.getFromDate(), request.getToDate());
     }
 
+    // Get the size of requiredAmenities, defaulting to 0 if null
+    int requiredAmenitiesSize = (request.getRequiredAmenities() != null) ? request.getRequiredAmenities().size() : 0;
+
     //Perform initial DB-level filtering
     return hotelRepository.findFilteredHotels(
       request.getDestination(),
@@ -72,7 +75,7 @@ public class HotelService {
       request.getMinAveragePrice(),
       request.getMaxAveragePrice(),
       request.getRequiredAmenities(),
-      request.getRequiredAmenities().size(),
+      requiredAmenitiesSize,
       request.getSortBy(),
       request.getSortDirection()
     );
