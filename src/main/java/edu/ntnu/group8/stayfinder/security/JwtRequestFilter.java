@@ -38,13 +38,13 @@ public class JwtRequestFilter extends OncePerRequestFilter {
                                   FilterChain filterChain)
     throws jakarta.servlet.ServletException, java.io.IOException {
 
-    logger.debug("Request Path: {}", request.getServletPath());
+    //logger.debug("Request Path: {}", request.getServletPath());
 
     // Log all request headers
     Enumeration<String> headerNames = request.getHeaderNames();
     while (headerNames.hasMoreElements()) {
       String headerName = headerNames.nextElement();
-      logger.debug("Header: {} = {}", headerName, request.getHeader(headerName));
+      //logger.debug("Header: {} = {}", headerName, request.getHeader(headerName));
     }
 
     final String authorizationHeader = request.getHeader("Authorization");

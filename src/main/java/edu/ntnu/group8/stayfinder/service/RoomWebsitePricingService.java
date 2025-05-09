@@ -66,7 +66,7 @@ public class RoomWebsitePricingService {
     Map<String, Object> result = new HashMap<>();
     result.put("averagePrice", averagePrice != null ? averagePrice : 0.0);
     result.put("currencyCode", currencyCode);
-    logger.debug("Average price for hotel {}: {} {}", hotelId, averagePrice, currencyCode);
+    //logger.debug("Average price for hotel {}: {} {}", hotelId, averagePrice, currencyCode);
     return result;
   }
 

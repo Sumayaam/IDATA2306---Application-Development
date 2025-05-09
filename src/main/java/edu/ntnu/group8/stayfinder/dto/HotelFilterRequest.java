@@ -248,4 +248,25 @@ public class HotelFilterRequest {
   public void setSortDirection(String sortDirection) {
     this.sortDirection = sortDirection;
   }
+
+  /**
+   * Returns a string representation of the filter request.
+   *
+   * @return a string representation of the filter request
+   */
+  @Override
+  public String toString() {
+    return "HotelFilterRequest{" +
+      "destination='" + destination + '\'' +
+      ", fromDate=" + fromDate +
+      ", toDate=" + toDate +
+      ", numberOfRooms=" + numberOfRooms +
+      ", guests=" + guests +
+      ", requiredAmenities=" + requiredAmenities +
+      ", minAveragePrice=" + minAveragePrice +
+      ", maxAveragePrice=" + maxAveragePrice +
+      ", sortBy='" + sortBy + '\'' +
+      ", sortDirection='" + sortDirection + '\'' +
+      '}';
+  }
 }
