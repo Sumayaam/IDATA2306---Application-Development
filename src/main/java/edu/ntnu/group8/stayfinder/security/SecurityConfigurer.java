@@ -49,6 +49,7 @@ public class SecurityConfigurer {
         config.addAllowedOrigin("http://localhost:63342");
         // Allow your frontend's origin
         config.addAllowedOrigin("http://localhost:63343");
+        config.addAllowedOrigin("http://localhost:63341");
         config.addAllowedMethod("*"); // Allow all HTTP methods (GET, POST, PUT, DELETE, etc.)
         config.addAllowedHeader("*");
         config.setAllowedMethods(List.of("GET", "POST", "PUT", "DELETE", "OPTIONS"));// Allow all headers
