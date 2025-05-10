@@ -65,14 +65,15 @@ public interface HotelRepository extends JpaRepository<Hotel, Integer> {
     AND (:maxAvgPrice IS NULL OR AVG(rwp.price) <= :maxAvgPrice)
 
     -- ALL required amenities must be present
-    AND (
-      :requiredAmenities IS NULL OR (
-        SELECT COUNT(DISTINCT a.amenity_name)
-        FROM hotel_amenities ha2
-        JOIN amenities a ON ha2.amenity_id = a.amenity_id
-        WHERE ha2.hotel_id = h.hotel_id AND a.amenity_name IN (:requiredAmenities)
-      ) = :requiredAmenitiesCount
-    )
+  AND (
+    :requiredAmenitiesCount = 0 OR
+    (
+      SELECT COUNT(DISTINCT a.amenity_name)
+      FROM hotel_amenities ha2
+      JOIN amenities a ON ha2.amenity_id = a.amenity_id
+      WHERE ha2.hotel_id = h.hotel_id AND a.amenity_name IN (:requiredAmenities)
+    ) = :requiredAmenitiesCount
+  )
 
   ORDER BY
     CASE WHEN :sortBy = 'price' AND :sortDirection = 'asc' THEN AVG(rwp.price) END ASC,
