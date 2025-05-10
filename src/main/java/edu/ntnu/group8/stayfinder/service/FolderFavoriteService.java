@@ -109,7 +109,7 @@ public class FolderFavoriteService {
    * @param folderId the ID of the folder to retrieve favorites from
    * @return a list of HotelSummary objects representing the hotels in the folder
    */
-  public List<HotelSummary> getFavoritesInFolder(int folderId) {
+  public List<FavoriteDTO> getFavoritesInFolder(int folderId) {
     Folder folder = folderRepository.findById(folderId)
       .orElseThrow(() -> new IllegalArgumentException("Folder not found"));
 
@@ -118,13 +118,14 @@ public class FolderFavoriteService {
     return favorites.stream()
       .map(fav -> {
         Hotel hotel = fav.getHotel();
-        return new HotelSummary(
+        HotelSummary hotelSummary = new HotelSummary(
           hotel.getId(),
           hotel.getName(),
           hotel.getCity(),
           hotel.getCountry(),
           hotel.getPhotoFolder()
         );
+        return new FavoriteDTO(fav.getId(), fav.getFavoritedAt(), hotelSummary);
       })
       .collect(Collectors.toList());
   }

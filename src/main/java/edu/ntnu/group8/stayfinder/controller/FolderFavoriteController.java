@@ -202,12 +202,11 @@ public class FolderFavoriteController {
     @ApiResponse(responseCode = "404", description = "Folder not found")
   })
   @GetMapping("/{folderId}/favorites")
-  public ResponseEntity<List<HotelSummary>> getFavoritesInFolder(
+  public ResponseEntity<List<FavoriteDTO>> getFavoritesInFolder(
     @PathVariable int folderId,
     @AuthenticationPrincipal AccessUserDetails userDetails) {
-
     validateFolderOwnership(folderId, userDetails.getUserId());
-    List<HotelSummary> favorites = folderFavoriteService.getFavoritesInFolder(folderId);
+    List<FavoriteDTO> favorites = folderFavoriteService.getFavoritesInFolder(folderId);
     return ResponseEntity.ok(favorites);
   }
 
