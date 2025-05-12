@@ -1,5 +1,7 @@
 package edu.ntnu.group8.stayfinder.controller;
 
+import edu.ntnu.group8.stayfinder.dto.HotelFilterRequest;
+import edu.ntnu.group8.stayfinder.dto.HotelSummary;
 import edu.ntnu.group8.stayfinder.entity.Amenity;
 import edu.ntnu.group8.stayfinder.entity.Hotel;
 import edu.ntnu.group8.stayfinder.service.HotelService;
@@ -91,33 +93,21 @@ public class HotelController {
   }
 
   /**
-   * Search hotels by destination, check-in and check-out date, number of rooms, and guests.
+   * Search for hotels based on given criteria.
    *
-   * @param destination the destination to search for. Can be a hotel name, a city, or country.
-   * @param fromDate the check-in date.
-   * @param toDate the check-out date.
-   * @param numberOfRooms the number of rooms to book.
-   * @param guests the total number of guests.
-   * @return a list of hotels that match the search criteria.
+   * @param request the filter criteria for searching hotels.
+   * @return a list of hotels that match the given criteria.
    */
-  @Operation(summary = "Search hotels by destination, check-in and check-out date, and rooms and guests",
-    description = "Returns a list of hotels available for the specified criteria.")
+  @Operation(summary= "Search for hotels based on given criteria", description = "Returns a list of hotels based on the provided filter criteria.")
   @ApiResponses(value = {
       @ApiResponse(responseCode = "200", description = "Successfully fetched hotels"),
+      @ApiResponse(responseCode = "400", description = "Bad request - invalid filter criteria"),
       @ApiResponse(responseCode = "500", description = "Internal server error")
   })
-  @GetMapping("/search")
-  public ResponseEntity<List<Hotel>> searchHotels(
-    @RequestParam String destination,
-    @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate fromDate,
-    @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate toDate,
-    @RequestParam int numberOfRooms,
-    @RequestParam int guests
-  ) {
-    List<Hotel> hotels = hotelService.findAvailableHotelsByDestinationAndGuestCriteria(
-      destination, fromDate, toDate, numberOfRooms, guests
-    );
-    return ResponseEntity.ok(hotels);
+  @PostMapping("/search/filter")
+  public ResponseEntity<List<HotelSummary>> getHotels(@RequestBody HotelFilterRequest request) {
+    List<HotelSummary> filteredHotels = hotelService.getFilteredHotels(request);
+    return ResponseEntity.ok(filteredHotels);
   }
 
   /**
@@ -201,7 +191,6 @@ public class HotelController {
     }
   }
 
-
   /**
    * Delete a hotel.
    *
@@ -222,17 +211,6 @@ public class HotelController {
       return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
           .body("Error deleting hotel");
     }
-  }
-
-
-  @GetMapping("/search/city")
-  public ResponseEntity<List<Hotel>> searchByCity(@RequestParam String city) {
-    return ResponseEntity.ok(hotelService.searchHotelsByCity(city));
-  }
-
-  @GetMapping("/search/country")
-  public ResponseEntity<List<Hotel>> searchByCountry(@RequestParam String country) {
-    return ResponseEntity.ok(hotelService.searchHotelsByCountry(country));
   }
 
   /**
@@ -274,6 +252,16 @@ public class HotelController {
   @GetMapping("/search/stars")
   public ResponseEntity<List<Hotel>> searchByStars(@RequestParam int stars) {
     return ResponseEntity.ok(hotelService.searchHotelsByStars(stars));
+  }
+
+  @GetMapping("/search/city")
+  public ResponseEntity<List<Hotel>> searchByCity(@RequestParam String city) {
+    return ResponseEntity.ok(hotelService.searchHotelsByCity(city));
+  }
+
+  @GetMapping("/search/country")
+  public ResponseEntity<List<Hotel>> searchByCountry(@RequestParam String country) {
+    return ResponseEntity.ok(hotelService.searchHotelsByCountry(country));
   }
 
 }

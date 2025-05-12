@@ -6,6 +6,8 @@ import edu.ntnu.group8.stayfinder.repository.RoomWebsitePricingRepository;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.stream.Collectors;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
@@ -17,6 +19,7 @@ import java.util.List;
 @Service
 public class RoomWebsitePricingService {
   private final RoomWebsitePricingRepository roomWebsitePricingRepository;
+  private static final Logger logger = LoggerFactory.getLogger(RoomWebsitePricingService.class);
 
   /**
    * Constructor for RoomWebsitePricingService.
@@ -63,6 +66,7 @@ public class RoomWebsitePricingService {
     Map<String, Object> result = new HashMap<>();
     result.put("averagePrice", averagePrice != null ? averagePrice : 0.0);
     result.put("currencyCode", currencyCode);
+    //logger.debug("Average price for hotel {}: {} {}", hotelId, averagePrice, currencyCode);
     return result;
   }
 

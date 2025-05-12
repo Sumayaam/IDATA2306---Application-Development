@@ -1,15 +1,21 @@
 package edu.ntnu.group8.stayfinder.service;
 
+import edu.ntnu.group8.stayfinder.dto.HotelFilterRequest;
+import edu.ntnu.group8.stayfinder.dto.HotelSummary;
 import edu.ntnu.group8.stayfinder.entity.Amenity;
 import edu.ntnu.group8.stayfinder.entity.Hotel;
 import edu.ntnu.group8.stayfinder.entity.Room;
 import edu.ntnu.group8.stayfinder.repository.HotelRepository;
 import edu.ntnu.group8.stayfinder.repository.RoomRepository;
+import jakarta.annotation.Nullable;
 import jakarta.transaction.Transactional;
 import java.time.LocalDate;
 import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Comparator;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
 import java.util.stream.Collectors;
@@ -26,89 +32,65 @@ public class HotelService {
   private final HotelRepository hotelRepository;
   private final RoomRepository roomRepository;
   private final BookingService bookingService;
+  private final RoomWebsitePricingService roomWebsitePricingService;
   private static final Logger logger = LoggerFactory.getLogger(HotelService.class);
 
   @Autowired
   public HotelService(HotelRepository hotelRepository, RoomRepository roomRepository,
-                      BookingService bookingService) {
+                      BookingService bookingService, RoomWebsitePricingService roomWebsitePricingService) {
     this.hotelRepository = hotelRepository;
     this.roomRepository = roomRepository;
     this.bookingService = bookingService;
+    this.roomWebsitePricingService = roomWebsitePricingService;
   }
 
-  /**
-   * Find hotels based on destination and availability for the specified dates.
-   *
-   * @param destination the destination to search for (hotel name, city, or country)
-   * @param fromDate the start date for the booking
-   * @param toDate the end date for the booking
-   * @return a list of hotels with available rooms during the specified dates
-   */
-  public List<Hotel> findAvailableHotelsByDestinationAndDate(String destination, LocalDate fromDate, LocalDate toDate) {
-    logger.debug("Searching for hotels at '{}' from {} to {}", destination, fromDate, toDate);
-
-    validateBookingDates(fromDate, toDate);
-
-    return hotelRepository.findHotelsWithAvailableRoomsByDestinationAndDate(destination, fromDate, toDate);
-  }
 
   /**
-   * Check if a hotel has enough available rooms for the requested number of guests.
+   * Filters and retrieves a list of hotels based on the provided filtering criteria, such as destination, date range,
+   * guests and room info, price range, required amenities, and sorting preferences.
+   * This method integrates hotel availability checks directly
+   * into the database query, ensuring that only hotels with available rooms within the requested date range are returned.
    *
-   * @param hotelId the ID of the hotel to check
-   * @param fromDate the start date for the booking
-   * @param toDate the end date for the booking
-   * @param numberOfRooms the number of rooms requested
-   * @param guests the total number of guests
-   * @return {@code true} if the hotel has enough available rooms with sufficient capacity, {@code false} otherwise
+   * @param request the {@link HotelFilterRequest} containing all the filtering criteria such as destination, dates,
+   *                number of rooms, guests, price range, required amenities, and sorting options.
+   * @return a list of {@link Hotel} objects that match the filtering criteria, including available rooms for the
+   *         requested date range, sorted by the specified sorting options.
+   *         If no hotels match the criteria, an empty list is returned.
    */
-  private boolean isHotelAvailableForGuests(int hotelId, LocalDate fromDate, LocalDate toDate, int numberOfRooms, int guests) {
-    logger.debug("Checking availability for Hotel ID {} for {} guests requiring {} rooms from {} to {}",
-      hotelId, guests, numberOfRooms, fromDate, toDate);
+  public List<HotelSummary> getFilteredHotels(HotelFilterRequest request) {
+    logger.debug("Filtering hotels with request: {}", request);
 
-    List<Room> rooms = roomRepository.findByHotelId(hotelId);
-    List<Room> availableRooms = rooms.stream()
-      .filter(room -> bookingService.isRoomAvailable(room.getId(), fromDate, toDate))
-      .collect(Collectors.toList());
-
-    boolean enoughRooms = availableRooms.size() >= numberOfRooms;
-    boolean sufficientCapacity = availableRooms.stream()
-      .allMatch(room -> room.getRoomType().getCapacity() >= (guests + numberOfRooms - 1) / numberOfRooms);
-
-    if (!enoughRooms) {
-      logger.debug("Hotel ID {} does not have enough available rooms.", hotelId);
-    }
-    if (!sufficientCapacity) {
-      logger.debug("Hotel ID {} does not have sufficient capacity per room.", hotelId);
+    //Validate dates if present
+    if (request.getFromDate() != null && request.getToDate() != null) {
+      validateBookingDates(request.getFromDate(), request.getToDate());
     }
 
-    return enoughRooms && sufficientCapacity;
-  }
+    // Get the size of requiredAmenities, defaulting to 0 if null
+    int requiredAmenitiesSize = (request.getRequiredAmenities() != null) ? request.getRequiredAmenities().size() : 0;
 
-  /**
-   * Find hotels based on destination, availability, number of rooms, and number of guests.
-   *
-   * @param destination the destination to search for
-   * @param fromDate the start date for the booking
-   * @param toDate the end date for the booking
-   * @param numberOfRooms the number of rooms requested
-   * @param guests the number of guests
-   * @return a list of hotels that meet the search criteria
-   */
-  public List<Hotel> findAvailableHotelsByDestinationAndGuestCriteria(
-    String destination, LocalDate fromDate, LocalDate toDate, int numberOfRooms, int guests) {
-    logger.debug("Finding hotels for '{}' from {} to {} with {} rooms for {} guests",
-      destination, fromDate, toDate, numberOfRooms, guests);
+    //Perform DB-level filtering
+    List<Object[]> rawResults = hotelRepository.findFilteredHotels(
+      request.getDestination(),
+      request.getFromDate(),
+      request.getToDate(),
+      request.getMinAveragePrice(),
+      request.getMaxAveragePrice(),
+      request.getRequiredAmenities(),
+      requiredAmenitiesSize,
+      request.getSortBy(),
+      request.getSortDirection()
+    );
 
-    validateBookingDates(fromDate, toDate);
-
-    List<Hotel> prelimHotels = findAvailableHotelsByDestinationAndDate(destination, fromDate, toDate);
-    List<Hotel> matchingHotels = prelimHotels.stream()
-      .filter(hotel -> isHotelAvailableForGuests(hotel.getId(), fromDate, toDate, numberOfRooms, guests))
-      .collect(Collectors.toList());
-
-    logger.debug("Found {} matching hotels.", matchingHotels.size());
-    return matchingHotels;
+    // Map the raw results to HotelSummary DTOs
+    return rawResults.stream()
+      .map(row -> new HotelSummary(
+        ((Number) row[0]).intValue(), // hotel_id
+        (String) row[1],              // name
+        (String) row[2],              // city
+        (String) row[3],              // country
+        (String) row[4]               // photo_folder_path
+      ))
+      .toList();
   }
 
   /**

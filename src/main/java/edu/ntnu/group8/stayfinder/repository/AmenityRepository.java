@@ -10,6 +10,13 @@ import java.util.List;
 public interface AmenityRepository extends JpaRepository<Amenity, Integer> {
 
   /**
+   * Find all amenities ordered by name in ascending order.
+   *
+   * @return List of all amenities ordered by name.
+   */
+  List<Amenity> findAllByOrderByAmenityNameAsc();
+
+  /**
    * Find amenities by name (case-insensitive).
    *
    * @param amenityName Name of the amenity to search for.

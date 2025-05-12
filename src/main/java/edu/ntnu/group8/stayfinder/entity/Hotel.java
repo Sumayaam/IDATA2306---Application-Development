@@ -322,7 +322,7 @@ public class Hotel {
    *
    * @return collection of amenities
    */
-  public Collection<? extends Amenity> getAmenities() {
+  public Set<Amenity> getAmenities() {
     return amenities;
   }
 
