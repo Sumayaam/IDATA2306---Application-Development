@@ -1,0 +1,71 @@
+2025-05-12 13:17:35 DEBUG SQL - select u1_0.user_id,u1_0.email,u1_0.first_name,u1_0.last_name,u1_0.password,u1_0.role from users u1_0 where u1_0.email=?
+2025-05-12 13:17:35 DEBUG SQL - select u1_0.user_id,u1_0.email,u1_0.first_name,u1_0.last_name,u1_0.password,u1_0.role from users u1_0 where u1_0.email=?
+2025-05-12 13:32:18 DEBUG SQL - select h1_0.hotel_id,h1_0.city,h1_0.country,h1_0.description,h1_0.established_year,h1_0.introduction,h1_0.latitude,h1_0.location_type,h1_0.longitude,h1_0.name,h1_0.photo_folder,h1_0.stars,h1_0.visible from viewed_hotels vh1_0 join hotels h1_0 on h1_0.hotel_id=vh1_0.hotel_id where h1_0.visible=1 group by vh1_0.hotel_id order by count(vh1_0.id) desc limit ?
+2025-05-12 14:31:32 DEBUG SQL - select a1_0.amenity_id,a1_0.amenity_description,a1_0.amenity_name from amenities a1_0 order by a1_0.amenity_name
+2025-05-12 14:31:32 DEBUG SQL -   SELECT h.hotel_id, h.name, h.city, h.country, h.photo_folder, h.latitude, h.longitude
+  FROM hotels h
+  JOIN rooms r ON r.hotel_id = h.hotel_id
+  JOIN room_website_pricing rwp ON rwp.room_id = r.room_id
+  WHERE h.visible = true
+
+    -- Destination filter
+    AND (? IS NULL OR LOWER(h.name) LIKE LOWER(CONCAT('%', ?, '%'))
+         OR LOWER(h.city) LIKE LOWER(CONCAT('%', ?, '%'))
+         OR LOWER(h.country) LIKE LOWER(CONCAT('%', ?, '%')))
+
+    -- Date availability filter (exclude rooms that are booked)
+    AND (? IS NULL OR ? IS NULL OR r.room_id NOT IN (
+         SELECT br.room_id FROM booked_rooms br
+         WHERE ? < br.booked_to AND ? > br.booked_from
+    ))
+
+  GROUP BY h.hotel_id
+  HAVING
+    -- Price filtering (average across all room prices in hotel)
+    (? IS NULL OR AVG(rwp.price) >= ?)
+    AND (? IS NULL OR AVG(rwp.price) <= ?)
+
+    -- ALL required amenities must be present
+  AND (
+    ? = 0 OR
+    (
+      SELECT COUNT(DISTINCT a.amenity_name)
+      FROM hotel_amenities ha2
+      JOIN amenities a ON ha2.amenity_id = a.amenity_id
+      WHERE ha2.hotel_id = h.hotel_id AND a.amenity_name IN (?)
+    ) = ?
+  )
+
+  ORDER BY
+    CASE WHEN ? = 'price' AND ? = 'asc' THEN AVG(rwp.price) END ASC,
+    CASE WHEN ? = 'price' AND ? = 'desc' THEN AVG(rwp.price) END DESC,
+    CASE WHEN ? = 'stars' AND ? = 'asc' THEN h.stars END ASC,
+    CASE WHEN ? = 'stars' AND ? = 'desc' THEN h.stars END DESC,
+    CASE WHEN ? = 'name' AND ? = 'asc' THEN h.name END ASC,
+    CASE WHEN ? = 'name' AND ? = 'desc' THEN h.name END DESC,
+    h.hotel_id ASC  -- default fallback
+
+2025-05-12 14:31:32 DEBUG SQL - select avg(rwp1_0.price) from room_website_pricing rwp1_0 join rooms r1_0 on r1_0.room_id=rwp1_0.room_id where r1_0.hotel_id=?
+2025-05-12 14:31:32 DEBUG SQL - select avg(rwp1_0.price) from room_website_pricing rwp1_0 join rooms r1_0 on r1_0.room_id=rwp1_0.room_id where r1_0.hotel_id=?
+2025-05-12 14:31:32 DEBUG SQL - select avg(rwp1_0.price) from room_website_pricing rwp1_0 join rooms r1_0 on r1_0.room_id=rwp1_0.room_id where r1_0.hotel_id=?
+2025-05-12 14:31:32 DEBUG SQL - select avg(rwp1_0.price) from room_website_pricing rwp1_0 join rooms r1_0 on r1_0.room_id=rwp1_0.room_id where r1_0.hotel_id=?
+2025-05-12 14:31:32 DEBUG SQL - select avg(rwp1_0.price) from room_website_pricing rwp1_0 join rooms r1_0 on r1_0.room_id=rwp1_0.room_id where r1_0.hotel_id=?
+2025-05-12 14:31:32 DEBUG SQL - select avg(rwp1_0.price) from room_website_pricing rwp1_0 join rooms r1_0 on r1_0.room_id=rwp1_0.room_id where r1_0.hotel_id=?
+2025-05-12 14:31:32 DEBUG SQL - select distinct c1_0.currency_code from room_website_pricing rwp1_0 join rooms r1_0 on r1_0.room_id=rwp1_0.room_id join currencies c1_0 on c1_0.currency_id=rwp1_0.currency_id where r1_0.hotel_id=?
+2025-05-12 14:31:32 DEBUG SQL - select distinct c1_0.currency_code from room_website_pricing rwp1_0 join rooms r1_0 on r1_0.room_id=rwp1_0.room_id join currencies c1_0 on c1_0.currency_id=rwp1_0.currency_id where r1_0.hotel_id=?
+2025-05-12 14:31:32 DEBUG SQL - select distinct c1_0.currency_code from room_website_pricing rwp1_0 join rooms r1_0 on r1_0.room_id=rwp1_0.room_id join currencies c1_0 on c1_0.currency_id=rwp1_0.currency_id where r1_0.hotel_id=?
+2025-05-12 14:31:32 DEBUG SQL - select distinct c1_0.currency_code from room_website_pricing rwp1_0 join rooms r1_0 on r1_0.room_id=rwp1_0.room_id join currencies c1_0 on c1_0.currency_id=rwp1_0.currency_id where r1_0.hotel_id=?
+2025-05-12 14:31:32 DEBUG SQL - select distinct c1_0.currency_code from room_website_pricing rwp1_0 join rooms r1_0 on r1_0.room_id=rwp1_0.room_id join currencies c1_0 on c1_0.currency_id=rwp1_0.currency_id where r1_0.hotel_id=?
+2025-05-12 14:31:32 DEBUG SQL - select distinct c1_0.currency_code from room_website_pricing rwp1_0 join rooms r1_0 on r1_0.room_id=rwp1_0.room_id join currencies c1_0 on c1_0.currency_id=rwp1_0.currency_id where r1_0.hotel_id=?
+2025-05-12 14:31:32 DEBUG SQL - select avg(rwp1_0.price) from room_website_pricing rwp1_0 join rooms r1_0 on r1_0.room_id=rwp1_0.room_id where r1_0.hotel_id=?
+2025-05-12 14:31:32 DEBUG SQL - select avg(rwp1_0.price) from room_website_pricing rwp1_0 join rooms r1_0 on r1_0.room_id=rwp1_0.room_id where r1_0.hotel_id=?
+2025-05-12 14:31:32 DEBUG SQL - select avg(rwp1_0.price) from room_website_pricing rwp1_0 join rooms r1_0 on r1_0.room_id=rwp1_0.room_id where r1_0.hotel_id=?
+2025-05-12 14:31:32 DEBUG SQL - select avg(rwp1_0.price) from room_website_pricing rwp1_0 join rooms r1_0 on r1_0.room_id=rwp1_0.room_id where r1_0.hotel_id=?
+2025-05-12 14:31:32 DEBUG SQL - select avg(rwp1_0.price) from room_website_pricing rwp1_0 join rooms r1_0 on r1_0.room_id=rwp1_0.room_id where r1_0.hotel_id=?
+2025-05-12 14:31:32 DEBUG SQL - select avg(rwp1_0.price) from room_website_pricing rwp1_0 join rooms r1_0 on r1_0.room_id=rwp1_0.room_id where r1_0.hotel_id=?
+2025-05-12 14:31:32 DEBUG SQL - select distinct c1_0.currency_code from room_website_pricing rwp1_0 join rooms r1_0 on r1_0.room_id=rwp1_0.room_id join currencies c1_0 on c1_0.currency_id=rwp1_0.currency_id where r1_0.hotel_id=?
+2025-05-12 14:31:32 DEBUG SQL - select distinct c1_0.currency_code from room_website_pricing rwp1_0 join rooms r1_0 on r1_0.room_id=rwp1_0.room_id join currencies c1_0 on c1_0.currency_id=rwp1_0.currency_id where r1_0.hotel_id=?
+2025-05-12 14:31:32 DEBUG SQL - select distinct c1_0.currency_code from room_website_pricing rwp1_0 join rooms r1_0 on r1_0.room_id=rwp1_0.room_id join currencies c1_0 on c1_0.currency_id=rwp1_0.currency_id where r1_0.hotel_id=?
+2025-05-12 14:31:32 DEBUG SQL - select distinct c1_0.currency_code from room_website_pricing rwp1_0 join rooms r1_0 on r1_0.room_id=rwp1_0.room_id join currencies c1_0 on c1_0.currency_id=rwp1_0.currency_id where r1_0.hotel_id=?
+2025-05-12 14:31:32 DEBUG SQL - select distinct c1_0.currency_code from room_website_pricing rwp1_0 join rooms r1_0 on r1_0.room_id=rwp1_0.room_id join currencies c1_0 on c1_0.currency_id=rwp1_0.currency_id where r1_0.hotel_id=?
+2025-05-12 14:31:32 DEBUG SQL - select distinct c1_0.currency_code from room_website_pricing rwp1_0 join rooms r1_0 on r1_0.room_id=rwp1_0.room_id join currencies c1_0 on c1_0.currency_id=rwp1_0.currency_id where r1_0.hotel_id=?
