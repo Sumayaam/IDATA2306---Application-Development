@@ -1,6 +1,7 @@
 package edu.ntnu.group8.stayfinder.service;
 
 import edu.ntnu.group8.stayfinder.dto.HotelFilterRequest;
+import edu.ntnu.group8.stayfinder.dto.HotelSummary;
 import edu.ntnu.group8.stayfinder.entity.Amenity;
 import edu.ntnu.group8.stayfinder.entity.Hotel;
 import edu.ntnu.group8.stayfinder.entity.Room;
@@ -56,7 +57,7 @@ public class HotelService {
    *         requested date range, sorted by the specified sorting options.
    *         If no hotels match the criteria, an empty list is returned.
    */
-  public List<Hotel> getFilteredHotels(HotelFilterRequest request) {
+  public List<HotelSummary> getFilteredHotels(HotelFilterRequest request) {
     logger.debug("Filtering hotels with request: {}", request);
 
     //Validate dates if present
@@ -67,8 +68,8 @@ public class HotelService {
     // Get the size of requiredAmenities, defaulting to 0 if null
     int requiredAmenitiesSize = (request.getRequiredAmenities() != null) ? request.getRequiredAmenities().size() : 0;
 
-    //Perform initial DB-level filtering
-    return hotelRepository.findFilteredHotels(
+    //Perform DB-level filtering
+    List<Object[]> rawResults = hotelRepository.findFilteredHotels(
       request.getDestination(),
       request.getFromDate(),
       request.getToDate(),
@@ -79,10 +80,18 @@ public class HotelService {
       request.getSortBy(),
       request.getSortDirection()
     );
+
+    // Map the raw results to HotelSummary DTOs
+    return rawResults.stream()
+      .map(row -> new HotelSummary(
+        ((Number) row[0]).intValue(), // hotel_id
+        (String) row[1],              // name
+        (String) row[2],              // city
+        (String) row[3],              // country
+        (String) row[4]               // photo_folder_path
+      ))
+      .toList();
   }
-
-
-
 
   /**
    * Validates that the dates are not in the past and that the end date is after the start date.

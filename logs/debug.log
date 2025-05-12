@@ -1,0 +1,4 @@
+2025-05-12 08:27:10 DEBUG StayFinderApplication - Running with Spring Boot v3.4.2, Spring v6.2.2
+2025-05-12 08:27:19 DEBUG JwtRequestFilter - Filter 'jwtRequestFilter' configured for use
+2025-05-12 08:27:31 DEBUG HotelService - Filtering hotels with request: HotelFilterRequest{destination='Norway', fromDate=2025-06-01, toDate=2025-06-10, numberOfRooms=2, guests=4, requiredAmenities=[Wi-Fi, Business Center], minAveragePrice=100.0, maxAveragePrice=3000.0, sortBy='price', sortDirection='asc'}
+2025-05-12 08:27:48 DEBUG HotelService - Filtering hotels with request: HotelFilterRequest{destination='Norway', fromDate=2025-05-12, toDate=2025-05-13, numberOfRooms=1, guests=1, requiredAmenities=null, minAveragePrice=null, maxAveragePrice=null, sortBy='null', sortDirection='null'}

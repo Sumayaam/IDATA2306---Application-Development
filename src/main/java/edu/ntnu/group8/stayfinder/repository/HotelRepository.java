@@ -41,7 +41,7 @@ public interface HotelRepository extends JpaRepository<Hotel, Integer> {
    */
 
   @Query(value = """
-  SELECT h.* 
+  SELECT h.hotel_id, h.name, h.city, h.country, h.photo_folder 
   FROM hotels h
   JOIN rooms r ON r.hotel_id = h.hotel_id
   JOIN room_website_pricing rwp ON rwp.room_id = r.room_id
@@ -84,7 +84,7 @@ public interface HotelRepository extends JpaRepository<Hotel, Integer> {
     CASE WHEN :sortBy = 'name' AND :sortDirection = 'desc' THEN h.name END DESC,
     h.hotel_id ASC  -- default fallback
 """, nativeQuery = true)
-  List<Hotel> findFilteredHotels(
+  List<Object[]> findFilteredHotels(
     @Param("destination") String destination,
     @Param("fromDate") LocalDate fromDate,
     @Param("toDate") LocalDate toDate,
