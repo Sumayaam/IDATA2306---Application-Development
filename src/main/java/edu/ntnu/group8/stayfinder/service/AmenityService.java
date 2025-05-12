@@ -32,7 +32,7 @@ public class AmenityService {
    * @return List of all amenities.
    */
   public List<Amenity> getAllAmenities() {
-    return amenityRepository.findAll();
+    return amenityRepository.findAllByOrderByAmenityNameAsc();
   }
 
   /**

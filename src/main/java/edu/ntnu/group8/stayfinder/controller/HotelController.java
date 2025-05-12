@@ -190,7 +190,6 @@ public class HotelController {
     }
   }
 
-
   /**
    * Delete a hotel.
    *
@@ -211,17 +210,6 @@ public class HotelController {
       return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
           .body("Error deleting hotel");
     }
-  }
-
-
-  @GetMapping("/search/city")
-  public ResponseEntity<List<Hotel>> searchByCity(@RequestParam String city) {
-    return ResponseEntity.ok(hotelService.searchHotelsByCity(city));
-  }
-
-  @GetMapping("/search/country")
-  public ResponseEntity<List<Hotel>> searchByCountry(@RequestParam String country) {
-    return ResponseEntity.ok(hotelService.searchHotelsByCountry(country));
   }
 
   /**
@@ -263,6 +251,16 @@ public class HotelController {
   @GetMapping("/search/stars")
   public ResponseEntity<List<Hotel>> searchByStars(@RequestParam int stars) {
     return ResponseEntity.ok(hotelService.searchHotelsByStars(stars));
+  }
+
+  @GetMapping("/search/city")
+  public ResponseEntity<List<Hotel>> searchByCity(@RequestParam String city) {
+    return ResponseEntity.ok(hotelService.searchHotelsByCity(city));
+  }
+
+  @GetMapping("/search/country")
+  public ResponseEntity<List<Hotel>> searchByCountry(@RequestParam String country) {
+    return ResponseEntity.ok(hotelService.searchHotelsByCountry(country));
   }
 
 }
