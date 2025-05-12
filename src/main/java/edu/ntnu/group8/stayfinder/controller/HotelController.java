@@ -2,6 +2,7 @@ package edu.ntnu.group8.stayfinder.controller;
 
 import edu.ntnu.group8.stayfinder.dto.HotelFilterRequest;
 import edu.ntnu.group8.stayfinder.dto.HotelSummary;
+import edu.ntnu.group8.stayfinder.dto.HotelSummaryWithCoordinates;
 import edu.ntnu.group8.stayfinder.entity.Amenity;
 import edu.ntnu.group8.stayfinder.entity.Hotel;
 import edu.ntnu.group8.stayfinder.service.HotelService;
@@ -105,8 +106,8 @@ public class HotelController {
       @ApiResponse(responseCode = "500", description = "Internal server error")
   })
   @PostMapping("/search/filter")
-  public ResponseEntity<List<HotelSummary>> getHotels(@RequestBody HotelFilterRequest request) {
-    List<HotelSummary> filteredHotels = hotelService.getFilteredHotels(request);
+  public ResponseEntity<List<HotelSummaryWithCoordinates>> getHotels(@RequestBody HotelFilterRequest request) {
+    List<HotelSummaryWithCoordinates> filteredHotels = hotelService.getFilteredHotels(request);
     return ResponseEntity.ok(filteredHotels);
   }
 

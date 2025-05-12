@@ -16,6 +16,11 @@ public class HotelSummary {
 
 
   /**
+   * Default constructor.
+   */
+  public HotelSummary() {}
+
+  /**
    * Constructs a HotelSummary DTO
    *
    * @param hotel_id the ID of the hotel

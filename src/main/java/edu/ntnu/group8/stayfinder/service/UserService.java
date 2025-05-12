@@ -1,5 +1,6 @@
 package edu.ntnu.group8.stayfinder.service;
 
+import edu.ntnu.group8.stayfinder.dto.UserDTO;
 import edu.ntnu.group8.stayfinder.entity.User;
 import edu.ntnu.group8.stayfinder.repository.UserRepository;
 import edu.ntnu.group8.stayfinder.security.AccessUserDetails;
@@ -164,11 +165,44 @@ public class UserService implements UserDetailsService {
     logger.info("User successfully deleted: {}", user.getEmail());
   }
 
-  public List<User> getAllUsers() {
-    return userRepository.findAll();
+  /**
+   * Get all users and map them to UserDTOs
+   *
+   * @return List of UserDTO objects containing user information
+   */
+  public List<UserDTO> getAllUsers() {
+    return userRepository.findAll().stream()
+      .map(this::mapToDTO)
+      .toList();
   }
 
-  public User getUserById(int userId) {
-    return userRepository.findById(userId).orElseThrow(() -> new RuntimeException("User not found"));
+  /**
+   * Get a user by their ID and map it to a UserDTO
+   *
+   * @param userId ID of the user to retrieve
+   * @return UserDTO object containing user information
+   */
+  public UserDTO getUserById(int userId) {
+    User user = userRepository.findById(userId)
+      .orElseThrow(() -> new RuntimeException("User not found"));
+
+    return mapToDTO(user);
   }
+
+  /**
+   * Map a User entity to a UserDTO.
+   *
+   * @param user User entity to map
+   * @return Mapped UserDTO
+   */
+  private UserDTO mapToDTO(User user) {
+    return new UserDTO(
+      user.getId(),
+      user.getFirstName(),
+      user.getLastName(),
+      user.getEmail(),
+      user.getRole()
+    );
+  }
+
 }

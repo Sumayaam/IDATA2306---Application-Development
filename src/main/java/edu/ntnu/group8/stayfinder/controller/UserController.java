@@ -1,6 +1,7 @@
 package edu.ntnu.group8.stayfinder.controller;
 
 
+import edu.ntnu.group8.stayfinder.dto.UserDTO;
 import edu.ntnu.group8.stayfinder.entity.User;
 import edu.ntnu.group8.stayfinder.service.UserService;
 
@@ -75,8 +76,8 @@ public class UserController {
      */
     @Operation(summary = "Get all users")
     @GetMapping
-    public ResponseEntity<List<User>> getAllUsers() {
-        List<User> users = userService.getAllUsers();
+    public ResponseEntity<List<UserDTO>> getAllUsers() {
+        List<UserDTO> users = userService.getAllUsers();
         return ResponseEntity.ok(users);
     }
 
@@ -88,9 +89,9 @@ public class UserController {
      */
     @Operation(summary = "Get a user by ID")
     @GetMapping("/{userId}")
-    public ResponseEntity<User> getUserById(@PathVariable int userId) {
+    public ResponseEntity<UserDTO> getUserById(@PathVariable int userId) {
         try {
-            User user = userService.getUserById(userId);
+            UserDTO user = userService.getUserById(userId);
             return ResponseEntity.ok(user);
         } catch (RuntimeException e) {
             return ResponseEntity.notFound().build();

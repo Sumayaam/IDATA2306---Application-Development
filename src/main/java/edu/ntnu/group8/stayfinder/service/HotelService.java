@@ -2,6 +2,7 @@ package edu.ntnu.group8.stayfinder.service;
 
 import edu.ntnu.group8.stayfinder.dto.HotelFilterRequest;
 import edu.ntnu.group8.stayfinder.dto.HotelSummary;
+import edu.ntnu.group8.stayfinder.dto.HotelSummaryWithCoordinates;
 import edu.ntnu.group8.stayfinder.entity.Amenity;
 import edu.ntnu.group8.stayfinder.entity.Hotel;
 import edu.ntnu.group8.stayfinder.entity.Room;
@@ -9,6 +10,7 @@ import edu.ntnu.group8.stayfinder.repository.HotelRepository;
 import edu.ntnu.group8.stayfinder.repository.RoomRepository;
 import jakarta.annotation.Nullable;
 import jakarta.transaction.Transactional;
+import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -57,10 +59,10 @@ public class HotelService {
    *         requested date range, sorted by the specified sorting options.
    *         If no hotels match the criteria, an empty list is returned.
    */
-  public List<HotelSummary> getFilteredHotels(HotelFilterRequest request) {
+  public List<HotelSummaryWithCoordinates> getFilteredHotels(HotelFilterRequest request) {
     logger.debug("Filtering hotels with request: {}", request);
 
-    //Validate dates if present
+    // Validate dates if present
     if (request.getFromDate() != null && request.getToDate() != null) {
       validateBookingDates(request.getFromDate(), request.getToDate());
     }
@@ -68,7 +70,7 @@ public class HotelService {
     // Get the size of requiredAmenities, defaulting to 0 if null
     int requiredAmenitiesSize = (request.getRequiredAmenities() != null) ? request.getRequiredAmenities().size() : 0;
 
-    //Perform DB-level filtering
+    // Perform DB-level filtering
     List<Object[]> rawResults = hotelRepository.findFilteredHotels(
       request.getDestination(),
       request.getFromDate(),
@@ -81,14 +83,16 @@ public class HotelService {
       request.getSortDirection()
     );
 
-    // Map the raw results to HotelSummary DTOs
+    // Map the raw results to HotelSummaryWithCoordinates DTOs
     return rawResults.stream()
-      .map(row -> new HotelSummary(
+      .map(row -> new HotelSummaryWithCoordinates(
         ((Number) row[0]).intValue(), // hotel_id
         (String) row[1],              // name
         (String) row[2],              // city
         (String) row[3],              // country
-        (String) row[4]               // photo_folder_path
+        (String) row[4],              // photo_folder_path
+        ((BigDecimal) row[5]).doubleValue(), // latitude (converted from BigDecimal)
+        ((BigDecimal) row[6]).doubleValue()  // longitude (converted from BigDecimal)
       ))
       .toList();
   }
