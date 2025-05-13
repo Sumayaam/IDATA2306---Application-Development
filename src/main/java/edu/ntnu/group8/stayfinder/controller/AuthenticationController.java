@@ -3,10 +3,13 @@ package edu.ntnu.group8.stayfinder.controller;
 import edu.ntnu.group8.stayfinder.dto.AuthenticationRequest;
 import edu.ntnu.group8.stayfinder.dto.AuthenticationResponse;
 import edu.ntnu.group8.stayfinder.dto.SignupDTO;
+import edu.ntnu.group8.stayfinder.entity.User;
 import edu.ntnu.group8.stayfinder.security.JwtUtil;
 import edu.ntnu.group8.stayfinder.service.UserService;
 import io.swagger.v3.oas.annotations.Operation;
 import java.io.IOException;
+import java.util.HashMap;
+import java.util.Map;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -70,20 +73,23 @@ public class AuthenticationController {
    */
 
   @PostMapping("/signup")
-  public ResponseEntity<?> signUpUser(@RequestBody SignupDTO signUpInfo) throws IOException {
-    try {
-      userService.tryCreateNewUser(
-        signUpInfo.getFirstName(),
-        signUpInfo.getLastName(),
-        signUpInfo.getEmail(),
-        signUpInfo.getPassword()
-      );
-      logger.info("User successfully registered: {}", signUpInfo.getEmail());
-      return new ResponseEntity<>("User successfully registered", HttpStatus.CREATED);
-    } catch (IOException e) {
-      logger.error("Error during user registration: {}", e.getMessage());
-      return new ResponseEntity<>(e.getMessage(), HttpStatus.BAD_REQUEST);
-    }
+  public ResponseEntity<Map<String, Object>> signUpUser(@RequestBody SignupDTO signUpInfo) throws IOException {
+    User user = userService.tryCreateNewUser(
+      signUpInfo.getFirstName(),
+      signUpInfo.getLastName(),
+      signUpInfo.getEmail(),
+      signUpInfo.getPassword()
+    );
+
+    int userId = user.getId();
+
+    logger.info("User successfully registered: {}", signUpInfo.getEmail());
+
+    Map<String, Object> response = new HashMap<>();
+    response.put("message", "User successfully registered");
+    response.put("userId", userId);
+
+    return new ResponseEntity<>(response, HttpStatus.CREATED);
   }
 
 

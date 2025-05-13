@@ -86,7 +86,7 @@ public class UserService implements UserDetailsService {
    * @param password Plaintext password of the new user
    * @throws IOException when creation of the user failed
    */
-  public void tryCreateNewUser(String firstName, String lastName, String email, String password) {
+  public User tryCreateNewUser(String firstName, String lastName, String email, String password) {
     if (email == null || email.isEmpty()) {
       logger.error("Email can't be empty");
       throw new IllegalArgumentException("Email can't be empty");
@@ -100,8 +100,10 @@ public class UserService implements UserDetailsService {
       logger.error(passwordError);
       throw new IllegalArgumentException(passwordError);
     }
-    createUser(firstName, lastName, email, password, "USER");
+
+    return createUser(firstName, lastName, email, password, "USER");
   }
+
 
 
 
@@ -133,11 +135,12 @@ public class UserService implements UserDetailsService {
    * @param email    Username of the new user
    * @param password Plaintext password of the new user
    */
-  private void createUser(String firstName, String lastName, String email, String password,
+  private User createUser(String firstName, String lastName, String email, String password,
                           String role) {
     User user = new User(firstName, lastName, email, createHash(password), role);
     userRepository.save(user);
     logger.info("User successfully saved: {}", email);
+    return user;
   }
 
   /**

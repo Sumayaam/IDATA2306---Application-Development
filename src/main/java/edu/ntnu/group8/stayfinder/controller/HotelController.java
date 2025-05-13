@@ -160,6 +160,7 @@ public class HotelController {
       @ApiResponse(responseCode = "201", description = "Hotel successfully created"),
       @ApiResponse(responseCode = "400", description = "Invalid input")
   })
+  @PreAuthorize("hasRole('ADMIN')")
   @PostMapping
   public ResponseEntity<Hotel> addHotel(@RequestBody Hotel hotel) {
     try {
@@ -207,7 +208,7 @@ public class HotelController {
   public ResponseEntity<String> deleteHotel(@PathVariable int id) {
     try {
       hotelService.deleteHotel(id);
-      return ResponseEntity.ok("Hotel deleted successfully");
+      return ResponseEntity.noContent().build();
     } catch (Exception e) {
       return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
           .body("Error deleting hotel");

@@ -325,4 +325,8 @@ public class HotelService {
     hotel.setVisibility(visible);
     return hotelRepository.save(hotel);
   }
+
+  public boolean hotelExistsById(int hotelId) {
+    return hotelRepository.existsById(hotelId);
+  }
 }

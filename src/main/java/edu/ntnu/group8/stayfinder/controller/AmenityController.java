@@ -154,7 +154,7 @@ public class AmenityController {
   @PreAuthorize("hasRole('ADMIN')")
   @Operation(summary = "Admin: Delete amenity", description = "Deletes an amenity from the database.")
   @ApiResponses({
-    @ApiResponse(responseCode = "200", description = "Amenity successfully deleted"),
+    @ApiResponse(responseCode = "204", description = "Amenity successfully deleted"),
     @ApiResponse(responseCode = "403", description = "Forbidden - Admins only"),
     @ApiResponse(responseCode = "500", description = "Internal server error")
   })
@@ -164,7 +164,7 @@ public class AmenityController {
     try {
       amenityService.deleteAmenity(id);
       logger.info("Successfully deleted amenity with ID: {}", id);
-      return ResponseEntity.ok("Amenity deleted successfully");
+      return ResponseEntity.noContent().build();
     } catch (Exception e) {
       logger.error("Error deleting amenity with ID: {}", id, e);
       return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)

@@ -77,7 +77,6 @@ public class ViewedHotelController {
     @ApiResponse(responseCode = "200", description = "List of recently viewed hotels"),
     @ApiResponse(responseCode = "404", description = "User not found")
   })
-  @CrossOrigin(origins = "http://localhost:63342")  // TODO: Temporary for testing
   @GetMapping("/users/{userId}/recent-views")
   public List<HotelSummary> getRecentViews(@PathVariable int userId,
                                            @RequestParam(defaultValue = "10") int limit) {

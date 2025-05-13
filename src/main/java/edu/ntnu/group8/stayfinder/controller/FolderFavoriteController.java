@@ -40,7 +40,7 @@ public class FolderFavoriteController {
     description = "Creates a new folder for the authenticated user."
   )
   @ApiResponses(value = {
-    @ApiResponse(responseCode = "200", description = "Folder successfully created"),
+    @ApiResponse(responseCode = "201", description = "Folder successfully created"),
     @ApiResponse(responseCode = "400", description = "Invalid input"),
     @ApiResponse(responseCode = "403", description = "Forbidden – user not authorized to create folder for another user")
   })
@@ -57,7 +57,8 @@ public class FolderFavoriteController {
     }
 
     Folder createdFolder = folderFavoriteService.createFolder(folderDTO);
-    return ResponseEntity.ok(createdFolder);
+    return ResponseEntity.status(HttpStatus.CREATED).body(createdFolder);
+
   }
 
   /**
