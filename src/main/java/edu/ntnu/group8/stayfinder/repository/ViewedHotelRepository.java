@@ -48,6 +48,7 @@ public interface ViewedHotelRepository extends JpaRepository<ViewedHotel, Intege
       )
     ORDER BY v.viewedAt DESC
 """)
+
   List<Hotel> findRecentHotelsForUser(@Param("userId") int userId, Pageable pageable);
 
 
