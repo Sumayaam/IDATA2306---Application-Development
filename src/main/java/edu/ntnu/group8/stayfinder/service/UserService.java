@@ -1,10 +1,13 @@
 package edu.ntnu.group8.stayfinder.service;
 
+import edu.ntnu.group8.stayfinder.dto.NameUpdateDTO;
+import edu.ntnu.group8.stayfinder.dto.UserDTO;
 import edu.ntnu.group8.stayfinder.entity.User;
 import edu.ntnu.group8.stayfinder.repository.UserRepository;
 import edu.ntnu.group8.stayfinder.security.AccessUserDetails;
 import java.io.IOException;
 import java.util.List;
+import java.util.NoSuchElementException;
 import java.util.Optional;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -29,24 +32,12 @@ public class UserService implements UserDetailsService {
   @Autowired
   UserRepository userRepository;
 
-  /**
-   * Find a user by their ID.
-   *
-   * @param userId the ID of the user to find
-   * @return the User object if found
-   * @throws IllegalArgumentException if the user is not found
-   */
-  public User findUserById(int userId) {
-    return userRepository.findById(userId)
-      .orElseThrow(() -> new IllegalArgumentException("User not found: " + userId));
-  }
 
   /**
    * Load user by username, where email is used as username.
    *
    * @param email Email of the user
-   * @return
-   * @throws UsernameNotFoundException
+   * @return UserDetails object containing user information
    */
   @Override
   public UserDetails loadUserByUsername(String email) throws UsernameNotFoundException {
@@ -71,44 +62,47 @@ public class UserService implements UserDetailsService {
   }
 
   /**
-   * Check if user with given username exists in the database.
+   * Check if user with given email exists in the database (case-insensitive).
    *
-   * @param username Username of the user to check, case-sensitive
-   * @return True if user exists, false otherwise
+   * @param email Email of the user to check
+   * @return {@code True} if user exists, {@code false} otherwise
    */
-  private boolean userExists(String username) {
+  private boolean userExists(String email) {
+    // Normalize email to lowercase before comparison to ensure case-insensitivity
+    String normalizedEmail = email.toLowerCase();
     try {
-      loadUserByUsername(username);
+      loadUserByUsername(normalizedEmail);
       return true;
     } catch (UsernameNotFoundException ex) {
       return false;
     }
   }
 
+
   /**
-   * Try to create a new user, and do errorhandling.
+   * Try to create a new user, and do error handling.
    *
-   * @param email email of the new user
+   * @param email    email of the new user
    * @param password Plaintext password of the new user
    * @throws IOException when creation of the user failed
    */
-  public void tryCreateNewUser( String firstName, String lastName, String email, String password)
-    throws IOException {
+  public void tryCreateNewUser(String firstName, String lastName, String email, String password) {
     if (email == null || email.isEmpty()) {
-      logger.error("Username can't be empty");
-      throw new IOException("Username can't be empty");
+      logger.error("Email can't be empty");
+      throw new IllegalArgumentException("Email can't be empty");
     }
     if (userExists(email)) {
-      logger.error("User already exists: {}", email);
-      throw new IOException("User already exists: " + email);
+      logger.error("User with email {} already exists", email);
+      throw new IllegalStateException("User already exists: " + email);
     }
     String passwordError = checkPasswordRequirements(password);
     if (passwordError != null) {
       logger.error(passwordError);
-      throw new IOException(passwordError);
+      throw new IllegalArgumentException(passwordError);
     }
-    createUser(firstName,lastName,email,password,"USER");
+    createUser(firstName, lastName, email, password, "USER");
   }
+
 
 
   /**
@@ -136,39 +130,187 @@ public class UserService implements UserDetailsService {
   /**
    * Create a new user in the database.
    *
-   * @param email Username of the new user
+   * @param email    Username of the new user
    * @param password Plaintext password of the new user
    */
-  private void createUser(String firstName, String lastName, String email, String password, String role) {
-    // Remove the check for existing email here as we already handle it before calling createUser.
+  private void createUser(String firstName, String lastName, String email, String password,
+                          String role) {
     User user = new User(firstName, lastName, email, createHash(password), role);
     userRepository.save(user);
     logger.info("User successfully saved: {}", email);
   }
 
-    /**
-     * Create a secure hash of a password.
-     *
-     * @param password Plaintext password
-     * @return BCrypt hash, with random salt
-     */
-    private String createHash (String password){
-      return BCrypt.hashpw(password, BCrypt.gensalt());
+  /**
+   * Change the password of a user.
+   *
+   * @param userId ID of the user
+   * @param currentPassword Current password of the user
+   * @param newPassword New password to set
+   */
+  public void changePassword(int userId, String currentPassword, String newPassword) {
+    // Retrieve the user by their ID
+    User user = userRepository.findById(userId)
+      .orElseThrow(() -> new NoSuchElementException("User not found"));
+
+    // Check if the current password is correct
+    if (!BCrypt.checkpw(currentPassword, user.getPassword())) {
+      logger.error("Incorrect current password for user ID {}", userId);
+      throw new IllegalArgumentException("Incorrect current password");
     }
 
+    // Validate the new password (e.g., length, special characters)
+    String passwordError = checkPasswordRequirements(newPassword);
+    if (passwordError != null) {
+      throw new IllegalArgumentException(passwordError);
+    }
 
+    // Hash the new password
+    String hashedPassword = createHash(newPassword);
 
+    // Update the user's password
+    user.setPassword(hashedPassword);
+    userRepository.save(user);
+    logger.info("User ID {} successfully updated their password", userId);
+  }
+
+  /**
+   * Create a secure hash of a password.
+   *
+   * @param password Plaintext password
+   * @return BCrypt hash, with random salt
+   */
+  private String createHash(String password) {
+    return BCrypt.hashpw(password, BCrypt.gensalt());
+  }
+
+  /**
+   * Delete a user by ID.
+   *
+   * @param userId ID of the user to delete
+   */
   public void deleteUser(int userId) {
-    User user = userRepository.findById(userId).orElseThrow(() -> new RuntimeException("User not found"));
+    User user =
+      userRepository.findById(userId).orElseThrow(() -> new NoSuchElementException("User not found"));
     userRepository.delete(user);
     logger.info("User successfully deleted: {}", user.getEmail());
   }
 
-  public List<User> getAllUsers() {
-    return userRepository.findAll();
+  /**
+   * Get all users and map them to UserDTOs
+   *
+   * @return List of UserDTO objects containing user information
+   */
+  public List<UserDTO> getAllUsers() {
+    return userRepository.findAll().stream()
+      .map(this::mapToDTO)
+      .toList();
   }
 
-  public User getUserById(int userId) {
-    return userRepository.findById(userId).orElseThrow(() -> new RuntimeException("User not found"));
+  /**
+   * Get a user by their ID and map it to a UserDTO
+   *
+   * @param userId ID of the user to retrieve
+   * @return UserDTO object containing user information
+   */
+  public UserDTO getUserById(int userId) {
+    User user = userRepository.findById(userId)
+      .orElseThrow(() -> new NoSuchElementException("User not found"));
+
+    return mapToDTO(user);
   }
+
+  /**
+   * Update the email of a user.
+   *
+   * @param userId   ID of the user to update
+   * @param newEmail New email address for the user
+   */
+  public void updateUserEmail(int userId, String newEmail) {
+    if (!isValidEmail(newEmail)) {
+      throw new IllegalArgumentException("Invalid email format.");
+    }
+
+    if (userExists(newEmail)) {
+      throw new IllegalStateException("Email is already in use.");
+    }
+
+    User user = userRepository.findById(userId)
+      .orElseThrow(() -> new NoSuchElementException("User not found with ID: " + userId));
+
+    user.setEmail(newEmail);
+    userRepository.save(user);
+    logger.info("User's email updated successfully: {}", newEmail);
+  }
+
+  /**
+   * Update the name of a user.
+   *
+   * @param userId the ID of the user to update
+   * @param nameUpdate the new name information
+   */
+  public void updateUserName(int userId, NameUpdateDTO nameUpdate) {
+    User user = userRepository.findById(userId)
+      .orElseThrow(() -> new NoSuchElementException("User not found with ID: " + userId));
+
+    boolean updated = false;
+
+    if (nameUpdate.getFirstName() != null) {
+      String first = nameUpdate.getFirstName().trim();
+      if (first.isEmpty()) {
+        throw new IllegalArgumentException("First name cannot be empty");
+      }
+      user.setFirstName(first);
+      updated = true;
+    }
+
+    if (nameUpdate.getLastName() != null) {
+      String last = nameUpdate.getLastName().trim();
+      if (last.isEmpty()) {
+        throw new IllegalArgumentException("Last name cannot be empty");
+      }
+      user.setLastName(last);
+      updated = true;
+    }
+
+    if (!updated) {
+      throw new IllegalArgumentException("No name data provided for update");
+    }
+
+    userRepository.save(user);
+    logger.info("Updated name for user {} to '{} {}'", userId, user.getFirstName(), user.getLastName());
+  }
+
+
+
+
+
+  /**
+   * Check if the given email is valid. For now, all emails work, but this can be
+   * changed to a more sophisticated check later.
+   *
+   * @param email Email to check
+   * @return {@code True} if valid, {@code false} otherwise
+   */
+  private boolean isValidEmail(String email) {
+    return email != null && !email.trim().isEmpty() && email.contains("@");
+  }
+
+
+
+  /**
+   * Map a User entity to a UserDTO.
+   *
+   * @param user User entity to map
+   * @return Mapped UserDTO
+   */
+  private UserDTO mapToDTO(User user) {
+    return new UserDTO(
+      user.getId(),
+      user.getFirstName(),
+      user.getLastName(),
+      user.getEmail(),
+      user.getRole()
+    );
+  }
+
 }

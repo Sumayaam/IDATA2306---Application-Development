@@ -50,6 +50,10 @@ public class AccessUserDetails implements UserDetails {
     return authorities;
   }
 
+  public boolean hasRole(String role) {
+    return authorities.contains(new SimpleGrantedAuthority("ROLE_" + role));
+  }
+
   /**
    * Get the password used to authenticate the user.
    *

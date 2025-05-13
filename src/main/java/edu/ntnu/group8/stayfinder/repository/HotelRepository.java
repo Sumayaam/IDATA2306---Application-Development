@@ -41,7 +41,7 @@ public interface HotelRepository extends JpaRepository<Hotel, Integer> {
    */
 
   @Query(value = """
-  SELECT h.hotel_id, h.name, h.city, h.country, h.photo_folder 
+  SELECT h.hotel_id, h.name, h.city, h.country, h.photo_folder, h.latitude, h.longitude 
   FROM hotels h
   JOIN rooms r ON r.hotel_id = h.hotel_id
   JOIN room_website_pricing rwp ON rwp.room_id = r.room_id
