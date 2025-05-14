@@ -1,14 +1,16 @@
 package edu.ntnu.group8.stayfinder.dto;
 
-public class NameUpdateDTO {
+public class UpdateUserDetails {
   private String firstName;
   private String lastName;
+  private String email;
 
-  public NameUpdateDTO() {}
+  public UpdateUserDetails() {}
 
-  public NameUpdateDTO(String firstName, String lastName) {
+  public UpdateUserDetails(String firstName, String lastName, String email) {
     this.firstName = firstName;
     this.lastName = lastName;
+    this.email = email;
   }
 
   public String getFirstName() {
@@ -23,5 +25,10 @@ public class NameUpdateDTO {
   public void setLastName(String lastName) {
     this.lastName = lastName;
   }
+  public String getEmail() {
+    return email;
+  }
+  public void setEmail(String email) {
+    this.email = email;
+  }
 }
-
