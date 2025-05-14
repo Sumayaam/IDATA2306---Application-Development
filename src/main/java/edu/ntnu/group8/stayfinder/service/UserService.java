@@ -1,6 +1,5 @@
 package edu.ntnu.group8.stayfinder.service;
 
-import edu.ntnu.group8.stayfinder.dto.NameUpdateDTO;
 import edu.ntnu.group8.stayfinder.dto.UserDTO;
 import edu.ntnu.group8.stayfinder.entity.User;
 import edu.ntnu.group8.stayfinder.repository.UserRepository;
@@ -223,12 +222,37 @@ public class UserService implements UserDetailsService {
   }
 
   /**
+   * Update the details (email, name) of a user.
+   *
+   * @param userId   ID of the user to update
+   * @param firstName New first name for the user (optional)
+   * @param lastName  New last name for the user (optional)
+   * @param newEmail  New email address for the user (optional)
+   */
+  public void updateUserDetails(int userId, String firstName, String lastName, String newEmail) {
+    User user = userRepository.findById(userId)
+      .orElseThrow(() -> new NoSuchElementException("User not found with ID: " + userId));
+
+    // Update email if provided
+    if (newEmail != null) {
+      updateUserEmail(userId, newEmail);  // Use existing method to validate and update email
+    }
+
+    // Update name if provided
+    if (firstName != null || lastName != null) {
+      updateUserName(userId, firstName, lastName);  // Use existing method to update name
+    }
+
+    logger.info("User details updated successfully for user ID {}", userId);
+  }
+
+  /**
    * Update the email of a user.
    *
    * @param userId   ID of the user to update
    * @param newEmail New email address for the user
    */
-  public void updateUserEmail(int userId, String newEmail) {
+  private void updateUserEmail(int userId, String newEmail) {
     if (!isValidEmail(newEmail)) {
       throw new IllegalArgumentException("Invalid email format.");
     }
@@ -248,30 +272,31 @@ public class UserService implements UserDetailsService {
   /**
    * Update the name of a user.
    *
-   * @param userId the ID of the user to update
-   * @param nameUpdate the new name information
+   * @param userId    the ID of the user to update
+   * @param firstName the new first name (optional)
+   * @param lastName  the new last name (optional)
    */
-  public void updateUserName(int userId, NameUpdateDTO nameUpdate) {
+  private void updateUserName(int userId, String firstName, String lastName) {
     User user = userRepository.findById(userId)
       .orElseThrow(() -> new NoSuchElementException("User not found with ID: " + userId));
 
     boolean updated = false;
 
-    if (nameUpdate.getFirstName() != null) {
-      String first = nameUpdate.getFirstName().trim();
-      if (first.isEmpty()) {
+    if (firstName != null) {
+      firstName = firstName.trim();
+      if (firstName.isEmpty()) {
         throw new IllegalArgumentException("First name cannot be empty");
       }
-      user.setFirstName(first);
+      user.setFirstName(firstName);
       updated = true;
     }
 
-    if (nameUpdate.getLastName() != null) {
-      String last = nameUpdate.getLastName().trim();
-      if (last.isEmpty()) {
+    if (lastName != null) {
+      lastName = lastName.trim();
+      if (lastName.isEmpty()) {
         throw new IllegalArgumentException("Last name cannot be empty");
       }
-      user.setLastName(last);
+      user.setLastName(lastName);
       updated = true;
     }
 
@@ -282,6 +307,7 @@ public class UserService implements UserDetailsService {
     userRepository.save(user);
     logger.info("Updated name for user {} to '{} {}'", userId, user.getFirstName(), user.getLastName());
   }
+
 
 
 

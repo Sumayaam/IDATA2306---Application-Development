@@ -1,8 +1,8 @@
 package edu.ntnu.group8.stayfinder.controller;
 
 
-import edu.ntnu.group8.stayfinder.dto.NameUpdateDTO;
 import edu.ntnu.group8.stayfinder.dto.PasswordChangeRequest;
+import edu.ntnu.group8.stayfinder.dto.UpdateUserDetails;
 import edu.ntnu.group8.stayfinder.dto.UserDTO;
 import edu.ntnu.group8.stayfinder.entity.User;
 import edu.ntnu.group8.stayfinder.security.AccessUserDetails;
@@ -10,7 +10,6 @@ import edu.ntnu.group8.stayfinder.service.UserService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
-import java.io.IOException;
 import java.util.List;
 import java.util.NoSuchElementException;
 import org.slf4j.Logger;
@@ -173,38 +172,41 @@ public class UserController {
   }
 
   /**
-   * Update the email address of a user.
+   * Update the user's details (email, first name, last name).
    *
-   * @param userId The ID of the user whose email is to be updated
-   * @param newEmail The new email address to set
+   * @param userId The ID of the user whose details are to be updated
    * @param userDetails The authenticated user's details
-   *
+   * @param updateDTO The object containing the updated user details (name, email, etc.)
    * @return ResponseEntity with success or error message
    */
-  @Operation(summary = "Update user email", description = "Updates the email address of the user.")
+  @Operation(summary = "Update user details", description = "Update the user's first name, last name, and/or email address.")
   @ApiResponses(value = {
-    @ApiResponse(responseCode = "200", description = "Email updated successfully"),
-    @ApiResponse(responseCode = "400", description = "Invalid email address"),
+    @ApiResponse(responseCode = "200", description = "User details updated successfully"),
+    @ApiResponse(responseCode = "400", description = "Invalid input data"),
+    @ApiResponse(responseCode = "403", description = "Unauthorized to update this user"),
     @ApiResponse(responseCode = "404", description = "User not found"),
     @ApiResponse(responseCode = "409", description = "Email already exists"),
     @ApiResponse(responseCode = "500", description = "Internal server error")
   })
-  @PutMapping("/{userId}/email")
-  public ResponseEntity<String> updateEmail(
+  @PutMapping("/{userId}/details")
+  public ResponseEntity<String> updateUserDetails(
     @PathVariable int userId,
-    @RequestBody String newEmail,
+    @RequestBody UpdateUserDetails updateDTO,
     @AuthenticationPrincipal AccessUserDetails userDetails) {
 
     boolean isAdmin = userDetails.hasRole("ADMIN");
 
+    // Check if the user is authorized to update the details
     if (userDetails.getUserId() != userId && !isAdmin) {
-      logger.warn("Unauthorized email update attempt");
+      logger.warn("Unauthorized update attempt by user {}", userDetails.getUserId());
       return ResponseEntity.status(HttpStatus.FORBIDDEN).body("Not authorized.");
     }
 
     try {
-      userService.updateUserEmail(userId, newEmail);
-      return ResponseEntity.ok("Email updated successfully.");
+      // Update user details (name and/or email)
+      userService.updateUserDetails(userId, updateDTO.getFirstName(), updateDTO.getLastName(), updateDTO.getEmail());
+
+      return ResponseEntity.ok("User details updated successfully.");
     } catch (IllegalArgumentException e) {
       return ResponseEntity.badRequest().body(e.getMessage());
     } catch (IllegalStateException e) {
@@ -216,38 +218,7 @@ public class UserController {
     }
   }
 
-  @Operation(summary = "Update user's name", description = "Allows a user or admin to update the user's first name, last name, or both.")
-  @ApiResponses(value = {
-    @ApiResponse(responseCode = "200", description = "Name updated successfully"),
-    @ApiResponse(responseCode = "400", description = "Invalid name data"),
-    @ApiResponse(responseCode = "403", description = "Unauthorized to update this user"),
-    @ApiResponse(responseCode = "404", description = "User not found"),
-    @ApiResponse(responseCode = "500", description = "Internal server error")
-  })
-  @PutMapping("/{userId}/name")
-  public ResponseEntity<String> updateName(
-    @PathVariable int userId,
-    @RequestBody NameUpdateDTO nameUpdate,
-    @AuthenticationPrincipal AccessUserDetails userDetails) {
 
-    boolean isAdmin = userDetails.hasRole("ADMIN");
-    if (userDetails.getUserId() != userId && !isAdmin) {
-      logger.warn("Unauthorized name update attempt by user {}", userDetails.getUserId());
-      return ResponseEntity.status(HttpStatus.FORBIDDEN).body("You are not authorized to update this user's name.");
-    }
-
-    try {
-      userService.updateUserName(userId, nameUpdate);
-      return ResponseEntity.ok("Name updated successfully.");
-    } catch (IllegalArgumentException e) {
-      return ResponseEntity.badRequest().body(e.getMessage());
-    } catch (NoSuchElementException e) {
-      return ResponseEntity.status(HttpStatus.NOT_FOUND).body(e.getMessage());
-    } catch (Exception e) {
-      logger.error("Unexpected error updating name: {}", e.getMessage(), e);
-      return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body("An error occurred while updating the name.");
-    }
-  }
 
   @Operation(summary = "Change user password", description = "Allows the user to change their password.")
   @ApiResponses(value = {
