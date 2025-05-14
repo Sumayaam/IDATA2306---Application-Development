@@ -27414,3 +27414,204 @@
 2025-05-12 14:01:56 DEBUG HotelService - Debugging log test
 2025-05-12 14:01:56 DEBUG HotelService - Fetching hotel with ID 2
 >>>>>>> bc4870c0a505e218cc6fdc239f248d3a751d2c21
+2025-05-14 10:37:27 DEBUG StayFinderApplication - Running with Spring Boot v3.4.2, Spring v6.2.2
+2025-05-14 10:37:29 DEBUG JwtRequestFilter - Filter 'jwtRequestFilter' configured for use
+2025-05-14 10:38:01 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbkBleGFtcGxlLmNvbSIsInVzZXJfaWQiOjE5LCJyb2xlcyI6W3siYXV0aG9yaXR5IjoiUk9MRV9BRE1JTiJ9XSwiaWF0IjoxNzQ3MjExODgxLCJleHAiOjE3NDcyMTU0ODF9.9FlnQ2OHHCAk84mTUx00qfTW7ebMcDrHDw7-75v4xjk
+2025-05-14 10:38:01 DEBUG JwtRequestFilter - Extracted email: admin@example.com
+2025-05-14 10:38:01 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbkBleGFtcGxlLmNvbSIsInVzZXJfaWQiOjE5LCJyb2xlcyI6W3siYXV0aG9yaXR5IjoiUk9MRV9BRE1JTiJ9XSwiaWF0IjoxNzQ3MjExODgxLCJleHAiOjE3NDcyMTU0ODF9.9FlnQ2OHHCAk84mTUx00qfTW7ebMcDrHDw7-75v4xjk
+2025-05-14 10:38:01 DEBUG JwtRequestFilter - Extracted email: admin@example.com
+2025-05-14 10:38:01 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbkBleGFtcGxlLmNvbSIsInVzZXJfaWQiOjE5LCJyb2xlcyI6W3siYXV0aG9yaXR5IjoiUk9MRV9BRE1JTiJ9XSwiaWF0IjoxNzQ3MjExODgxLCJleHAiOjE3NDcyMTU0ODF9.9FlnQ2OHHCAk84mTUx00qfTW7ebMcDrHDw7-75v4xjk
+2025-05-14 10:38:01 DEBUG JwtRequestFilter - Extracted email: admin@example.com
+2025-05-14 10:38:02 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbkBleGFtcGxlLmNvbSIsInVzZXJfaWQiOjE5LCJyb2xlcyI6W3siYXV0aG9yaXR5IjoiUk9MRV9BRE1JTiJ9XSwiaWF0IjoxNzQ3MjExODgxLCJleHAiOjE3NDcyMTU0ODF9.9FlnQ2OHHCAk84mTUx00qfTW7ebMcDrHDw7-75v4xjk
+2025-05-14 10:38:02 DEBUG JwtRequestFilter - Extracted email: admin@example.com
+2025-05-14 10:38:02 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjozMSwicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3MjExODgxLCJleHAiOjE3NDcyMTU0ODF9.FuVYNpn2emFYc74qy0rPmp4fS9jBT-eVY2rcJwYFVbU
+2025-05-14 10:38:02 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-14 10:38:02 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjozMSwicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3MjExODgxLCJleHAiOjE3NDcyMTU0ODF9.FuVYNpn2emFYc74qy0rPmp4fS9jBT-eVY2rcJwYFVbU
+2025-05-14 10:38:02 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-14 10:38:02 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjozMSwicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3MjExODgxLCJleHAiOjE3NDcyMTU0ODF9.FuVYNpn2emFYc74qy0rPmp4fS9jBT-eVY2rcJwYFVbU
+2025-05-14 10:38:02 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-14 10:38:02 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjozMSwicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3MjExODgxLCJleHAiOjE3NDcyMTU0ODF9.FuVYNpn2emFYc74qy0rPmp4fS9jBT-eVY2rcJwYFVbU
+2025-05-14 10:38:02 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-14 10:38:03 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjozMSwicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3MjExODgxLCJleHAiOjE3NDcyMTU0ODF9.FuVYNpn2emFYc74qy0rPmp4fS9jBT-eVY2rcJwYFVbU
+2025-05-14 10:38:03 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-14 10:38:03 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjozMSwicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3MjExODgxLCJleHAiOjE3NDcyMTU0ODF9.FuVYNpn2emFYc74qy0rPmp4fS9jBT-eVY2rcJwYFVbU
+2025-05-14 10:38:03 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-14 10:38:03 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjozMSwicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3MjExODgxLCJleHAiOjE3NDcyMTU0ODF9.FuVYNpn2emFYc74qy0rPmp4fS9jBT-eVY2rcJwYFVbU
+2025-05-14 10:38:03 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-14 10:38:03 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjozMSwicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3MjExODgxLCJleHAiOjE3NDcyMTU0ODF9.FuVYNpn2emFYc74qy0rPmp4fS9jBT-eVY2rcJwYFVbU
+2025-05-14 10:38:03 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-14 10:38:03 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjozMSwicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3MjExODgxLCJleHAiOjE3NDcyMTU0ODF9.FuVYNpn2emFYc74qy0rPmp4fS9jBT-eVY2rcJwYFVbU
+2025-05-14 10:38:03 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-14 10:38:03 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjozMSwicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3MjExODgxLCJleHAiOjE3NDcyMTU0ODF9.FuVYNpn2emFYc74qy0rPmp4fS9jBT-eVY2rcJwYFVbU
+2025-05-14 10:38:03 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-14 10:38:04 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjozMSwicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3MjExODgxLCJleHAiOjE3NDcyMTU0ODF9.FuVYNpn2emFYc74qy0rPmp4fS9jBT-eVY2rcJwYFVbU
+2025-05-14 10:38:04 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-14 10:38:04 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbkBleGFtcGxlLmNvbSIsInVzZXJfaWQiOjE5LCJyb2xlcyI6W3siYXV0aG9yaXR5IjoiUk9MRV9BRE1JTiJ9XSwiaWF0IjoxNzQ3MjExODgxLCJleHAiOjE3NDcyMTU0ODF9.9FlnQ2OHHCAk84mTUx00qfTW7ebMcDrHDw7-75v4xjk
+2025-05-14 10:38:04 DEBUG JwtRequestFilter - Extracted email: admin@example.com
+2025-05-14 10:38:04 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbkBleGFtcGxlLmNvbSIsInVzZXJfaWQiOjE5LCJyb2xlcyI6W3siYXV0aG9yaXR5IjoiUk9MRV9BRE1JTiJ9XSwiaWF0IjoxNzQ3MjExODgxLCJleHAiOjE3NDcyMTU0ODF9.9FlnQ2OHHCAk84mTUx00qfTW7ebMcDrHDw7-75v4xjk
+2025-05-14 10:38:04 DEBUG JwtRequestFilter - Extracted email: admin@example.com
+2025-05-14 10:38:04 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbkBleGFtcGxlLmNvbSIsInVzZXJfaWQiOjE5LCJyb2xlcyI6W3siYXV0aG9yaXR5IjoiUk9MRV9BRE1JTiJ9XSwiaWF0IjoxNzQ3MjExODgxLCJleHAiOjE3NDcyMTU0ODF9.9FlnQ2OHHCAk84mTUx00qfTW7ebMcDrHDw7-75v4xjk
+2025-05-14 10:38:04 DEBUG JwtRequestFilter - Extracted email: admin@example.com
+2025-05-14 10:38:05 DEBUG RoomController - Received request to fetch rooms for hotelId: 28 and capacity: 2
+2025-05-14 10:38:05 DEBUG RoomService - Checking if hotel with ID 28 exists
+2025-05-14 10:38:05 DEBUG RoomService - Fetching rooms for hotelId: 28 and capacity: 2
+2025-05-14 10:38:05 DEBUG RoomService - Rooms fetched: [edu.ntnu.group8.stayfinder.entity.Room@ccac39]
+2025-05-14 10:38:05 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbkBleGFtcGxlLmNvbSIsInVzZXJfaWQiOjE5LCJyb2xlcyI6W3siYXV0aG9yaXR5IjoiUk9MRV9BRE1JTiJ9XSwiaWF0IjoxNzQ3MjExODgxLCJleHAiOjE3NDcyMTU0ODF9.9FlnQ2OHHCAk84mTUx00qfTW7ebMcDrHDw7-75v4xjk
+2025-05-14 10:38:05 DEBUG JwtRequestFilter - Extracted email: admin@example.com
+2025-05-14 10:38:05 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbkBleGFtcGxlLmNvbSIsInVzZXJfaWQiOjE5LCJyb2xlcyI6W3siYXV0aG9yaXR5IjoiUk9MRV9BRE1JTiJ9XSwiaWF0IjoxNzQ3MjExODgxLCJleHAiOjE3NDcyMTU0ODF9.9FlnQ2OHHCAk84mTUx00qfTW7ebMcDrHDw7-75v4xjk
+2025-05-14 10:38:05 DEBUG JwtRequestFilter - Extracted email: admin@example.com
+2025-05-14 10:38:06 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjozMSwicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3MjExODgxLCJleHAiOjE3NDcyMTU0ODF9.FuVYNpn2emFYc74qy0rPmp4fS9jBT-eVY2rcJwYFVbU
+2025-05-14 10:38:06 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-14 10:38:06 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjozMSwicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3MjExODgxLCJleHAiOjE3NDcyMTU0ODF9.FuVYNpn2emFYc74qy0rPmp4fS9jBT-eVY2rcJwYFVbU
+2025-05-14 10:38:06 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-14 10:38:06 DEBUG HotelService - Filtering hotels with request: HotelFilterRequest{destination='Norway', fromDate=2025-06-01, toDate=2025-06-10, numberOfRooms=2, guests=4, requiredAmenities=[Wi-Fi, Business Center], minAveragePrice=100.0, maxAveragePrice=3000.0, sortBy='price', sortDirection='asc'}
+2025-05-14 10:38:06 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbkBleGFtcGxlLmNvbSIsInVzZXJfaWQiOjE5LCJyb2xlcyI6W3siYXV0aG9yaXR5IjoiUk9MRV9BRE1JTiJ9XSwiaWF0IjoxNzQ3MjExODgxLCJleHAiOjE3NDcyMTU0ODF9.9FlnQ2OHHCAk84mTUx00qfTW7ebMcDrHDw7-75v4xjk
+2025-05-14 10:38:06 DEBUG JwtRequestFilter - Extracted email: admin@example.com
+2025-05-14 10:38:07 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjozMSwicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3MjExODgxLCJleHAiOjE3NDcyMTU0ODF9.FuVYNpn2emFYc74qy0rPmp4fS9jBT-eVY2rcJwYFVbU
+2025-05-14 10:38:07 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-14 10:38:52 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjozMSwicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3MjExODgxLCJleHAiOjE3NDcyMTU0ODF9.FuVYNpn2emFYc74qy0rPmp4fS9jBT-eVY2rcJwYFVbU
+2025-05-14 10:38:52 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-14 10:43:15 DEBUG HotelService - Fetching all visible hotels.
+2025-05-14 10:43:18 DEBUG HotelService - Fetching hotel with ID 2
+2025-05-14 10:43:18 DEBUG HotelService - Fetching amenities for hotel ID 2
+2025-05-14 10:43:18 DEBUG HotelService - Debugging log test
+2025-05-14 10:43:18 DEBUG HotelService - Fetching hotel with ID 2
+2025-05-14 10:58:03 DEBUG HotelService - Fetching all visible hotels.
+2025-05-14 10:58:06 DEBUG HotelService - Fetching amenities for hotel ID 2
+2025-05-14 10:58:06 DEBUG HotelService - Debugging log test
+2025-05-14 10:58:06 DEBUG HotelService - Fetching hotel with ID 2
+2025-05-14 10:58:06 DEBUG HotelService - Fetching hotel with ID 2
+2025-05-14 11:02:08 DEBUG HotelService - Fetching all visible hotels.
+2025-05-14 11:05:34 DEBUG HotelService - Fetching all visible hotels.
+2025-05-14 11:05:41 DEBUG HotelService - Fetching hotel with ID 3
+2025-05-14 11:05:41 DEBUG HotelService - Fetching amenities for hotel ID 3
+2025-05-14 11:05:41 DEBUG HotelService - Debugging log test
+2025-05-14 11:05:41 DEBUG HotelService - Fetching hotel with ID 3
+2025-05-14 11:12:41 DEBUG HotelService - Fetching all visible hotels.
+2025-05-14 11:12:45 DEBUG HotelService - Fetching hotel with ID 2
+2025-05-14 11:12:45 DEBUG HotelService - Fetching amenities for hotel ID 2
+2025-05-14 11:12:45 DEBUG HotelService - Debugging log test
+2025-05-14 11:12:45 DEBUG HotelService - Fetching hotel with ID 2
+2025-05-14 11:16:16 DEBUG HotelService - Fetching all visible hotels.
+2025-05-14 11:16:19 DEBUG HotelService - Fetching hotel with ID 12
+2025-05-14 11:16:19 DEBUG HotelService - Fetching amenities for hotel ID 12
+2025-05-14 11:16:19 DEBUG HotelService - Debugging log test
+2025-05-14 11:16:19 DEBUG HotelService - Fetching hotel with ID 12
+2025-05-14 11:16:27 DEBUG HotelService - Fetching hotel with ID 12
+2025-05-14 11:16:27 DEBUG HotelService - Fetching amenities for hotel ID 12
+2025-05-14 11:16:27 DEBUG HotelService - Debugging log test
+2025-05-14 11:16:27 DEBUG HotelService - Fetching hotel with ID 12
+2025-05-14 11:19:57 DEBUG HotelService - Fetching hotel with ID 2
+2025-05-14 11:19:57 DEBUG HotelService - Fetching amenities for hotel ID 2
+2025-05-14 11:19:57 DEBUG HotelService - Debugging log test
+2025-05-14 11:19:57 DEBUG HotelService - Fetching hotel with ID 2
+2025-05-14 11:21:00 DEBUG HotelService - Fetching hotel with ID 2
+2025-05-14 11:21:00 DEBUG HotelService - Fetching amenities for hotel ID 2
+2025-05-14 11:21:00 DEBUG HotelService - Debugging log test
+2025-05-14 11:21:00 DEBUG HotelService - Fetching hotel with ID 2
+2025-05-14 11:25:37 DEBUG HotelService - Fetching all visible hotels.
+2025-05-14 11:25:39 DEBUG HotelService - Fetching hotel with ID 3
+2025-05-14 11:25:39 DEBUG HotelService - Fetching amenities for hotel ID 3
+2025-05-14 11:25:39 DEBUG HotelService - Debugging log test
+2025-05-14 11:25:39 DEBUG HotelService - Fetching hotel with ID 3
+2025-05-14 11:26:30 DEBUG HotelService - Fetching all visible hotels.
+2025-05-14 11:26:39 DEBUG HotelService - Filtering hotels with request: HotelFilterRequest{destination='null', fromDate=null, toDate=null, numberOfRooms=null, guests=null, requiredAmenities=null, minAveragePrice=null, maxAveragePrice=null, sortBy='null', sortDirection='null'}
+2025-05-14 11:26:41 DEBUG HotelService - Fetching hotel with ID 2
+2025-05-14 11:26:41 DEBUG HotelService - Fetching amenities for hotel ID 2
+2025-05-14 11:26:41 DEBUG HotelService - Debugging log test
+2025-05-14 11:26:41 DEBUG HotelService - Fetching hotel with ID 2
+2025-05-14 11:29:00 DEBUG StayFinderApplication - Running with Spring Boot v3.4.2, Spring v6.2.2
+2025-05-14 11:29:02 DEBUG JwtRequestFilter - Filter 'jwtRequestFilter' configured for use
+2025-05-14 11:29:24 DEBUG HotelService - Fetching all visible hotels.
+2025-05-14 11:29:35 DEBUG HotelService - Fetching all visible hotels.
+2025-05-14 11:37:29 DEBUG HotelService - Filtering hotels with request: HotelFilterRequest{destination='null', fromDate=2025-05-14, toDate=2025-05-15, numberOfRooms=1, guests=1, requiredAmenities=null, minAveragePrice=null, maxAveragePrice=null, sortBy='null', sortDirection='null'}
+2025-05-14 11:37:31 DEBUG HotelService - Fetching hotel with ID 2
+2025-05-14 11:37:31 DEBUG HotelService - Fetching amenities for hotel ID 2
+2025-05-14 11:37:31 DEBUG HotelService - Debugging log test
+2025-05-14 11:37:31 DEBUG HotelService - Fetching hotel with ID 2
+2025-05-14 11:50:05 DEBUG HotelService - Filtering hotels with request: HotelFilterRequest{destination='null', fromDate=2025-05-14, toDate=2025-05-15, numberOfRooms=1, guests=1, requiredAmenities=null, minAveragePrice=null, maxAveragePrice=null, sortBy='null', sortDirection='null'}
+2025-05-14 11:51:55 DEBUG HotelService - Fetching amenities for hotel ID 2
+2025-05-14 11:51:55 DEBUG HotelService - Fetching hotel with ID 2
+2025-05-14 11:51:55 DEBUG HotelService - Debugging log test
+2025-05-14 11:51:56 DEBUG HotelService - Fetching hotel with ID 2
+2025-05-14 11:55:46 DEBUG HotelService - Fetching hotel with ID 2
+2025-05-14 11:55:46 DEBUG HotelService - Fetching amenities for hotel ID 2
+2025-05-14 11:55:46 DEBUG HotelService - Debugging log test
+2025-05-14 11:55:46 DEBUG HotelService - Fetching hotel with ID 2
+2025-05-14 11:56:03 DEBUG HotelService - Fetching amenities for hotel ID 2
+2025-05-14 11:56:03 DEBUG HotelService - Fetching hotel with ID 2
+2025-05-14 11:56:03 DEBUG HotelService - Debugging log test
+2025-05-14 11:56:03 DEBUG HotelService - Fetching hotel with ID 2
+2025-05-14 11:59:23 DEBUG HotelService - Fetching amenities for hotel ID 2
+2025-05-14 11:59:23 DEBUG HotelService - Debugging log test
+2025-05-14 11:59:23 DEBUG HotelService - Fetching hotel with ID 2
+2025-05-14 11:59:23 DEBUG HotelService - Fetching hotel with ID 2
+2025-05-14 12:03:16 DEBUG StayFinderApplication - Running with Spring Boot v3.4.2, Spring v6.2.2
+2025-05-14 12:03:18 DEBUG JwtRequestFilter - Filter 'jwtRequestFilter' configured for use
+2025-05-14 12:03:24 DEBUG HotelService - Fetching amenities for hotel ID 2
+2025-05-14 12:03:24 DEBUG HotelService - Debugging log test
+2025-05-14 12:03:24 DEBUG HotelService - Fetching hotel with ID 2
+2025-05-14 12:03:24 DEBUG HotelService - Fetching hotel with ID 2
+2025-05-14 12:03:33 DEBUG HotelService - Filtering hotels with request: HotelFilterRequest{destination='null', fromDate=2025-05-14, toDate=2025-05-15, numberOfRooms=1, guests=1, requiredAmenities=null, minAveragePrice=null, maxAveragePrice=null, sortBy='null', sortDirection='null'}
+2025-05-14 12:03:39 DEBUG HotelService - Filtering hotels with request: HotelFilterRequest{destination='null', fromDate=2025-05-14, toDate=2025-05-15, numberOfRooms=1, guests=1, requiredAmenities=null, minAveragePrice=null, maxAveragePrice=null, sortBy='null', sortDirection='null'}
+2025-05-14 12:03:42 DEBUG HotelService - Filtering hotels with request: HotelFilterRequest{destination='null', fromDate=2025-05-14, toDate=2025-05-15, numberOfRooms=1, guests=1, requiredAmenities=null, minAveragePrice=null, maxAveragePrice=null, sortBy='null', sortDirection='null'}
+2025-05-14 12:13:50 DEBUG StayFinderApplication - Running with Spring Boot v3.4.2, Spring v6.2.2
+2025-05-14 12:13:52 DEBUG JwtRequestFilter - Filter 'jwtRequestFilter' configured for use
+2025-05-14 12:14:00 DEBUG HotelService - Filtering hotels with request: HotelFilterRequest{destination='null', fromDate=2025-05-14, toDate=2025-05-15, numberOfRooms=1, guests=1, requiredAmenities=null, minAveragePrice=null, maxAveragePrice=null, sortBy='null', sortDirection='null'}
+2025-05-14 12:14:11 DEBUG HotelService - Filtering hotels with request: HotelFilterRequest{destination='null', fromDate=2025-05-14, toDate=2025-05-15, numberOfRooms=1, guests=1, requiredAmenities=null, minAveragePrice=null, maxAveragePrice=null, sortBy='null', sortDirection='null'}
+2025-05-14 12:15:10 DEBUG HotelService - Filtering hotels with request: HotelFilterRequest{destination='null', fromDate=2025-05-14, toDate=2025-05-15, numberOfRooms=1, guests=1, requiredAmenities=null, minAveragePrice=null, maxAveragePrice=null, sortBy='null', sortDirection='null'}
+2025-05-14 12:17:30 DEBUG StayFinderApplication - Running with Spring Boot v3.4.2, Spring v6.2.2
+2025-05-14 12:17:32 DEBUG JwtRequestFilter - Filter 'jwtRequestFilter' configured for use
+2025-05-14 12:18:20 DEBUG HotelService - Filtering hotels with request: HotelFilterRequest{destination='null', fromDate=2025-05-14, toDate=2025-05-15, numberOfRooms=1, guests=1, requiredAmenities=null, minAveragePrice=null, maxAveragePrice=null, sortBy='null', sortDirection='null'}
+2025-05-14 12:18:24 DEBUG HotelService - Fetching hotel with ID 2
+2025-05-14 12:18:24 DEBUG HotelService - Fetching amenities for hotel ID 2
+2025-05-14 12:18:24 DEBUG HotelService - Debugging log test
+2025-05-14 12:18:25 DEBUG HotelService - Fetching hotel with ID 2
+2025-05-14 12:18:31 DEBUG HotelService - Fetching amenities for hotel ID 2
+2025-05-14 12:18:31 DEBUG HotelService - Debugging log test
+2025-05-14 12:18:31 DEBUG HotelService - Fetching hotel with ID 2
+2025-05-14 12:18:31 DEBUG HotelService - Fetching hotel with ID 2
+2025-05-14 12:18:57 DEBUG HotelService - Fetching hotel with ID 2
+2025-05-14 12:18:57 DEBUG HotelService - Fetching amenities for hotel ID 2
+2025-05-14 12:18:57 DEBUG HotelService - Debugging log test
+2025-05-14 12:18:58 DEBUG HotelService - Fetching hotel with ID 2
+2025-05-14 12:19:12 DEBUG HotelService - Fetching hotel with ID 2
+2025-05-14 12:19:12 DEBUG HotelService - Fetching amenities for hotel ID 2
+2025-05-14 12:19:12 DEBUG HotelService - Debugging log test
+2025-05-14 12:19:12 DEBUG HotelService - Fetching hotel with ID 2
+2025-05-14 12:19:32 DEBUG StayFinderApplication - Running with Spring Boot v3.4.2, Spring v6.2.2
+2025-05-14 12:19:34 DEBUG JwtRequestFilter - Filter 'jwtRequestFilter' configured for use
+2025-05-14 12:19:42 DEBUG HotelService - Fetching hotel with ID 2
+2025-05-14 12:19:42 DEBUG HotelService - Fetching amenities for hotel ID 2
+2025-05-14 12:19:42 DEBUG HotelService - Debugging log test
+2025-05-14 12:19:42 DEBUG HotelService - Fetching hotel with ID 2
+2025-05-14 12:19:48 DEBUG HotelService - Fetching amenities for hotel ID 2
+2025-05-14 12:19:48 DEBUG HotelService - Debugging log test
+2025-05-14 12:19:48 DEBUG HotelService - Fetching hotel with ID 2
+2025-05-14 12:19:48 DEBUG HotelService - Fetching hotel with ID 2
+2025-05-14 12:19:54 DEBUG HotelService - Fetching amenities for hotel ID 2
+2025-05-14 12:19:54 DEBUG HotelService - Debugging log test
+2025-05-14 12:19:54 DEBUG HotelService - Fetching hotel with ID 2
+2025-05-14 12:19:54 DEBUG HotelService - Fetching hotel with ID 2
+2025-05-14 12:20:45 DEBUG HotelService - Fetching amenities for hotel ID 2
+2025-05-14 12:20:45 DEBUG HotelService - Fetching hotel with ID 2
+2025-05-14 12:20:45 DEBUG HotelService - Debugging log test
+2025-05-14 12:20:45 DEBUG HotelService - Fetching hotel with ID 2
+2025-05-14 12:22:55 DEBUG StayFinderApplication - Running with Spring Boot v3.4.2, Spring v6.2.2
+2025-05-14 12:22:57 DEBUG JwtRequestFilter - Filter 'jwtRequestFilter' configured for use
+2025-05-14 12:23:04 DEBUG HotelService - Fetching amenities for hotel ID 2
+2025-05-14 12:23:04 DEBUG HotelService - Fetching hotel with ID 2
+2025-05-14 12:23:04 DEBUG HotelService - Debugging log test
+2025-05-14 12:23:04 DEBUG HotelService - Fetching hotel with ID 2
+2025-05-14 12:23:10 DEBUG HotelService - Fetching amenities for hotel ID 2
+2025-05-14 12:23:10 DEBUG HotelService - Debugging log test
+2025-05-14 12:23:10 DEBUG HotelService - Fetching hotel with ID 2
+2025-05-14 12:23:10 DEBUG HotelService - Fetching hotel with ID 2
+2025-05-14 12:23:18 DEBUG HotelService - Fetching hotel with ID 2
+2025-05-14 12:23:18 DEBUG HotelService - Fetching amenities for hotel ID 2
+2025-05-14 12:23:18 DEBUG HotelService - Debugging log test
+2025-05-14 12:23:18 DEBUG HotelService - Fetching hotel with ID 2
+2025-05-14 12:23:23 DEBUG HotelService - Fetching hotel with ID 2
+2025-05-14 12:23:23 DEBUG HotelService - Fetching amenities for hotel ID 2
+2025-05-14 12:23:23 DEBUG HotelService - Debugging log test
+2025-05-14 12:23:23 DEBUG HotelService - Fetching hotel with ID 2

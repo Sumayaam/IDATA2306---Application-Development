@@ -83,6 +83,11 @@ public class CurrencyConverterService {
                 return Optional.empty();
             }
 
+            // if the currencies are the same, return the amount
+            if (fromCurrency.equals(toCurrency)) {
+                return Optional.of(amount);
+            }
+
             // Check if cache is valid
             boolean useCache = exchangeRateCache.containsKey(fromCurrency)
               && cacheTimestamps.containsKey(fromCurrency)
