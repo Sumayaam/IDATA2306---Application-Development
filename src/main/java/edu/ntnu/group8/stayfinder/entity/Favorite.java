@@ -4,6 +4,9 @@ import jakarta.persistence.*;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
 
+/**
+ * Represents a favorite hotel in a specific folder.
+ */
 @Entity
 @Table(name = "favorites")
 public class Favorite {
@@ -26,12 +29,18 @@ public class Favorite {
 
 
   /**
-   * Default constructor
+   * Default constructor.
    */
   public Favorite() {
 
   }
 
+  /**
+   * Constructs a Favorite object.
+   * @param folder the folder in which the favorite is saved
+   * @param hotel the hotel that has been favorited
+   * @param favoritedAt the date and time when the hotel was added to favorites
+   */
   public Favorite(Folder folder, Hotel hotel, LocalDateTime favoritedAt) {
     this.folder = folder;
     this.hotel = hotel;

@@ -5,9 +5,8 @@ import java.time.LocalDateTime;
 
 /**
  * Represents a hotel that has been viewed by a user.
- *
- * <p>Holds the hotel viewed, the user who viewed it, and when.</p>
- * <p>Has a unique ID to allow multiple hotel-user pairs.</p>
+ * Holds the hotel viewed, the user who viewed it, and when.
+ * >Has a unique ID to allow multiple hotel-user pairs.
  */
 @Entity
 @Table(name = "viewed_hotels")
@@ -31,13 +30,14 @@ public class ViewedHotel {
   /**
    * Default constructor.
    */
-  public ViewedHotel() {}
+  public ViewedHotel() {
+  }
 
   /**
    * Constructs a new ViewedHotel object.
    *
-   * @param user The user who viewed the hotel
-   * @param hotel The hotel that was viewed
+   * @param user     The user who viewed the hotel
+   * @param hotel    The hotel that was viewed
    * @param viewedAt The date and time when the hotel was viewed
    */
   public ViewedHotel(User user, Hotel hotel, LocalDateTime viewedAt) {

@@ -2,6 +2,10 @@ package edu.ntnu.group8.stayfinder.dto;
 
 import java.time.LocalDateTime;
 
+/**
+ * Data Transfer Object (DTO) for a favorite hotel.
+ */
+
 public class FavoriteDTO {
   private int favoriteId;
   private LocalDateTime favoritedAt;

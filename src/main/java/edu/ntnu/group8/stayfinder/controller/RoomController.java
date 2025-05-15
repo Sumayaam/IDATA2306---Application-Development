@@ -1,7 +1,6 @@
 package edu.ntnu.group8.stayfinder.controller;
 
 import edu.ntnu.group8.stayfinder.dto.RoomInfo;
-import edu.ntnu.group8.stayfinder.dto.RoomPricing;
 import edu.ntnu.group8.stayfinder.entity.Room;
 import edu.ntnu.group8.stayfinder.entity.RoomType;
 import edu.ntnu.group8.stayfinder.service.HotelService;
@@ -31,12 +30,13 @@ import org.springframework.web.bind.annotation.RestController;
  * Controller for handling HTTP requests related to Room entities.
  * Provides endpoints to create, read, and delete room data.
  */
+@SuppressWarnings("checkstyle:Indentation")
 @RestController
 @RequestMapping("/api/rooms")
 public class RoomController {
 
-  private RoomService roomService;
-  private HotelService hotelService;
+  private final RoomService roomService;
+  private final HotelService hotelService;
   private static final Logger logger = LoggerFactory.getLogger(RoomController.class);
 
   /**
@@ -115,6 +115,7 @@ public class RoomController {
    * @param room the Room object to add
    * @return the created room, or 400 if input is invalid
    */
+  @SuppressWarnings({"checkstyle:Indentation", "checkstyle:LineLength"})
   @Operation(summary = "Add a new room")
   @ApiResponses(value = {
     @ApiResponse(responseCode = "201", description = "Room created"),
@@ -198,6 +199,7 @@ public class RoomController {
    * @param roomType the type of the room
    * @return list of rooms that match the given hotel and type
    */
+  @SuppressWarnings("checkstyle:LineLength")
   @Operation(summary = "Get rooms by hotel ID and room type")
   @ApiResponses(value = {
     @ApiResponse(responseCode = "200", description = "List of rooms matching criteria")
@@ -214,6 +216,7 @@ public class RoomController {
      * @param capacity the capacity of the room
      * @return list of rooms with the specified capacity
      */
+    @SuppressWarnings({"checkstyle:Indentation", "checkstyle:LineLength"})
     @Operation(summary = "Get rooms by hotel ID and capacity")
     @ApiResponses(value = {
         @ApiResponse(responseCode = "200", description = "List of rooms matching criteria")

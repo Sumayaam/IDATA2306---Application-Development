@@ -8,9 +8,19 @@ public class AuthenticationRequest {
   private String email;
   private String password;
 
+  /**
+   * Default constructor.
+   */
+
   public AuthenticationRequest() {
   }
 
+  /**
+   * Constructs an AuthenticationRequest DTO.
+   *
+   * @param email the email of the user
+   * @param password the password of the user
+   */
   public AuthenticationRequest(String email, String password) {
     this.email = email;
     this.password = password;

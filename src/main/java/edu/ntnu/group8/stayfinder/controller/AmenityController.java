@@ -12,7 +12,16 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
-import org.springframework.web.bind.annotation.*;
+import org.springframework.web.bind.annotation.CrossOrigin;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.server.ResponseStatusException;
 
 /**
@@ -26,6 +35,11 @@ public class AmenityController {
   private final AmenityService amenityService;
   private static final Logger logger = LoggerFactory.getLogger(AmenityController.class);
 
+  /**
+   * Constructs an AmenityController with the provided AmenityService.
+   *
+   * @param amenityService service for managing amenities
+   */
   @Autowired
   public AmenityController(AmenityService amenityService) {
     this.amenityService = amenityService;
@@ -36,11 +50,10 @@ public class AmenityController {
    *
    * @return List of all amenities.
    */
-  @Operation(summary = "Get all amenities", description = "Returns a list of all amenities available.")
-  @ApiResponses({
-    @ApiResponse(responseCode = "200", description = "Successfully fetched amenities"),
-    @ApiResponse(responseCode = "500", description = "Internal server error")
-  })
+  @Operation(summary = "Get all amenities",
+      description = "Returns a list of all amenities available.")
+  @ApiResponses({@ApiResponse(responseCode = "200", description = "Successfully fetched amenities"),
+    @ApiResponse(responseCode = "500", description = "Internal server error")})
   @GetMapping
   @CrossOrigin(origins = "http://localhost:63342") // TODO: Remove before production
   public ResponseEntity<List<Amenity>> getAllAmenities() {
@@ -55,14 +68,16 @@ public class AmenityController {
    * @param amenityNames The list of search terms.
    * @return List of matching amenities.
    */
-  @Operation(summary = "Search amenities by name", description = "Returns a list of amenities matching any given name.")
+  @Operation(summary = "Search amenities by name", description = "Returns a list of amenities "
+      +
+      "matching any given name.")
   @ApiResponses({
     @ApiResponse(responseCode = "200", description = "Successfully fetched matching amenities"),
-    @ApiResponse(responseCode = "500", description = "Internal server error")
-  })
+    @ApiResponse(responseCode = "500", description = "Internal server error")})
   @GetMapping("/search")
   @CrossOrigin(origins = "http://localhost:63342") // TODO: Remove before production
-  public ResponseEntity<List<Amenity>> getAmenitiesByNames(@RequestParam List<String> amenityNames) {
+  public ResponseEntity<List<Amenity>> getAmenitiesByNames(
+      @RequestParam List<String> amenityNames) {
     logger.info("Searching for amenities with names: {}", amenityNames);
     List<Amenity> amenities = amenityService.getAmenitiesByNames(amenityNames);
     return ResponseEntity.ok(amenities);
@@ -74,11 +89,10 @@ public class AmenityController {
    * @param id The ID of the amenity.
    * @return The amenity with the given ID.
    */
-  @Operation(summary = "Get amenity by ID", description = "Retrieves a specific amenity from the database.")
-  @ApiResponses({
-    @ApiResponse(responseCode = "200", description = "Amenity found"),
-    @ApiResponse(responseCode = "404", description = "Amenity not found")
-  })
+  @Operation(summary = "Get amenity by ID",
+      description = "Retrieves a specific amenity from the database.")
+  @ApiResponses({@ApiResponse(responseCode = "200", description = "Amenity found"),
+    @ApiResponse(responseCode = "404", description = "Amenity not found")})
   @GetMapping("/{id}")
   public ResponseEntity<Amenity> getAmenityById(@PathVariable int id) {
     logger.info("Fetching amenity with ID: {}", id);
@@ -98,12 +112,11 @@ public class AmenityController {
    * @return The created amenity.
    */
   @PreAuthorize("hasRole('ADMIN')")
-  @Operation(summary = "Admin: Add new amenity", description = "Adds a new amenity to the database.")
-  @ApiResponses({
-    @ApiResponse(responseCode = "201", description = "Amenity successfully created"),
+  @Operation(summary = "Admin: Add new amenity",
+      description = "Adds a new amenity to the database.")
+  @ApiResponses({@ApiResponse(responseCode = "201", description = "Amenity successfully created"),
     @ApiResponse(responseCode = "400", description = "Invalid input"),
-    @ApiResponse(responseCode = "403", description = "Forbidden - Admins only")
-  })
+    @ApiResponse(responseCode = "403", description = "Forbidden - Admins only")})
   @PostMapping
   public ResponseEntity<Amenity> addAmenity(@RequestBody Amenity amenity) {
     logger.info("Adding new amenity: {}", amenity.getAmenityName());
@@ -125,13 +138,12 @@ public class AmenityController {
    * @return The updated amenity.
    */
   @PreAuthorize("hasRole('ADMIN')")
-  @Operation(summary = "Admin: Update existing amenity", description = "Updates an existing amenity in the database.")
-  @ApiResponses({
-    @ApiResponse(responseCode = "200", description = "Amenity successfully updated"),
+  @Operation(summary = "Admin: Update existing amenity",
+      description = "Updates an existing amenity in the database.")
+  @ApiResponses({@ApiResponse(responseCode = "200", description = "Amenity successfully updated"),
     @ApiResponse(responseCode = "400", description = "Invalid input"),
     @ApiResponse(responseCode = "403", description = "Forbidden - Admins only"),
-    @ApiResponse(responseCode = "404", description = "Amenity not found")
-  })
+    @ApiResponse(responseCode = "404", description = "Amenity not found")})
   @PutMapping("/{id}")
   public ResponseEntity<Amenity> updateAmenity(@PathVariable int id, @RequestBody Amenity amenity) {
     logger.info("Updating amenity with ID: {}", id);
@@ -152,12 +164,11 @@ public class AmenityController {
    * @return A success message if deletion was successful.
    */
   @PreAuthorize("hasRole('ADMIN')")
-  @Operation(summary = "Admin: Delete amenity", description = "Deletes an amenity from the database.")
-  @ApiResponses({
-    @ApiResponse(responseCode = "204", description = "Amenity successfully deleted"),
+  @Operation(summary = "Admin: Delete amenity",
+      description = "Deletes an amenity from the database.")
+  @ApiResponses({@ApiResponse(responseCode = "204", description = "Amenity successfully deleted"),
     @ApiResponse(responseCode = "403", description = "Forbidden - Admins only"),
-    @ApiResponse(responseCode = "500", description = "Internal server error")
-  })
+    @ApiResponse(responseCode = "500", description = "Internal server error")})
   @DeleteMapping("/{id}")
   public ResponseEntity<String> deleteAmenity(@PathVariable int id) {
     logger.info("Deleting amenity with ID: {}", id);
@@ -167,8 +178,7 @@ public class AmenityController {
       return ResponseEntity.noContent().build();
     } catch (Exception e) {
       logger.error("Error deleting amenity with ID: {}", id, e);
-      return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
-        .body("Error deleting amenity");
+      return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body("Error deleting amenity");
     }
   }
 }
