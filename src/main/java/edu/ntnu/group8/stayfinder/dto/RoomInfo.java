@@ -1,9 +1,9 @@
 package edu.ntnu.group8.stayfinder.dto;
 
 public class RoomInfo {
-  private int roomId;
-  private int hotelId;
-  private int roomNumber;
+  private final int roomId;
+  private final int hotelId;
+  private final int roomNumber;
 
   public RoomInfo(int roomId, int hotelId, int roomNumber) {
     this.roomId = roomId;

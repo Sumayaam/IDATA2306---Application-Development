@@ -5,7 +5,8 @@ import java.util.Objects;
 import java.util.Set;
 
 /**
- * Represents a website associated with a hotel. This entity is mapped to the "websites" table in the database.
+ * Represents a website associated with a hotel.
+ * This entity is mapped to the "websites" table in the database.
  * A single website can have multiple associated RoomWebsitePricing entries.
  */
 @Entity
@@ -20,7 +21,7 @@ public class Website {
   @Column(name = "name", nullable = false, length = 100)
   private String name;
 
-  @Column (name="description")
+  @Column(name = "description")
   private String description;
 
 
@@ -41,7 +42,7 @@ public class Website {
   /**
    * Constructs a new Website object with the specified name and URL.
    *
-   * @param name The name of the website.
+   * @param name        The name of the website.
    * @param description The description of the website.
    */
   public Website(String name, String description) {
@@ -115,7 +116,8 @@ public class Website {
   /**
    * Sets the set of RoomWebsitePricing entities associated with this website.
    *
-   * @param roomWebsitePricingSet A set of RoomWebsitePricing objects to associate with this website.
+   * @param roomWebsitePricingSet A set of RoomWebsitePricing objects to associate with
+   *                              this website.
    */
   public void setRoomWebsitePricingSet(Set<RoomWebsitePricing> roomWebsitePricingSet) {
     this.roomWebsitePricingSet = roomWebsitePricingSet;
@@ -130,10 +132,14 @@ public class Website {
   @Override
   public boolean equals(Object o) {
     // Check if the objects are the same reference
-    if (this == o) return true;
+    if (this == o) {
+      return true;
+    }
 
     // Check if the object is null or not of the same class
-    if (o == null || getClass() != o.getClass()) return false;
+    if (o == null || getClass() != o.getClass()) {
+      return false;
+    }
 
     // Cast the object to Website and compare the primary key
     Website website = (Website) o;

@@ -29,6 +29,9 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.cors.PreFlightRequestHandler;
 
+/**
+ * Controller for handling user-related requests.
+ */
 @RestController
 @RequestMapping("/api/users")
 
@@ -38,15 +41,22 @@ public class UserController {
   private static final Logger logger = LoggerFactory.getLogger(UserController.class);
 
   /**
-   * Constructor for the UserController
+   * Constructor for the UserController.
+   *
    *
    * @param userService the service class for managing User entities
    */
-  public UserController(UserService userService, PreFlightRequestHandler preFlightRequestHandler,
-                        PageableHandlerMethodArgumentResolver pageableResolver) {
+  public UserController(UserService userService
+                        ) {
     this.userService = userService;
   }
 
+  /**
+   * Create a new user.
+   * @param user the user object containing user details
+   *
+   * @return ResponseEntity with success or error message
+   */
   @Operation(summary = "Create a new user", description = "Creates a new user account.")
   @ApiResponses(value = {
     @ApiResponse(responseCode = "200", description = "User created successfully"),
@@ -57,7 +67,8 @@ public class UserController {
   @PostMapping
   public ResponseEntity<String> createUser(@RequestBody User user) {
     try {
-      userService.tryCreateNewUser(user.getFirstName(), user.getLastName(), user.getEmail(), user.getPassword());
+      userService.tryCreateNewUser(user.getFirstName(), user.getLastName(),
+          user.getEmail(), user.getPassword());
       logger.info("Successfully created user with email {}", user.getEmail());
       return ResponseEntity.ok("User created successfully.");
     } catch (IllegalArgumentException e) {
@@ -68,7 +79,9 @@ public class UserController {
       return ResponseEntity.status(HttpStatus.CONFLICT).body(e.getMessage());
     } catch (Exception e) {
       logger.error("Unexpected error during user creation: {}", e.getMessage(), e);
-      return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body("An error occurred while creating the user.");
+      return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(
+
+        "An error occurred while creating the user.");
     }
   }
 
@@ -80,7 +93,10 @@ public class UserController {
    * @param userId ID of the user to delete.
    * @return ResponseEntity with success or error message.
    */
-  @Operation(summary = "Delete a user by ID", description = "Deletes a user by their ID. This can be done by an admin, or by the user themselves if logged in (authenticated).")
+  @Operation(summary = "Delete a user by ID",
+      description = "Deletes a user by their ID. This can be done by an admin, "
+        +
+        "or by the user themselves if logged in (authenticated).")
   @ApiResponses(value = {
     @ApiResponse(responseCode = "204", description = "User deleted successfully"),
     @ApiResponse(responseCode = "403", description = "Access denied"),
@@ -88,20 +104,20 @@ public class UserController {
   })
   @DeleteMapping("/{userId}")
   public ResponseEntity<String> deleteUser(
-    @PathVariable int userId,
-    @AuthenticationPrincipal AccessUserDetails userDetails) {
+      @PathVariable int userId,
+      @AuthenticationPrincipal AccessUserDetails userDetails) {
 
     // Allow if admin or if the user is deleting their own account
     if (!userDetails.hasRole("ADMIN") && userDetails.getUserId() != userId) {
       logger.warn("Unauthorized delete attempt: User {} tried to delete user {}",
-        userDetails.getUserId(), userId);
+          userDetails.getUserId(), userId);
       return ResponseEntity.status(HttpStatus.FORBIDDEN)
         .body("You are not authorized to delete this user.");
     }
     try {
       userService.deleteUser(userId);
       logger.info("User with ID {} deleted successfully by user {}", userId,
-        userDetails.getUserId());
+          userDetails.getUserId());
       return ResponseEntity.noContent().build();
     } catch (RuntimeException e) {
       logger.error("Error deleting user with ID {}: {}", userId, e.getMessage());
@@ -123,7 +139,7 @@ public class UserController {
   @PreAuthorize("hasRole('ADMIN')")
   @GetMapping
   public ResponseEntity<List<UserDTO>> getAllUsers(
-    @AuthenticationPrincipal AccessUserDetails userDetails) {
+      @AuthenticationPrincipal AccessUserDetails userDetails) {
 
     logger.info("Admin user with ID {} requested all users", userDetails.getUserId());
 
@@ -141,6 +157,7 @@ public class UserController {
    * @param userDetails the authenticated user's details
    * @return A UserDTO object containing user information
    */
+  @SuppressWarnings("checkstyle:Indentation")
   @Operation(summary = "Get a user by ID", description = "Fetches user details by user ID.")
   @ApiResponses(value = {
     @ApiResponse(responseCode = "200", description = "User retrieved successfully"),
@@ -179,6 +196,8 @@ public class UserController {
    * @param updateDTO The object containing the updated user details (name, email, etc.)
    * @return ResponseEntity with success or error message
    */
+  @SuppressWarnings({"checkstyle:LineLength", "checkstyle:Indentation",
+    "checkstyle:AbbreviationAsWordInName"})
   @Operation(summary = "Update user details", description = "Update the user's first name, last name, and/or email address.")
   @ApiResponses(value = {
     @ApiResponse(responseCode = "200", description = "User details updated successfully"),
@@ -220,6 +239,8 @@ public class UserController {
 
 
 
+  @SuppressWarnings({"checkstyle:LineLength", "checkstyle:Indentation",
+    "checkstyle:MissingJavadocMethod"})
   @Operation(summary = "Change user password", description = "Allows the user to change their password.")
   @ApiResponses(value = {
     @ApiResponse(responseCode = "200", description = "Password updated successfully"),

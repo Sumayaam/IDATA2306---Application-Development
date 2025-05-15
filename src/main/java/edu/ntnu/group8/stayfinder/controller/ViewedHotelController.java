@@ -22,6 +22,9 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
+/**
+ * Controller for handling hotel view tracking and retrieval of popular hotels.
+ */
 @CrossOrigin(origins = "http://localhost:63342")
 @RestController
 @RequestMapping("/api/viewed-hotels")
@@ -72,6 +75,15 @@ public class ViewedHotelController {
     return convertToHotelSummaries(hotels);
   }
 
+  /**
+   * Get recently viewed hotels for a specific user.
+   *
+   *
+   * @param userId the ID of the user
+   *
+   * @param limit the maximum number of hotels to return
+   * @return a list of recently viewed hotels
+   */
   @Operation(summary = "Get recently viewed hotels for a specific user")
   @ApiResponses(value = {
     @ApiResponse(responseCode = "200", description = "List of recently viewed hotels"),

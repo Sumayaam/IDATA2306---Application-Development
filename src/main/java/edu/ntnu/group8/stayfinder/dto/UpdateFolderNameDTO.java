@@ -1,5 +1,8 @@
 package edu.ntnu.group8.stayfinder.dto;
 
+/**
+ * Data Transfer Object (DTO) for adding a hotel to a favorite folder.
+ */
 public class UpdateFolderNameDTO {
   private int folderId;
   private String newName;

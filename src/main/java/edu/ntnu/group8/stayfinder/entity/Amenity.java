@@ -41,12 +41,13 @@ public class Amenity {
   /**
    * Default constructor.
    */
-  public Amenity() {}
+  public Amenity() {
+  }
 
   /**
    * Constructs a new Amenity object.
    *
-   * @param amenityName Name of the amenity.
+   * @param amenityName        Name of the amenity.
    * @param amenityDescription Description of the amenity.
    */
   public Amenity(String amenityName, String amenityDescription) {
@@ -90,21 +91,21 @@ public class Amenity {
     this.amenityName = amenityName;
   }
 
-    /**
-     * Gets the amenity description.
-     *
-     * @return Amenity description.
-     */
-    public String getAmenityDescription() {
-        return amenityDescription;
-    }
+  /**
+   * Gets the amenity description.
+   *
+   * @return Amenity description.
+   */
+  public String getAmenityDescription() {
+    return amenityDescription;
+  }
 
-    /**
-     * Sets the amenity description.
-     *
-     * @param amenityDescription Amenity description.
-     */
-    public void setAmenityDescription(String amenityDescription) {
-        this.amenityDescription = amenityDescription;
-    }
+  /**
+   * Sets the amenity description.
+   *
+   * @param amenityDescription Amenity description.
+   */
+  public void setAmenityDescription(String amenityDescription) {
+    this.amenityDescription = amenityDescription;
+  }
 }

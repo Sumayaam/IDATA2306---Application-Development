@@ -21,7 +21,7 @@ public class CurrencyConverterService {
 
     private static final Logger LOGGER = LoggerFactory.getLogger(CurrencyConverterService.class);
     private static final String API_URL = "https://api.frankfurter.app/latest?from=";
-    private String selectedCurrency = "NOK";
+    private final String selectedCurrency = "NOK";
     private final Map<String, Map<String, Double>> exchangeRateCache = new HashMap<>();
     private final Map<String, Long> cacheTimestamps = new HashMap<>();
     private static final long CACHE_EXPIRY_MS = 5 * 60 * 1000; // 5 minutes
@@ -81,6 +81,11 @@ public class CurrencyConverterService {
             if (!supported.contains(toCurrency)) {
                 LOGGER.warn("Unsupported target currency: {}", toCurrency);
                 return Optional.empty();
+            }
+
+            // if the currencies are the same, return the amount
+            if (fromCurrency.equals(toCurrency)) {
+                return Optional.of(amount);
             }
 
             // Check if cache is valid

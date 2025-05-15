@@ -36,7 +36,7 @@ public class FolderFavoriteService {
   private HotelRepository hotelRepository;
   @Autowired
   private UserRepository userRepository;
-  private Logger logger = LoggerFactory.getLogger(FolderFavoriteService.class);
+  private final Logger logger = LoggerFactory.getLogger(FolderFavoriteService.class);
 
 
   /**

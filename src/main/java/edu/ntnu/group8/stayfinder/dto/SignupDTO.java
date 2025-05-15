@@ -6,10 +6,10 @@ package edu.ntnu.group8.stayfinder.dto;
 
 public class SignupDTO {
 
-  private String firstName;
-  private String lastName;
-  private String email;
-  private String password;
+  private final String firstName;
+  private final String lastName;
+  private final String email;
+  private final String password;
 
     public SignupDTO(String firstName, String lastName, String email, String password) {
       this.firstName = firstName;

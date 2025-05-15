@@ -8,42 +8,46 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 
+/**
+ * Represents a user in the system.
+ */
 @Entity
-@Table(name="users")
+@Table(name = "users")
 public class User {
   @Id
   @GeneratedValue(strategy = GenerationType.IDENTITY)
   @Column(name = "user_id")
   private int id;
 
-  @Column(name="first_name")
+  @Column(name = "first_name")
   private String firstName;
 
-  @Column(name="last_name")
+  @Column(name = "last_name")
   private String lastName;
 
-  @Column(name="email")
+  @Column(name = "email")
   private String email;
 
-  @Column(name="password")
+  @Column(name = "password")
   private String password;
 
-  @Column(name="role")
+  @Column(name = "role")
   private String role;
 
   /**
    * Default constructor.
    */
-  public User() {}
+  public User() {
+  }
 
   /**
    * Constructs a new User object.
    *
    * @param firstName First name of the user.
-   * @param lastName Last name of the user.
-   * @param email Email of the user.
-   * @param password Password of the user.
-   * @param role Role of the user.
+   * @param lastName  Last name of the user.
+   * @param email     Email of the user.
+   * @param password  Password of the user.
+   * @param role      Role of the user.
    */
   public User(String firstName, String lastName, String email,
               String password,
@@ -126,7 +130,10 @@ public class User {
     this.role = role;
   }
 
+  /**
+   * Adds a role to the user.
 
+   */
   public void addRole(String role) {
     this.role = role;
   }
@@ -140,7 +147,11 @@ public class User {
     return this.hasRole("USER");
   }
 
-
+  /**
+   * Checks if the user has a specific role.
+   * @param roleName the name of the role to check
+   * @return true if the user has the role, false otherwise
+   */
   public boolean hasRole(String roleName) {
     return this.role != null && this.role.equals(roleName);
   }

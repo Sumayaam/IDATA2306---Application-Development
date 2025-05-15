@@ -2,7 +2,6 @@ package edu.ntnu.group8.stayfinder.entity;
 
 import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.persistence.*;
-import java.util.Collection;
 import java.util.Set;
 
 /**
@@ -51,7 +50,10 @@ public class Hotel {
   @Column(name = "stars")
   private int stars;
 
-  @Schema(description = "Folder where the hotel photos are located, based on the hotel name", example = "andante")
+  @Schema(description = "Folder where the hotel photos are located, "
+      +
+      "based on the hotel name",
+      example = "andante")
   @Column(name = "photo_folder")
   private String photoFolder;
 
@@ -69,11 +71,9 @@ public class Hotel {
 
 
   @ManyToMany
-  @JoinTable(
-      name = "hotel_amenities",
-      joinColumns = @JoinColumn(name = "hotel_id"),
-      inverseJoinColumns = @JoinColumn(name = "amenity_id")
-  )
+  @JoinTable(name = "hotel_amenities", joinColumns = @JoinColumn(name = "hotel_id"),
+      inverseJoinColumns =
+      @JoinColumn(name = "amenity_id"))
   private Set<Amenity> amenities;
 
   /**
@@ -96,9 +96,9 @@ public class Hotel {
    * @param latitude        Latitude of the hotel location
    * @param longitude       Longitude of the hotel location
    */
-  public Hotel(String name, int establishedYear, String city, String country,
-               String locationType, String description, int stars, String photoFolder,
-               double latitude, double longitude) {
+  public Hotel(String name, int establishedYear, String city, String country, String locationType,
+               String description, int stars, String photoFolder, double latitude,
+               double longitude) {
     this.name = name;
     this.establishedYear = establishedYear;
     this.city = city;
@@ -275,8 +275,7 @@ public class Hotel {
   public void setStars(int stars) {
     if (stars < 1 || stars > 5) {
       throw new IllegalArgumentException(
-          "Stars must be a whole number between 1 and 5 (including)."
-      );
+        "Stars must be a whole number between 1 and 5 (including).");
     }
     this.stars = stars;
   }

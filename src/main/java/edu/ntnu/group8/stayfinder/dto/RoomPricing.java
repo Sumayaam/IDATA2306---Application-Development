@@ -1,14 +1,14 @@
 package edu.ntnu.group8.stayfinder.dto;
 
 public class RoomPricing {
-  private int roomId;
-  private String roomNumber;
+  private final int roomId;
+  private final String roomNumber;
   private String roomType;
-  private int websiteId;
+  private final int websiteId;
   private String websiteName;
   private double price;
   private String currencyCode;
-  private String hotelName;
+  private final String hotelName;
 
   public RoomPricing(int roomId, String roomNumber, String roomType,
                      int websiteId, String websiteName, double price,

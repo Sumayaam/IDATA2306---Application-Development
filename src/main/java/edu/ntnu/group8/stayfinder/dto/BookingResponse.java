@@ -4,13 +4,27 @@ import edu.ntnu.group8.stayfinder.entity.Room;
 import java.time.LocalDate;
 import java.util.List;
 
+/**
+ * Data Transfer Object (DTO) for booking responses.
+ */
+
 public class BookingResponse {
   private int bookingNumber;
   private LocalDate bookedFrom;
   private LocalDate bookedTo;
   private List<RoomInfo> rooms;
 
-  public BookingResponse(int bookingNumber, LocalDate bookedFrom, LocalDate bookedTo, List<RoomInfo> rooms) {
+  /**
+   * Default constructor.
+   *
+   * @param bookingNumber the booking number
+   *
+   * @param bookedFrom the start date of the booking
+   * @param bookedTo the end date of the booking
+   * @param rooms the list of rooms booked
+   */
+  public BookingResponse(int bookingNumber, LocalDate bookedFrom, LocalDate bookedTo,
+                         List<RoomInfo> rooms) {
     this.bookingNumber = bookingNumber;
     this.bookedFrom = bookedFrom;
     this.bookedTo = bookedTo;

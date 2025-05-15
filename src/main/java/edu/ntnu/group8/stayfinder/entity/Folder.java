@@ -8,7 +8,7 @@ import java.time.LocalTime;
  * Represents a folder that can contain favorites.
  */
 @Entity
-@Table (name = "folders")
+@Table(name = "folders")
 public class Folder {
 
   @Id
@@ -27,21 +27,21 @@ public class Folder {
   private User user;
 
   /**
-   * Default constructor
+   * Default constructor.
    */
-    public Folder() {
-    }
+  public Folder() {
+  }
 
-    /**
-     * Constructs a new Folder object.
-     *
-     * @param name the name of the folder
-     * @param createdAt the timestamp when the folder was created
-     */
-    public Folder(String name, LocalDateTime createdAt) {
-        this.name = name;
-        this.createdAt = createdAt;
-    }
+  /**
+   * Constructs a new Folder object.
+   *
+   * @param name      the name of the folder
+   * @param createdAt the timestamp when the folder was created
+   */
+  public Folder(String name, LocalDateTime createdAt) {
+    this.name = name;
+    this.createdAt = createdAt;
+  }
 
   /**
    * Gets the name of the folder.
@@ -114,8 +114,6 @@ public class Folder {
   public void setUser(User user) {
     this.user = user;
   }
-
-
 
 
 }
