@@ -1,5 +1,8 @@
 package edu.ntnu.group8.stayfinder.dto;
 
+/**
+ * Data Transfer Object (DTO) for adding a hotel to a favorite folder.
+ */
 public class UserDTO {
   private int id;
   private String firstName;
@@ -7,8 +10,20 @@ public class UserDTO {
   private String email;
   private String role;
 
+  /**
+   * Default constructor.
+   */
   public UserDTO() {}
 
+  /**
+   * Constructor with parameters.
+   *
+   * @param id id of the user
+   * @param firstName first name of the user
+   * @param lastName last name of the user
+   * @param email email of the user
+   * @param role role of the user
+   */
   public UserDTO(int id, String firstName, String lastName, String email, String role) {
     this.id = id;
     this.firstName = firstName;

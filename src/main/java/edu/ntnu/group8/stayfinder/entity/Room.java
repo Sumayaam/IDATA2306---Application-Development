@@ -27,17 +27,18 @@ public class Room {
   private int roomNumber;
 
   /**
-   * Default constructor
+   * Default constructor.
    */
-  public Room() {}
+  public Room() {
+  }
 
   /**
    * Constructs a new Room object.
    *
-   * @param hotel              Hotel object
-   * @param roomNumber         Room number
+   * @param hotel      Hotel object
+   * @param roomNumber Room number
    */
-  public Room(Hotel hotel,RoomType roomtype, int roomNumber) {
+  public Room(Hotel hotel, RoomType roomtype, int roomNumber) {
     this.hotel = hotel;
     this.roomType = roomtype;
     this.roomNumber = roomNumber;
@@ -55,6 +56,7 @@ public class Room {
 
   /**
    * Gets the room type.
+   *
    * @param id the room type
    */
   public void setId(int id) {

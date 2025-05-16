@@ -11,7 +11,7 @@ import java.util.Optional;
 @Service
 public class WebsiteService {
 
-  private WebsiteRepository websiteRepository;
+  private final WebsiteRepository websiteRepository;
 
   /**
    * Constructor for WebsiteService.

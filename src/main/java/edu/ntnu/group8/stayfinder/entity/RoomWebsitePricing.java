@@ -1,6 +1,7 @@
 package edu.ntnu.group8.stayfinder.entity;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
+import edu.ntnu.group8.stayfinder.composite.RoomWebsitePricingId;
 import jakarta.persistence.Column;
 import jakarta.persistence.EmbeddedId;
 import jakarta.persistence.Entity;
@@ -9,7 +10,6 @@ import jakarta.persistence.ManyToOne;
 import jakarta.persistence.MapsId;
 import jakarta.persistence.Table;
 import java.util.Objects;
-import edu.ntnu.group8.stayfinder.composite.RoomWebsitePricingId;
 
 /**
  * Represents the pricing information of a room on a specific website.

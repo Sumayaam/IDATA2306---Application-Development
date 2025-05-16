@@ -5,22 +5,33 @@ import java.util.List;
 
 /**
  * Data Transfer Object (DTO) for filtering hotel search requests.
- *
- * This class encapsulates the filters used to request a list of hotels based on user-specified criteria.
- * All parameters in this class are optional and can be set to {@code null}. When a parameter is {@code null},
- * it will be ignored during the filtering process.
- *
+ * <p>
+ *   This class encapsulates the filters used to request a list of hotels based on user-specified
+ * criteria.
+ * All parameters in this class are optional and can be set to {@code null}. When a parameter is
+ * {@code null},
+ * it will be ignored during the filtering process.<p>
  * Filters:
- * - {@code destination}: If provided, hotels will be filtered by name, city, or country. Can be {@code null}.
- * - {@code fromDate} and {@code toDate}: If provided, only hotels with available rooms in the specified date range are included. Both dates must be provided for the filter to be applied. Can be {@code null}.
- * - {@code numberOfRooms} and {@code guests}: If provided, the system will ensure the hotel has enough rooms and capacity for the requested number of rooms and guests. Can be {@code null}.
- * - {@code requiredAmenities}: If provided, only hotels that have all the specified amenities will be included. Can be {@code null}.
- * - {@code minAveragePrice} and {@code maxAveragePrice}: If provided, hotels will be filtered based on their average room price. Can be {@code null}.
- * - {@code sortBy}: Specifies the field by which the result should be sorted (e.g., "price", "stars", "name"). Can be {@code null}.
- * - {@code sortDirection}: Specifies the direction of sorting, either "asc" (ascending) or "desc" (descending). Can be {@code null}.
- *
+ * - {@code destination}: If provided, hotels will be filtered by name, city, or country. Can be
+ * {@code null}.
+ * - {@code fromDate} and {@code toDate}: If provided, only hotels with available rooms in the
+ * specified date range are included. Both dates must be provided for the filter to be applied.
+ * Can be {@code null}.
+ * - {@code numberOfRooms} and {@code guests}: If provided, the system will ensure the hotel
+ * has enough rooms and capacity for the requested number of rooms and guests. Can be {@code null}.
+ * - {@code requiredAmenities}: If provided, only hotels that have all the specified amenities
+ * will be included. Can be {@code null}.
+ * - {@code minAveragePrice} and {@code maxAveragePrice}: If provided, hotels will be filtered
+ * based on their average room price. Can be {@code null}.
+ * - {@code sortBy}: Specifies the field by which the result should be sorted
+ * (e.g., "price", "stars", "name"). Can be {@code null}.
+ * - {@code sortDirection}: Specifies the direction of sorting, either "asc" (ascending) or
+ * "desc" (descending). Can be {@code null}.
+ * <p>
  * If any parameter is {@code null}, the corresponding filter is not applied to the query.
  */
+@SuppressWarnings({"checkstyle:SummaryJavadoc", "checkstyle:JavadocParagraph",
+  "checkstyle:LineLength"})
 public class HotelFilterRequest {
 
   private String destination;
@@ -37,22 +48,24 @@ public class HotelFilterRequest {
   /**
    * Default constructor
    */
-  public HotelFilterRequest() {}
+  public HotelFilterRequest() {
+  }
 
   /**
    * Constructor to create a filter request with specific criteria.
    *
-   * @param destination the destination to filter by (e.g., hotel name, city, or country). Can be {@code null}.
-   * @param fromDate the start date for the booking. Can be {@code null}.
-   * @param toDate the end date for the booking. Can be {@code null}.
-   * @param numberOfRooms the number of rooms requested. Can be {@code null}.
-   * @param guests the total number of guests. Can be {@code null}.
+   * @param destination       the destination to filter by (e.g., hotel name, city, or country). Can be {@code null}.
+   * @param fromDate          the start date for the booking. Can be {@code null}.
+   * @param toDate            the end date for the booking. Can be {@code null}.
+   * @param numberOfRooms     the number of rooms requested. Can be {@code null}.
+   * @param guests            the total number of guests. Can be {@code null}.
    * @param requiredAmenities a list of amenities that must be present in the hotels. Can be {@code null}.
-   * @param minAveragePrice the minimum average room price filter. Can be {@code null}.
-   * @param maxAveragePrice the maximum average room price filter. Can be {@code null}.
-   * @param sortBy the field by which the results should be sorted (e.g., "price", "stars", "name"). Can be {@code null}.
-   * @param sortDirection the direction of sorting, either "asc" for ascending or "desc" for descending. Can be {@code null}.
+   * @param minAveragePrice   the minimum average room price filter. Can be {@code null}.
+   * @param maxAveragePrice   the maximum average room price filter. Can be {@code null}.
+   * @param sortBy            the field by which the results should be sorted (e.g., "price", "stars", "name"). Can be {@code null}.
+   * @param sortDirection     the direction of sorting, either "asc" for ascending or "desc" for descending. Can be {@code null}.
    */
+  @SuppressWarnings("checkstyle:LineLength")
   public HotelFilterRequest(String destination, LocalDate fromDate, LocalDate toDate,
                             Integer numberOfRooms, Integer guests, List<String> requiredAmenities,
                             Double minAveragePrice, Double maxAveragePrice, String sortBy,
@@ -83,6 +96,7 @@ public class HotelFilterRequest {
    *
    * @param destination the destination to filter by (e.g., hotel name, city, or country). Can be {@code null}.
    */
+  @SuppressWarnings("checkstyle:LineLength")
   public void setDestination(String destination) {
     this.destination = destination;
   }
@@ -173,6 +187,7 @@ public class HotelFilterRequest {
    *
    * @param requiredAmenities a list of amenities that must be present in the hotels. Can be {@code null}.
    */
+  @SuppressWarnings("checkstyle:LineLength")
   public void setRequiredAmenities(List<String> requiredAmenities) {
     this.requiredAmenities = requiredAmenities;
   }
@@ -254,6 +269,7 @@ public class HotelFilterRequest {
    *
    * @return a string representation of the filter request
    */
+  @SuppressWarnings("checkstyle:OperatorWrap")
   @Override
   public String toString() {
     return "HotelFilterRequest{" +

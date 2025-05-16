@@ -1,12 +1,12 @@
 package edu.ntnu.group8.stayfinder.entity;
 
 import jakarta.persistence.*;
-import java.time.LocalDateTime;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
+
 
 /**
  * Represents a booked room in the system.
- *
  * If two rooms have the same booking_number, they are part of the same booking.
  */
 @Entity
@@ -37,6 +37,9 @@ public class BookedRoom {
   @Column(name = "created_at", nullable = false, updatable = false)
   private LocalDateTime createdAt;
 
+  /**
+   * Sets the createdAt field to the current date and time before persisting the entity.
+   */
   @PrePersist
   protected void onCreate() {
     this.createdAt = LocalDateTime.now();
@@ -45,18 +48,20 @@ public class BookedRoom {
   /**
    * Default constructor.
    */
-  public BookedRoom() {}
+  public BookedRoom() {
+  }
 
   /**
    * Constructs a BookedRoom object.
    *
-   * @param user the user who booked the room
-   * @param room the room that was booked
-   * @param bookedFrom the start date of the booking
-   * @param bookedTo the end date of the booking
+   * @param user          the user who booked the room
+   * @param room          the room that was booked
+   * @param bookedFrom    the start date of the booking
+   * @param bookedTo      the end date of the booking
    * @param bookingNumber the booking number
    */
-  public BookedRoom(User user, Room room, LocalDate bookedFrom, LocalDate bookedTo, int bookingNumber) {
+  public BookedRoom(User user, Room room, LocalDate bookedFrom, LocalDate bookedTo,
+                    int bookingNumber) {
     this.user = user;
     this.room = room;
     this.bookedFrom = bookedFrom;

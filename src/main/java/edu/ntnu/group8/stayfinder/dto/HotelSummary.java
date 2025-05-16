@@ -1,32 +1,34 @@
 package edu.ntnu.group8.stayfinder.dto;
 
 /**
- * Data Transfer Object (DTO) for hotel summary, showing only the most needed information about a hotel.
+ * Data Transfer Object (DTO) for hotel summary, showing only the most needed information about
+ * a hotel.
  *
- * <p> Includes name, city, country, and the name of the folder where the hotel images are stored.
+ * <p>ncludes name, city, country, and the name of the folder where the hotel images are stored.
  */
 
 
 public class HotelSummary {
-    private int hotel_id;
-    private String name;
-    private String city;
-    private String country;
-    private String photoFolder;
+  private int hotel_id;
+  private String name;
+  private String city;
+  private String country;
+  private String photoFolder;
 
 
   /**
    * Default constructor.
    */
-  public HotelSummary() {}
+  public HotelSummary() {
+  }
 
   /**
-   * Constructs a HotelSummary DTO
+   * Constructs a HotelSummary DTO.
    *
-   * @param hotel_id the ID of the hotel
-   * @param name the name of the hotel
-   * @param city the city where the hotel is located
-   * @param country the country where the hotel is located
+   * @param hotel_id    the ID of the hotel
+   * @param name        the name of the hotel
+   * @param city        the city where the hotel is located
+   * @param country     the country where the hotel is located
    * @param photoFolder the name of the folder where the hotel images are stored
    */
   public HotelSummary(int hotel_id, String name, String city, String country, String photoFolder) {
@@ -37,9 +39,13 @@ public class HotelSummary {
     this.photoFolder = photoFolder;
   }
 
-  public int getId() { return hotel_id; }
+  public int getId() {
+    return hotel_id;
+  }
 
-  public void setId(int hotel_id) { this.hotel_id = hotel_id; }
+  public void setId(int hotel_id) {
+    this.hotel_id = hotel_id;
+  }
 
   public String getName() {
     return name;

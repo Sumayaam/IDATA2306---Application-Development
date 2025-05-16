@@ -5,6 +5,7 @@ import edu.ntnu.group8.stayfinder.service.WebsiteService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
+import java.util.List;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -12,12 +13,11 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.List;
 
 /**
  * Controller to handle website-related API requests.
- * <p>
- * This controller exposes endpoints for managing websites, including retrieving all websites.
+ *
+ * <p>This controller exposes endpoints for managing websites, including retrieving all websites.
  * </p>
  */
 @RestController
@@ -43,7 +43,8 @@ public class WebsiteController {
    *
    * @return a ResponseEntity containing a list of all websites and an HTTP status of OK
    */
-  @Operation(summary = "Get all websites", description = "Returns a list of all websites available in the system.")
+  @Operation(summary = "Get all websites",
+      description = "Returns a list of all websites available in the system.")
   @ApiResponses(value = {
     @ApiResponse(responseCode = "200", description = "Successfully retrieved websites"),
     @ApiResponse(responseCode = "500", description = "Internal server error")

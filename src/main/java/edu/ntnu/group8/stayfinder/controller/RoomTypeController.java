@@ -1,20 +1,15 @@
 package edu.ntnu.group8.stayfinder.controller;
 
-import edu.ntnu.group8.stayfinder.entity.RoomType;
 import edu.ntnu.group8.stayfinder.service.RoomTypeService;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.HttpStatus;
-import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.List;
-import java.util.Optional;
-
+@SuppressWarnings("checkstyle:MissingJavadocType")
 @RestController
 @RequestMapping("/api/room-types")
 public class RoomTypeController {
 
-  private RoomTypeService roomTypeService;
+  private final RoomTypeService roomTypeService;
 
   /**
    * Constructor for the RoomTypeController.

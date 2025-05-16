@@ -26,7 +26,9 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-
+/**
+ * Controller for handling authentication-related requests.
+ */
 @RestController
 @RequestMapping("/api")
 
@@ -43,23 +45,31 @@ public class AuthenticationController {
 
   Logger logger = LoggerFactory.getLogger(AuthenticationController.class);
 
+  /**
+   * This method handles user authentication.
+   *
+   * @param authenticationRequest The request JSON object containing email and password
+   * @return ResponseEntity with a JWT token if authentication is successful
+   */
   @PostMapping("/authenticate")
   public ResponseEntity<?> authenticate(@RequestBody AuthenticationRequest authenticationRequest) {
     System.out.println("🔹 Email: " + authenticationRequest.getEmail());
     System.out.println("🔹 Entered Password: " + authenticationRequest.getPassword());
     try {
-      authenticationManager.authenticate(new UsernamePasswordAuthenticationToken(
-        authenticationRequest.getEmail(),
-        authenticationRequest.getPassword()));
+      authenticationManager.authenticate(
+        new UsernamePasswordAuthenticationToken(authenticationRequest.getEmail(),
+          authenticationRequest.getPassword()));
 
 
     } catch (BadCredentialsException e) {
 
       return new ResponseEntity<>("Invalid email or password", HttpStatus.UNAUTHORIZED);
     } catch (Exception e) {
+      return new ResponseEntity<>("Authentication failed", HttpStatus.INTERNAL_SERVER_ERROR);
+
     }
-    final UserDetails userDetails = userService.loadUserByUsername(
-      authenticationRequest.getEmail());
+    final UserDetails userDetails =
+        userService.loadUserByUsername(authenticationRequest.getEmail());
     final String jwt = jwtUtil.generateToken(userDetails);
 
     return ResponseEntity.ok(new AuthenticationResponse(jwt));
@@ -67,19 +77,17 @@ public class AuthenticationController {
 
   /**
    * This method processes data received from the sign-up form (HTTP POST).
+   *
    * @param signUpInfo The request JSON object containing user information
    * @return ResponseEntity with a message and status code
    * @throws IOException If an error occurs during user registration
    */
 
   @PostMapping("/signup")
-  public ResponseEntity<Map<String, Object>> signUpUser(@RequestBody SignupDTO signUpInfo) throws IOException {
-    User user = userService.tryCreateNewUser(
-      signUpInfo.getFirstName(),
-      signUpInfo.getLastName(),
-      signUpInfo.getEmail(),
-      signUpInfo.getPassword()
-    );
+  public ResponseEntity<Map<String, Object>> signUpUser(@RequestBody SignupDTO signUpInfo)
+      throws IOException {
+    User user = userService.tryCreateNewUser(signUpInfo.getFirstName(), signUpInfo.getLastName(),
+        signUpInfo.getEmail(), signUpInfo.getPassword());
 
     int userId = user.getId();
 
