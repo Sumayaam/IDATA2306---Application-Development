@@ -30,26 +30,32 @@ public class AccessUserDetails implements UserDetails {
     this.convertRoles(user.getRole());
   }
 
-    /**
-     * Convert roles to authorities.
-     *
-     * @param role The roles to convert
-     */
-    private void convertRoles(String role) {
-      authorities.clear();
-      authorities.add(new SimpleGrantedAuthority("ROLE_" + role));
-    }
+  /**
+   * Convert roles to authorities.
+   *
+   * @param role The roles to convert
+   */
+  private void convertRoles(String role) {
+    authorities.clear();
+    authorities.add(new SimpleGrantedAuthority("ROLE_" + role));
+  }
 
-    /**
-     * Get the authorities granted to the user.
-     *
-     * @return authorities
-     */
+  /**
+   * Get the authorities granted to the user.
+   *
+   * @return authorities
+   */
   @Override
   public Collection<? extends GrantedAuthority> getAuthorities() {
     return authorities;
   }
 
+  /**
+   * Check if the user has a specific role.
+   *
+   * @param role The role to check
+   * @return true if the user has the role
+   */
   public boolean hasRole(String role) {
     return authorities.contains(new SimpleGrantedAuthority("ROLE_" + role));
   }
@@ -66,6 +72,7 @@ public class AccessUserDetails implements UserDetails {
 
   /**
    * Get the username used to authenticate the user.
+   *
    * @return email
    */
   @Override
@@ -75,6 +82,7 @@ public class AccessUserDetails implements UserDetails {
 
   /**
    * Get the user ID.
+   *
    * @return userId
    */
   public Integer getUserId() {
@@ -82,7 +90,8 @@ public class AccessUserDetails implements UserDetails {
   }
 
   /**
-   * Indicates whether the user's account is enabled or not? don't understand this
+   * Indicates whether the user's account is enabled or not? don't understand this.
+   *
    * @return true if the user's account is enabled
    */
 

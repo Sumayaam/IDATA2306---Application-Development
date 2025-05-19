@@ -1,8 +1,6 @@
 package edu.ntnu.group8.stayfinder.service;
 
-import edu.ntnu.group8.stayfinder.controller.AmenityController;
 import edu.ntnu.group8.stayfinder.entity.Amenity;
-import edu.ntnu.group8.stayfinder.entity.Hotel;
 import edu.ntnu.group8.stayfinder.repository.AmenityRepository;
 import java.util.ArrayList;
 import java.util.stream.Collectors;
@@ -10,9 +8,8 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
-
 import java.util.List;
-import java.util.Optional;
+
 
 @Service
 public class AmenityService {
@@ -57,7 +54,8 @@ public class AmenityService {
    */
   public Amenity getAmenityById(int id) {
     return amenityRepository.findById(id)
-      .orElseThrow(() -> new RuntimeException("Amenity not found")); //TODO: Consider custom exception
+      .orElseThrow(
+        () -> new RuntimeException("Amenity not found")); //TODO: Consider custom exception
   }
 
   /**
@@ -74,9 +72,8 @@ public class AmenityService {
   /**
    * Update an existing amenity.
    *
-   * @param id The ID of the amenity to update.
+   * @param id      The ID of the amenity to update.
    * @param amenity The updated amenity.
-   *
    * @return The updated amenity.
    */
   public Amenity updateAmenity(int id, Amenity amenity) {
