@@ -11,6 +11,7 @@ import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
+import java.time.LocalDate;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -18,6 +19,7 @@ import java.util.Optional;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.CrossOrigin;
@@ -36,7 +38,7 @@ import org.springframework.web.bind.annotation.RestController;
 @RestController
 @RequestMapping("/api/pricing")
 @CrossOrigin(origins = "http://localhost:63342")
- public class RoomWebsitePricingController {
+public class RoomWebsitePricingController {
 
   private final RoomWebsitePricingService pricingService;
   private final CurrencyConverterService currencyService;
@@ -45,8 +47,8 @@ import org.springframework.web.bind.annotation.RestController;
   /**
    * Constructor for PricingController.
    *
-   * @param roomService the service for room operations
-   * @param pricingService the service for room pricing operations
+   * @param roomService     the service for room operations
+   * @param pricingService  the service for room pricing operations
    * @param currencyService the service for currency conversion operations
    */
   @SuppressWarnings("checkstyle:Indentation")
@@ -54,7 +56,7 @@ import org.springframework.web.bind.annotation.RestController;
   public RoomWebsitePricingController(RoomService roomService,
                                       RoomWebsitePricingService pricingService,
                                       CurrencyConverterService currencyService
-                                    ) {
+  ) {
     this.pricingService = pricingService;
     this.currencyService = currencyService;
   }
@@ -79,7 +81,9 @@ import org.springframework.web.bind.annotation.RestController;
     @RequestParam(required = false) String currency) {
 
     RoomPricing result = pricingService.getRoomWithMinPriceByHotel(hotelId);
-    if (result == null) return ResponseEntity.notFound().build();
+    if (result == null) {
+      return ResponseEntity.notFound().build();
+    }
 
     if (currency != null) {
       Optional<Double>
@@ -113,10 +117,13 @@ import org.springframework.web.bind.annotation.RestController;
     @RequestParam(required = false) String currency) {
 
     RoomPricing result = pricingService.getRoomWithMaxPriceByHotel(hotelId);
-    if (result == null) return ResponseEntity.notFound().build();
+    if (result == null) {
+      return ResponseEntity.notFound().build();
+    }
 
     if (currency != null) {
-      Optional<Double> converted = currencyService.convert(result.getPrice(), result.getCurrency(), currency);
+      Optional<Double> converted =
+        currencyService.convert(result.getPrice(), result.getCurrency(), currency);
       converted.ifPresent(value -> {
         result.setPrice(value);
         result.setCurrencyCode(currency.toUpperCase());
@@ -146,7 +153,9 @@ import org.springframework.web.bind.annotation.RestController;
     @RequestParam(required = false) String currency) {
 
     Map<String, Object> result = pricingService.getAveragePriceByHotel(hotelId);
-    if (result == null || !result.containsKey("averagePrice")) return ResponseEntity.notFound().build();
+    if (result == null || !result.containsKey("averagePrice")) {
+      return ResponseEntity.notFound().build();
+    }
 
     Double avg = (Double) result.get("averagePrice");
     String originalCurrency = (String) result.get("currencyCode");
@@ -191,7 +200,7 @@ import org.springframework.web.bind.annotation.RestController;
   /**
    * Get room prices for a specific hotel filtered by room type.
    *
-   * @param hotelId the ID of the hotel
+   * @param hotelId    the ID of the hotel
    * @param roomTypeId the ID of the room type
    * @return a list of room prices filtered by room type
    */
@@ -227,21 +236,32 @@ import org.springframework.web.bind.annotation.RestController;
     @ApiResponse(responseCode = "404", description = "Hotel not found")
   })
   @GetMapping("/hotel/{hotelId}/summary")
-  public ResponseEntity<List<RoomPricing>> getPricingSummary(@PathVariable int hotelId,
-                                                             @RequestParam(required = false)
-                                                             String currency) {{
+  public ResponseEntity<List<RoomPricing>> getPricingSummary(
+    @PathVariable int hotelId,
+    @RequestParam(required = false) String currency,
+    @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
+    LocalDate checkIn,
+    @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
+    LocalDate checkOut) {
 
-      List<RoomPricing> results = pricingService.getAllRoomPricesByHotel(hotelId);
-      convertPrices(results, currency);
+    List<RoomPricing> results;
 
-      return ResponseEntity.ok(results);
+    if (checkIn != null && checkOut != null) {
+      results = pricingService.getAvailableRoomPricesByHotel(hotelId, checkIn, checkOut);
+    } else {
+      results = pricingService.getAllRoomPricesByHotel(hotelId);
     }
+
+    convertPrices(results, currency);
+
+    return ResponseEntity.ok(results);
   }
+
 
   /**
    * Get hotel pricing with converted currency.
    *
-   * @param hotelId the ID of the hotel
+   * @param hotelId        the ID of the hotel
    * @param targetCurrency the currency to convert prices to
    * @return list of room pricing with converted prices
    */
@@ -301,17 +321,19 @@ import org.springframework.web.bind.annotation.RestController;
       return ResponseEntity.ok(convertedPricings);
 
     } catch (Exception e) {
-      logger.error("Error getting hotel pricing in currency {}: {}", targetCurrency, e.getMessage());
+      logger.error("Error getting hotel pricing in currency {}: {}", targetCurrency,
+        e.getMessage());
       return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
         .body("Error processing request: " + e.getMessage());
     }
   }
+
   /**
    * Convert an amount from one currency to another.
    *
    * @param amount the amount to convert
-   * @param from the source currency code
-   * @param to the target currency code
+   * @param from   the source currency code
+   * @param to     the target currency code
    * @return a map containing the conversion details
    */
   @SuppressWarnings({"checkstyle:Indentation", "checkstyle:EmptyLineSeparator"})
@@ -360,7 +382,9 @@ import org.springframework.web.bind.annotation.RestController;
 
   @SuppressWarnings({"checkstyle:Indentation", "checkstyle:NeedBraces"})
   private void convertPrices(List<RoomPricing> prices, String currency) {
-    if (currency == null) return;
+    if (currency == null) {
+      return;
+    }
     for (RoomPricing p : prices) {
       currencyService.convert(p.getPrice(), p.getCurrency(), currency)
         .ifPresent(converted -> {

@@ -3,6 +3,7 @@ package edu.ntnu.group8.stayfinder.service;
 import edu.ntnu.group8.stayfinder.dto.RoomPricing;
 import edu.ntnu.group8.stayfinder.entity.RoomWebsitePricing;
 import edu.ntnu.group8.stayfinder.repository.RoomWebsitePricingRepository;
+import java.time.LocalDate;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.stream.Collectors;
@@ -78,6 +79,11 @@ public class RoomWebsitePricingService {
 
   public List<RoomPricing> getAllRoomPricesByHotel(int hotelId) {
     List<RoomWebsitePricing> pricings = roomWebsitePricingRepository.findAllRoomPricesByHotel(hotelId);
+    return pricings.stream().map(this::mapToDto).collect(Collectors.toList());
+  }
+
+  public List<RoomPricing> getAvailableRoomPricesByHotel(int hotelId, LocalDate checkIn, LocalDate checkOut) {
+    List<RoomWebsitePricing> pricings = roomWebsitePricingRepository.findAvailableRoomPricesByHotel(hotelId, checkIn, checkOut);
     return pricings.stream().map(this::mapToDto).collect(Collectors.toList());
   }
 
