@@ -83,7 +83,6 @@ public class UserService implements UserDetailsService {
    *
    * @param email    email of the new user
    * @param password Plaintext password of the new user
-   * @throws IOException when creation of the user failed
    */
   public User tryCreateNewUser(String firstName, String lastName, String email, String password) {
     if (email == null || email.isEmpty()) {
@@ -102,9 +101,6 @@ public class UserService implements UserDetailsService {
 
     return createUser(firstName, lastName, email, password, "USER");
   }
-
-
-
 
   /**
    * Check if password matches the requirements. It must be at least 6 characters

@@ -25,7 +25,6 @@ import org.springframework.web.bind.annotation.RestController;
 /**
  * Controller for handling hotel view tracking and retrieval of popular hotels.
  */
-@CrossOrigin(origins = "http://localhost:63342")
 @RestController
 @RequestMapping("/api/viewed-hotels")
 public class ViewedHotelController {
@@ -67,7 +66,6 @@ public class ViewedHotelController {
   @ApiResponses(value = {
     @ApiResponse(responseCode = "200", description = "List of popular hotels")
   })
-  @CrossOrigin(origins = "http://localhost:63342")  // TODO: Temporary for testing
   @GetMapping("/popular-hotels")
   public List<HotelSummary> getPopularHotels(@RequestParam(defaultValue = "10") int limit) {
     logger.info("Fetching top {} most viewed hotels", limit);

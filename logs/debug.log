@@ -1,0 +1,18 @@
+2025-05-15 19:26:00 DEBUG StayFinderApplication - Running with Spring Boot v3.4.2, Spring v6.2.2
+2025-05-15 19:26:13 DEBUG JwtRequestFilter - Filter 'jwtRequestFilter' configured for use
+2025-05-15 19:26:38 DEBUG HotelService - Filtering hotels with request: HotelFilterRequest{destination='null', fromDate=2025-05-15, toDate=2025-05-16, numberOfRooms=1, guests=1, requiredAmenities=null, minAveragePrice=null, maxAveragePrice=null, sortBy='null', sortDirection='null'}
+2025-05-15 19:27:20 DEBUG HotelService - Fetching amenities for hotel ID 6
+2025-05-15 19:27:20 DEBUG HotelService - Debugging log test
+2025-05-15 19:27:20 DEBUG HotelService - Fetching hotel with ID 6
+2025-05-15 19:27:20 DEBUG HotelService - Fetching hotel with ID 6
+2025-05-15 19:27:40 DEBUG HotelService - Fetching amenities for hotel ID 2
+2025-05-15 19:27:40 DEBUG HotelService - Debugging log test
+2025-05-15 19:27:40 DEBUG HotelService - Fetching hotel with ID 2
+2025-05-15 19:27:40 DEBUG HotelService - Fetching hotel with ID 2
+2025-05-15 19:36:05 DEBUG HotelService - Filtering hotels with request: HotelFilterRequest{destination='null', fromDate=2025-05-15, toDate=2025-05-16, numberOfRooms=1, guests=1, requiredAmenities=null, minAveragePrice=null, maxAveragePrice=null, sortBy='null', sortDirection='null'}
+2025-05-16 12:05:08 DEBUG StayFinderApplication - Running with Spring Boot v3.4.2, Spring v6.2.2
+2025-05-16 12:05:13 DEBUG JwtRequestFilter - Filter 'jwtRequestFilter' configured for use
+2025-05-16 12:19:01 DEBUG StayFinderApplication - Running with Spring Boot v3.4.2, Spring v6.2.2
+2025-05-16 12:19:06 DEBUG JwtRequestFilter - Filter 'jwtRequestFilter' configured for use
+2025-05-16 12:47:36 DEBUG HotelService - Filtering hotels with request: HotelFilterRequest{destination='null', fromDate=2025-05-15, toDate=2025-05-16, numberOfRooms=1, guests=1, requiredAmenities=null, minAveragePrice=null, maxAveragePrice=null, sortBy='null', sortDirection='null'}
+2025-05-16 12:47:50 DEBUG HotelService - Fetching all visible hotels.

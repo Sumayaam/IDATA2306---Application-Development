@@ -47,15 +47,14 @@ public class SecurityConfigurer {
         CorsConfiguration config = new CorsConfiguration();
         config.setAllowCredentials(true);
         config.addAllowedOrigin("http://localhost:63342");
-        // Allow your frontend's origin
         config.addAllowedOrigin("http://localhost:63343");
         config.addAllowedOrigin("http://localhost:63341");
-        config.addAllowedMethod("*"); // Allow all HTTP methods (GET, POST, PUT, DELETE, etc.)
+        config.addAllowedMethod("*");
         config.addAllowedHeader("*");
-        config.setAllowedMethods(List.of("GET", "POST", "PUT", "DELETE", "OPTIONS"));// Allow all headers
+        config.setAllowedMethods(List.of("GET", "POST", "PUT", "DELETE", "OPTIONS"));
         return config;
       }))
-      // Disable CSRF and CORS checks. Without this it will be hard to make automated tests.
+      // Disable CSRF and CORS checks.
       // Authentication and signup are accessible for everyone
       // Configure authorization for your endpoints
       .authorizeHttpRequests(auth -> auth
