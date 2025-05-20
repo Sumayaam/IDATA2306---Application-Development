@@ -24,8 +24,10 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.server.ResponseStatusException;
 
+
 /**
- * Controller for managing hotels.
+ * Controller for managing hotel-related operations.
+ * Handles requests for adding, updating, deleting, and retrieving hotels.
  */
 @RestController
 @RequestMapping("/api/hotels")
@@ -33,11 +35,12 @@ public class HotelController {
 
   private final HotelService hotelService;
 
-  /**
-   * Constructs a HotelController with the provided HotelService.
-   *
-   * @param hotelService service for managing hotels.
-   */
+    /**
+     * Constructor for HotelController.
+     *
+     * @param hotelService the hotel service to be used by this controller.
+     */
+
   @Autowired
   public HotelController(HotelService hotelService) {
     this.hotelService = hotelService;
@@ -64,6 +67,7 @@ public class HotelController {
    *
    * @return all hotels, with any visibility status.
    */
+
   @Operation(summary = "Admin: Get all hotels (including hidden)", description = "Admin endpoint to view all hotels.")
   @ApiResponses(value = {
     @ApiResponse(responseCode = "200", description = "Successfully fetched all hotels"),
@@ -84,10 +88,10 @@ public class HotelController {
    * @param visible {@code true} to show the hotel, {@code false} to hide it.
    * @return the updated hotel.
    */
-  @Operation(summary = "Admin: Update hotel visibility", description =
-    "Allows admin to hide or undo "
-      +
-      "hide a hotel.")
+  @Operation(summary = "Admin: Update hotel visibility", description = "Allows admin to hide or undo "
+     +
+     "hide" +
+    " a hotel.")
   @ApiResponses(value = {
     @ApiResponse(responseCode = "200", description = "Hotel visibility updated successfully"),
     @ApiResponse(responseCode = "404", description = "Hotel not found"),
@@ -114,6 +118,7 @@ public class HotelController {
    * @param request the filter criteria for searching hotels.
    * @return a list of hotels that match the given criteria.
    */
+
   @Operation(summary = "Search for hotels based on given criteria", description = "Returns a list of hotels based on the provided filter criteria.")
   @ApiResponses(value = {
     @ApiResponse(responseCode = "200", description = "Successfully fetched hotels"),
@@ -133,6 +138,7 @@ public class HotelController {
    * @param hotelNames the list of hotel names to search for.
    * @return a list of hotels whose names contain any of the given search terms.
    */
+
   @Operation(summary = "Get hotels by name", description = "Returns a list of hotels whose name contains any of the given search terms.")
   @ApiResponses(value = {
     @ApiResponse(responseCode = "200", description = "Successfully fetched hotels"),
@@ -150,6 +156,7 @@ public class HotelController {
    * @param id the ID of the hotel to retrieve.
    * @return the hotel with the specified ID.
    */
+
   @Operation(summary = "Get a hotel by ID", description = "Retrieves a specific hotel from the database.")
   @ApiResponses(value = {
     @ApiResponse(responseCode = "200", description = "Hotel found"),
@@ -194,6 +201,8 @@ public class HotelController {
    * @param hotel the updated hotel information.
    * @return the updated hotel.
    */
+
+
   @Operation(summary = "Update an existing hotel", description = "Updates an existing hotel in the database.")
   @ApiResponses(value = {
     @ApiResponse(responseCode = "200", description = "Hotel successfully updated"),
@@ -238,6 +247,7 @@ public class HotelController {
    * @return a ResponseEntity containing a list of amenities.
    * @throws ResponseStatusException if the hotel is not found.
    */
+
   @Operation(summary = "Get amenities for a specific hotel", description = "Returns a list of amenities for the specified hotel.")
   @ApiResponses(value = {
     @ApiResponse(responseCode = "200", description = "Successfully fetched amenities"),
