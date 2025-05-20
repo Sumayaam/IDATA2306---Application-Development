@@ -36,7 +36,7 @@ public class JwtRequestFilter extends OncePerRequestFilter {
   @Override
   protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response,
                                   FilterChain filterChain)
-    throws jakarta.servlet.ServletException, java.io.IOException {
+      throws jakarta.servlet.ServletException, java.io.IOException {
 
     //logger.debug("Request Path: {}", request.getServletPath());
 
@@ -69,7 +69,7 @@ public class JwtRequestFilter extends OncePerRequestFilter {
         UserDetails userDetails = this.userDetailsService.loadUserByUsername(email);
         if (jwtUtil.validateToken(jwt, userDetails)) {
           UsernamePasswordAuthenticationToken authToken =
-            new UsernamePasswordAuthenticationToken(userDetails, null,
+              new UsernamePasswordAuthenticationToken(userDetails, null,
               userDetails.getAuthorities());
           authToken.setDetails(new WebAuthenticationDetailsSource().buildDetails(request));
           SecurityContextHolder.getContext().setAuthentication(authToken);

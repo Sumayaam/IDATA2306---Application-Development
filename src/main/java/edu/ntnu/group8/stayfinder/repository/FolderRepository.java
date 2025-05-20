@@ -1,11 +1,11 @@
 package edu.ntnu.group8.stayfinder.repository;
 
 import edu.ntnu.group8.stayfinder.entity.Folder;
+import java.time.LocalTime;
+import java.util.List;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
-import java.time.LocalTime;
-import java.util.List;
 
 /**
  * Repository interface for managing Folder entities.

@@ -4,15 +4,18 @@ import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.JwtException;
 import io.jsonwebtoken.Jwts;
 import java.nio.charset.StandardCharsets;
+import java.util.Date;
 import java.util.function.Function;
+import javax.crypto.SecretKey;
 import javax.crypto.spec.SecretKeySpec;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Component;
 
-import javax.crypto.SecretKey;
-import java.util.Date;
-
+/**
+ * Utility class for handling JWT (JSON Web Token) operations.
+ * This class provides methods to generate, validate, and extract information from JWT tokens.
+ */
 @Component
 public class JwtUtil {
   @Value("${jwt.secret}")
@@ -111,7 +114,8 @@ public class JwtUtil {
    * @return All claims in the token
    */
   private Claims extractAllClaims(String token) {
-    return Jwts.parserBuilder().setSigningKey(getSigningKey()).build().parseClaimsJws(token).getBody();
+    return Jwts.parserBuilder().setSigningKey(getSigningKey()).build()
+           .parseClaimsJws(token).getBody();
   }
 
   /**

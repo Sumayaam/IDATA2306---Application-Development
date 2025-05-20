@@ -1,11 +1,13 @@
 package edu.ntnu.group8.stayfinder.repository;
 
 import edu.ntnu.group8.stayfinder.entity.Amenity;
+import java.util.List;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
-import java.util.List;
-
+/**
+ * Repository interface for managing amenities in the database.
+ */
 @Repository
 public interface AmenityRepository extends JpaRepository<Amenity, Integer> {
 

@@ -20,6 +20,9 @@ import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
 import org.springframework.web.cors.CorsConfiguration;
 
+/**
+ * Security configuration class for the application.
+ */
 @Configuration
 @EnableWebSecurity
 @EnableMethodSecurity
@@ -30,13 +33,24 @@ public class SecurityConfigurer {
   @Autowired
   private JwtRequestFilter jwtRequestFilter;
 
-
+  /**
+   * Configure the authentication manager with the user details service.
+   *
+   * @param auth the AuthenticationManagerBuilder object
+   * @throws Exception if an error occurs during configuration
+   */
   @Autowired
   protected void configureAuthentication(AuthenticationManagerBuilder auth) throws Exception {
     auth.userDetailsService(userDetailsService);
   }
 
-
+  /**
+   * Configure the security filter chain for the application.
+   *
+   * @param http the HttpSecurity object
+   * @return the SecurityFilterChain object
+   * @throws Exception if an error occurs during configuration
+   */
   @Bean
   public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
     http
@@ -80,18 +94,30 @@ public class SecurityConfigurer {
       .sessionManagement(session ->
         session.sessionCreationPolicy(SessionCreationPolicy.STATELESS)
       )
-      // Enable our JWT authentication filter
-      .addFilterBefore(jwtRequestFilter, UsernamePasswordAuthenticationFilter.class);
+        // Enable our JWT authentication filter
+        .addFilterBefore(jwtRequestFilter, UsernamePasswordAuthenticationFilter.class);
 
     return http.build();
   }
 
+  /**
+   * Authentication manager bean.
+   *
+   * @param config configuration
+   * @return authentication manager
+   * @throws Exception if an error occurs during configuration
+   */
   @Bean
   public AuthenticationManager authenticationManager(AuthenticationConfiguration config)
-    throws Exception {
+      throws Exception {
     return config.getAuthenticationManager();
   }
 
+  /**
+   * Password encoder bean.
+   *
+   * @return password encoder
+   */
   @Bean
   public PasswordEncoder passwordEncoder() {
     return new BCryptPasswordEncoder();
