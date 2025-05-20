@@ -13,28 +13,43 @@
         </encoder>
     </appender>
 
-    <!-- File appender for Hibernate SQL logs -->
-    <appender name="HIBERNATE_FILE" class="ch.qos.logback.core.FileAppender">
+    <!-- Rolling file appender for Hibernate SQL logs -->
+    <appender name="HIBERNATE_FILE" class="ch.qos.logback.core.rolling.RollingFileAppender">
         <file>logs/hibernate.log</file>
-        <append>true</append>
+        <rollingPolicy class="ch.qos.logback.core.rolling.SizeAndTimeBasedRollingPolicy">
+            <!-- max size per file -->
+            <maxFileSize>10MB</maxFileSize>
+            <!-- file naming pattern -->
+            <fileNamePattern>logs/hibernate.%d{yyyy-MM-dd}.%i.log</fileNamePattern>
+            <!-- max number of archived files (e.g., 30 days × 10 files/day = 300 files) -->
+            <maxHistory>30</maxHistory>
+            <!-- total size cap for all logs -->
+            <totalSizeCap>1GB</totalSizeCap>
+        </rollingPolicy>
         <encoder>
             <pattern>%d{yyyy-MM-dd HH:mm:ss} %-5level %logger{0} - %msg%n</pattern>
         </encoder>
     </appender>
 
-    <!-- File appender for DEBUG logs -->
-    <appender name="DEBUG_FILE" class="ch.qos.logback.core.FileAppender">
+    <!-- Rolling file appender for DEBUG logs -->
+    <appender name="DEBUG_FILE" class="ch.qos.logback.core.rolling.RollingFileAppender">
         <file>logs/debug.log</file>
-        <append>true</append>
         <filter class="ch.qos.logback.classic.filter.LevelFilter">
             <level>DEBUG</level>
             <onMatch>ACCEPT</onMatch>
             <onMismatch>DENY</onMismatch>
         </filter>
+        <rollingPolicy class="ch.qos.logback.core.rolling.SizeAndTimeBasedRollingPolicy">
+            <maxFileSize>10MB</maxFileSize>
+            <fileNamePattern>logs/debug.%d{yyyy-MM-dd}.%i.log</fileNamePattern>
+            <maxHistory>30</maxHistory>
+            <totalSizeCap>1GB</totalSizeCap>
+        </rollingPolicy>
         <encoder>
             <pattern>%d{yyyy-MM-dd HH:mm:ss} %-5level %logger{0} - %msg%n</pattern>
         </encoder>
     </appender>
+
 
     <!-- Hibernate SQL logs to file only -->
     <logger name="org.hibernate.SQL" level="DEBUG" additivity="false">
