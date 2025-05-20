@@ -29,7 +29,6 @@ import org.springframework.web.server.ResponseStatusException;
  */
 @RestController
 @RequestMapping("/api/amenities")
-@CrossOrigin(origins = "http://localhost:63343") // TODO: Remove before production
 public class AmenityController {
 
   private final AmenityService amenityService;
@@ -55,9 +54,8 @@ public class AmenityController {
   @ApiResponses({@ApiResponse(responseCode = "200", description = "Successfully fetched amenities"),
     @ApiResponse(responseCode = "500", description = "Internal server error")})
   @GetMapping
-  @CrossOrigin(origins = "http://localhost:63342") // TODO: Remove before production
   public ResponseEntity<List<Amenity>> getAllAmenities() {
-    logger.info("Fetching all amenities");
+    logger.debug("Fetching all amenities");
     List<Amenity> amenities = amenityService.getAllAmenities();
     return ResponseEntity.ok(amenities);
   }
@@ -75,10 +73,9 @@ public class AmenityController {
     @ApiResponse(responseCode = "200", description = "Successfully fetched matching amenities"),
     @ApiResponse(responseCode = "500", description = "Internal server error")})
   @GetMapping("/search")
-  @CrossOrigin(origins = "http://localhost:63342") // TODO: Remove before production
   public ResponseEntity<List<Amenity>> getAmenitiesByNames(
       @RequestParam List<String> amenityNames) {
-    logger.info("Searching for amenities with names: {}", amenityNames);
+    logger.debug("Searching for amenities with names: {}", amenityNames);
     List<Amenity> amenities = amenityService.getAmenitiesByNames(amenityNames);
     return ResponseEntity.ok(amenities);
   }
