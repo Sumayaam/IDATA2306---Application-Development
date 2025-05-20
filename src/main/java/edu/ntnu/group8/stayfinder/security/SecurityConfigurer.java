@@ -60,17 +60,26 @@ public class SecurityConfigurer {
       .cors(cors -> cors.configurationSource(request -> {
         CorsConfiguration config = new CorsConfiguration();
         config.setAllowCredentials(true);
+
+        // Allow from your frontend domain
+        config.addAllowedOrigin("https://stayfinder.gaasdal.net");
+
+        // Allow local dev from typical ports
         config.addAllowedOrigin("http://localhost:63342");
         config.addAllowedOrigin("http://localhost:63343");
-        config.addAllowedOrigin("http://localhost:63341");
-        config.addAllowedMethod("*");
+        config.addAllowedOrigin("http://localhost:5500");
+        config.addAllowedOrigin("http://127.0.0.1:5500");
+
+        // Allow from any localhost port (more flexible)
+        config.addAllowedOriginPattern("http://localhost:*");
+        config.addAllowedOriginPattern("http://127.0.0.1:*");
+
         config.addAllowedHeader("*");
         config.setAllowedMethods(List.of("GET", "POST", "PUT", "DELETE", "OPTIONS"));
         return config;
       }))
-      // Disable CSRF and CORS checks.
-      // Authentication and signup are accessible for everyone
-      // Configure authorization for your endpoints
+
+      // Configure authorization for endpoints
       .authorizeHttpRequests(auth -> auth
         // Public endpoints
         .requestMatchers(HttpMethod.GET, "/api/viewed-hotels/**").permitAll()

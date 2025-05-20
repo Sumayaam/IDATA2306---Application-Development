@@ -24,14 +24,23 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.server.ResponseStatusException;
 
-@SuppressWarnings("checkstyle:MissingJavadocType")
+
+/**
+ * Controller for managing hotel-related operations.
+ * Handles requests for adding, updating, deleting, and retrieving hotels.
+ */
 @RestController
 @RequestMapping("/api/hotels")
 public class HotelController {
 
   private final HotelService hotelService;
 
-  @SuppressWarnings("checkstyle:MissingJavadocMethod")
+    /**
+     * Constructor for HotelController.
+     *
+     * @param hotelService the hotel service to be used by this controller.
+     */
+
   @Autowired
   public HotelController(HotelService hotelService) {
     this.hotelService = hotelService;
@@ -42,7 +51,6 @@ public class HotelController {
    *
    * @return all hotels that are not hidden.
    */
-  @SuppressWarnings("checkstyle:LineLength")
   @Operation(summary = "Get all hotels (not hidden)", description = "Returns a list of all hotels available (not hidden).")
   @ApiResponses(value = {
     @ApiResponse(responseCode = "200", description = "Successfully fetched hotels"),
@@ -59,7 +67,7 @@ public class HotelController {
    *
    * @return all hotels, with any visibility status.
    */
-  @SuppressWarnings("checkstyle:LineLength")
+
   @Operation(summary = "Admin: Get all hotels (including hidden)", description = "Admin endpoint to view all hotels.")
   @ApiResponses(value = {
     @ApiResponse(responseCode = "200", description = "Successfully fetched all hotels"),
@@ -80,10 +88,9 @@ public class HotelController {
    * @param visible {@code true} to show the hotel, {@code false} to hide it.
    * @return the updated hotel.
    */
-  @SuppressWarnings({"checkstyle:Indentation", "checkstyle:LineLength", "checkstyle:OperatorWrap"})
   @Operation(summary = "Admin: Update hotel visibility", description = "Allows admin to hide or undo "
-    +
-    "hide" +
+     +
+     "hide" +
     " a hotel.")
   @ApiResponses(value = {
     @ApiResponse(responseCode = "200", description = "Hotel visibility updated successfully"),
@@ -111,7 +118,7 @@ public class HotelController {
    * @param request the filter criteria for searching hotels.
    * @return a list of hotels that match the given criteria.
    */
-  @SuppressWarnings({"checkstyle:Indentation", "checkstyle:LineLength"})
+
   @Operation(summary = "Search for hotels based on given criteria", description = "Returns a list of hotels based on the provided filter criteria.")
   @ApiResponses(value = {
     @ApiResponse(responseCode = "200", description = "Successfully fetched hotels"),
@@ -131,7 +138,7 @@ public class HotelController {
    * @param hotelNames the list of hotel names to search for.
    * @return a list of hotels whose names contain any of the given search terms.
    */
-  @SuppressWarnings("checkstyle:LineLength")
+
   @Operation(summary = "Get hotels by name", description = "Returns a list of hotels whose name contains any of the given search terms.")
   @ApiResponses(value = {
     @ApiResponse(responseCode = "200", description = "Successfully fetched hotels"),
@@ -149,7 +156,7 @@ public class HotelController {
    * @param id the ID of the hotel to retrieve.
    * @return the hotel with the specified ID.
    */
-  @SuppressWarnings("checkstyle:LineLength")
+
   @Operation(summary = "Get a hotel by ID", description = "Retrieves a specific hotel from the database.")
   @ApiResponses(value = {
     @ApiResponse(responseCode = "200", description = "Hotel found"),
@@ -194,7 +201,8 @@ public class HotelController {
    * @param hotel the updated hotel information.
    * @return the updated hotel.
    */
-  @SuppressWarnings("checkstyle:LineLength")
+
+
   @Operation(summary = "Update an existing hotel", description = "Updates an existing hotel in the database.")
   @ApiResponses(value = {
     @ApiResponse(responseCode = "200", description = "Hotel successfully updated"),
@@ -239,7 +247,7 @@ public class HotelController {
    * @return a ResponseEntity containing a list of amenities.
    * @throws ResponseStatusException if the hotel is not found.
    */
-  @SuppressWarnings("checkstyle:LineLength")
+
   @Operation(summary = "Get amenities for a specific hotel", description = "Returns a list of amenities for the specified hotel.")
   @ApiResponses(value = {
     @ApiResponse(responseCode = "200", description = "Successfully fetched amenities"),
@@ -256,37 +264,6 @@ public class HotelController {
     } catch (Exception e) {
       return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).build();
     }
-  }
-
-
-  @SuppressWarnings("checkstyle:MissingJavadocMethod")
-  @GetMapping("/search/location-type")
-  public ResponseEntity<List<Hotel>> searchByLocationType(@RequestParam String locationType) {
-    return ResponseEntity.ok(hotelService.searchHotelsByLocationType(locationType));
-  }
-
-  @SuppressWarnings("checkstyle:MissingJavadocMethod")
-  @GetMapping("/search/description")
-  public ResponseEntity<List<Hotel>> searchByDescription(@RequestParam String description) {
-    return ResponseEntity.ok(hotelService.searchHotelsByDescription(description));
-  }
-
-  @SuppressWarnings("checkstyle:MissingJavadocMethod")
-  @GetMapping("/search/stars")
-  public ResponseEntity<List<Hotel>> searchByStars(@RequestParam int stars) {
-    return ResponseEntity.ok(hotelService.searchHotelsByStars(stars));
-  }
-
-  @SuppressWarnings("checkstyle:MissingJavadocMethod")
-  @GetMapping("/search/city")
-  public ResponseEntity<List<Hotel>> searchByCity(@RequestParam String city) {
-    return ResponseEntity.ok(hotelService.searchHotelsByCity(city));
-  }
-
-  @SuppressWarnings("checkstyle:MissingJavadocMethod")
-  @GetMapping("/search/country")
-  public ResponseEntity<List<Hotel>> searchByCountry(@RequestParam String country) {
-    return ResponseEntity.ok(hotelService.searchHotelsByCountry(country));
   }
 
 }

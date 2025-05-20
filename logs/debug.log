@@ -1,0 +1,17 @@
+2025-05-20 14:35:38 DEBUG StayFinderApplication - Running with Spring Boot v3.4.2, Spring v6.2.2
+2025-05-20 14:35:50 DEBUG JwtRequestFilter - Filter 'jwtRequestFilter' configured for use
+2025-05-20 14:36:22 DEBUG HotelService - Filtering hotels with request: HotelFilterRequest{destination='null', fromDate=2025-05-20, toDate=2025-05-21, numberOfRooms=1, guests=1, requiredAmenities=null, minAveragePrice=null, maxAveragePrice=null, sortBy='null', sortDirection='null'}
+2025-05-20 14:37:01 DEBUG HotelService - Filtering hotels with request: HotelFilterRequest{destination='null', fromDate=2025-05-20, toDate=2025-05-21, numberOfRooms=1, guests=1, requiredAmenities=null, minAveragePrice=null, maxAveragePrice=null, sortBy='null', sortDirection='null'}
+2025-05-20 14:37:45 DEBUG HotelService - Filtering hotels with request: HotelFilterRequest{destination='null', fromDate=2025-05-20, toDate=2025-05-21, numberOfRooms=1, guests=1, requiredAmenities=null, minAveragePrice=null, maxAveragePrice=null, sortBy='null', sortDirection='null'}
+2025-05-20 14:37:52 DEBUG HotelService - Filtering hotels with request: HotelFilterRequest{destination='null', fromDate=2025-05-20, toDate=2025-05-21, numberOfRooms=1, guests=1, requiredAmenities=null, minAveragePrice=null, maxAveragePrice=null, sortBy='null', sortDirection='null'}
+2025-05-20 14:38:00 DEBUG HotelService - Filtering hotels with request: HotelFilterRequest{destination='null', fromDate=2025-05-20, toDate=2025-05-21, numberOfRooms=1, guests=1, requiredAmenities=null, minAveragePrice=null, maxAveragePrice=null, sortBy='null', sortDirection='null'}
+2025-05-20 14:38:31 DEBUG HotelService - Filtering hotels with request: HotelFilterRequest{destination='null', fromDate=2025-05-20, toDate=2025-05-21, numberOfRooms=1, guests=1, requiredAmenities=null, minAveragePrice=null, maxAveragePrice=null, sortBy='null', sortDirection='null'}
+2025-05-20 18:25:40 DEBUG StayFinderApplication - Running with Spring Boot v3.4.2, Spring v6.2.2
+2025-05-20 18:26:43 DEBUG StayFinderApplication - Running with Spring Boot v3.4.2, Spring v6.2.2
+2025-05-20 18:26:50 DEBUG JwtRequestFilter - Filter 'jwtRequestFilter' configured for use
+2025-05-20 21:15:40 DEBUG StayFinderApplication - Running with Spring Boot v3.4.2, Spring v6.2.2
+2025-05-20 21:16:16 DEBUG JwtRequestFilter - Filter 'jwtRequestFilter' configured for use
+2025-05-20 21:16:26 DEBUG StayFinderApplication - Running with Spring Boot v3.4.2, Spring v6.2.2
+2025-05-20 21:16:33 DEBUG JwtRequestFilter - Filter 'jwtRequestFilter' configured for use
+2025-05-20 21:16:59 DEBUG AmenityController - Fetching all amenities
+2025-05-20 21:16:59 DEBUG HotelService - Filtering hotels with request: HotelFilterRequest{destination='null', fromDate=2025-05-20, toDate=2025-05-21, numberOfRooms=1, guests=1, requiredAmenities=null, minAveragePrice=null, maxAveragePrice=null, sortBy='null', sortDirection='null'}
