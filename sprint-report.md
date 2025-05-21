@@ -154,6 +154,12 @@ and collaboration within the group was effective throughout the sprint.
 - Add proper Swagger Documentation.
 - Deploy the project 
 - Create a presentation video
+- automatize the testing
+- Fix checkstyle for the project
+- Create a proper README file 
+- fix the config file in Nginx server
+- Deploy the project on the server
+- Create a presentation video explaining the project
 - Make general diagram of the database.
 
 
