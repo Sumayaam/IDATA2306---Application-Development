@@ -11,7 +11,7 @@
     </parent>
     <groupId>edu.ntnu.group8</groupId>
     <artifactId>StayFinder</artifactId>
-    <version>0.0.1-SNAPSHOT</version>
+    <version>1.0.0</version>
     <name>StayFinder</name>
     <description>StayFinder</description>
     <url/>
