@@ -5,12 +5,13 @@ import edu.ntnu.group8.stayfinder.entity.Folder;
 import edu.ntnu.group8.stayfinder.entity.Hotel;
 import java.util.List;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.stereotype.Repository;
 
 /**
  * Repository interface for managing favorites in the database.
  *
  */
-
+@Repository
 public interface FavoriteRepository extends JpaRepository<Favorite, Integer> {
 
   /**

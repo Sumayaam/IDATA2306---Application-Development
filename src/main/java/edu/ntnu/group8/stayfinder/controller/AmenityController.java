@@ -39,7 +39,6 @@ public class AmenityController {
    *
    * @param amenityService service for managing amenities
    */
-  @Autowired
   public AmenityController(AmenityService amenityService) {
     this.amenityService = amenityService;
   }

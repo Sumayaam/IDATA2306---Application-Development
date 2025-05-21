@@ -6,7 +6,6 @@ import edu.ntnu.group8.stayfinder.dto.SignupDTO;
 import edu.ntnu.group8.stayfinder.entity.User;
 import edu.ntnu.group8.stayfinder.security.JwtUtil;
 import edu.ntnu.group8.stayfinder.service.UserService;
-import io.swagger.v3.oas.annotations.Operation;
 import java.io.IOException;
 import java.util.HashMap;
 import java.util.Map;
@@ -19,8 +18,6 @@ import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.userdetails.UserDetails;
-import org.springframework.web.bind.annotation.CrossOrigin;
-import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -33,17 +30,24 @@ import org.springframework.web.bind.annotation.RestController;
 @RequestMapping("/api")
 
 public class AuthenticationController {
-
-  @Autowired
   private AuthenticationManager authenticationManager;
-
-  @Autowired
   private UserService userService;
-
-  @Autowired
   private JwtUtil jwtUtil;
+  private static final Logger logger = LoggerFactory.getLogger(AuthenticationController.class);
 
-  Logger logger = LoggerFactory.getLogger(AuthenticationController.class);
+  /**
+   * Constructor for AuthenticationController.
+   *
+   * @param authenticationManager The authentication manager for handling authentication
+   * @param userService The user service for managing user-related operations
+   * @param jwtUtil The JWT utility for generating and validating tokens
+   */
+  public AuthenticationController(AuthenticationManager authenticationManager,
+    UserService userService, JwtUtil jwtUtil) {
+    this.authenticationManager = authenticationManager;
+    this.userService = userService;
+    this.jwtUtil = jwtUtil;
+  }
 
   /**
    * This method handles user authentication.
@@ -53,23 +57,18 @@ public class AuthenticationController {
    */
   @PostMapping("/authenticate")
   public ResponseEntity<?> authenticate(@RequestBody AuthenticationRequest authenticationRequest) {
-    System.out.println("🔹 Email: " + authenticationRequest.getEmail());
-    System.out.println("🔹 Entered Password: " + authenticationRequest.getPassword());
     try {
       authenticationManager.authenticate(
         new UsernamePasswordAuthenticationToken(authenticationRequest.getEmail(),
           authenticationRequest.getPassword()));
-
-
     } catch (BadCredentialsException e) {
-
       return new ResponseEntity<>("Invalid email or password", HttpStatus.UNAUTHORIZED);
     } catch (Exception e) {
       return new ResponseEntity<>("Authentication failed", HttpStatus.INTERNAL_SERVER_ERROR);
 
     }
     final UserDetails userDetails =
-        userService.loadUserByUsername(authenticationRequest.getEmail());
+      userService.loadUserByUsername(authenticationRequest.getEmail());
     final String jwt = jwtUtil.generateToken(userDetails);
 
     return ResponseEntity.ok(new AuthenticationResponse(jwt));
@@ -80,14 +79,12 @@ public class AuthenticationController {
    *
    * @param signUpInfo The request JSON object containing user information
    * @return ResponseEntity with a message and status code
-   * @throws IOException If an error occurs during user registration
    */
-
   @PostMapping("/signup")
-  public ResponseEntity<Map<String, Object>> signUpUser(@RequestBody SignupDTO signUpInfo)
-      throws IOException {
+
+  public ResponseEntity<Map<String, Object>> signUpUser(@RequestBody SignupDTO signUpInfo) {
     User user = userService.tryCreateNewUser(signUpInfo.getFirstName(), signUpInfo.getLastName(),
-        signUpInfo.getEmail(), signUpInfo.getPassword());
+      signUpInfo.getEmail(), signUpInfo.getPassword());
 
     int userId = user.getId();
 

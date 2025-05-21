@@ -4,7 +4,11 @@ import edu.ntnu.group8.stayfinder.service.RoomTypeService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
-@SuppressWarnings("checkstyle:MissingJavadocType")
+/**
+ * Controller for handling requests related to RoomType entities.
+ * Will be used to manage room types in the system, later in the development phase.
+ * But currently, it is not implemented.
+ */
 @RestController
 @RequestMapping("/api/room-types")
 public class RoomTypeController {
@@ -21,6 +25,5 @@ public class RoomTypeController {
     this.roomTypeService = roomTypeService;
   }
 
-  // TODO: Implement the methods for the RoomTypeController here!
 
 }

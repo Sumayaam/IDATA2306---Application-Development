@@ -30,7 +30,6 @@ import org.springframework.web.bind.annotation.RestController;
  * Controller for handling HTTP requests related to Room entities.
  * Provides endpoints to create, read, and delete room data.
  */
-@SuppressWarnings("checkstyle:Indentation")
 @RestController
 @RequestMapping("/api/rooms")
 public class RoomController {
@@ -44,7 +43,6 @@ public class RoomController {
    *
    * @param roomService the RoomService to be used for room operations
    */
-  @Autowired
   public RoomController(RoomService roomService, HotelService hotelService) {
     this.roomService = roomService;
     this.hotelService = hotelService;
@@ -57,13 +55,17 @@ public class RoomController {
    */
   @Operation(summary = "Get all rooms")
   @ApiResponses(value = {
-    @ApiResponse(responseCode = "200", description = "List of all rooms")
+    @ApiResponse(responseCode = "200", description = "List of all rooms"),
+    @ApiResponse(responseCode = "404", description = "No rooms found")
   })
   @GetMapping
-  public List<Room> getAllRooms() {
-    return roomService.getAllRooms();
+  public ResponseEntity<List<Room>> getAllRooms() {
+    List<Room> rooms = roomService.getAllRooms();
+    if (rooms.isEmpty()) {
+      return ResponseEntity.status(HttpStatus.NOT_FOUND).body(null);
+    }
+    return ResponseEntity.ok(rooms);
   }
-
   /**
    * Retrieves a room by its ID.
    *
@@ -80,6 +82,7 @@ public class RoomController {
   public ResponseEntity<Room> getRoomById(@PathVariable int id) {
     try {
       Room room = roomService.getRoomById(id);
+      logger.debug("Fetched room with ID {}", id);
       return ResponseEntity.ok(room);
     } catch (RuntimeException e) {
       logger.error("Error getting room by ID: {}", e.getMessage());
@@ -102,6 +105,7 @@ public class RoomController {
   public ResponseEntity<List<Room>> getRoomsByHotelId(@PathVariable int hotelId) {
     try {
       List<Room> rooms = roomService.getRoomsByHotelId(hotelId);
+      logger.debug("Fetched {} rooms for hotel ID {}", rooms.size(), hotelId);
       return ResponseEntity.ok(rooms);
     } catch (RuntimeException e) {
       logger.error("Error getting rooms by hotel ID: {}", e.getMessage());
@@ -115,7 +119,6 @@ public class RoomController {
    * @param room the Room object to add
    * @return the created room, or 400 if input is invalid
    */
-  @SuppressWarnings({"checkstyle:Indentation", "checkstyle:LineLength"})
   @Operation(summary = "Add a new room")
   @ApiResponses(value = {
     @ApiResponse(responseCode = "201", description = "Room created"),
@@ -156,17 +159,15 @@ public class RoomController {
         newRoom.getHotel().getId(),
         newRoom.getRoomNumber()
       );
-
+      logger.info("Room with number {} added to hotel ID {}", room.getRoomNumber(), hotelId);
       return ResponseEntity.status(HttpStatus.CREATED).body(roomInfo);
 
     } catch (RuntimeException e) {
-      logger.error("Error adding room", e); // log full stacktrace
+      logger.error("Error adding room", e);
       return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
         .body("Unexpected error: " + e.getMessage());
     }
   }
-
-
 
   /**
    * Deletes a room by its ID.
@@ -191,7 +192,6 @@ public class RoomController {
     }
   }
 
-
   /**
    * Retrieves rooms by hotel ID and room type.
    *
@@ -199,7 +199,6 @@ public class RoomController {
    * @param roomType the type of the room
    * @return list of rooms that match the given hotel and type
    */
-  @SuppressWarnings("checkstyle:LineLength")
   @Operation(summary = "Get rooms by hotel ID and room type")
   @ApiResponses(value = {
     @ApiResponse(responseCode = "200", description = "List of rooms matching criteria")
@@ -216,16 +215,19 @@ public class RoomController {
      * @param capacity the capacity of the room
      * @return list of rooms with the specified capacity
      */
-    @SuppressWarnings({"checkstyle:Indentation", "checkstyle:LineLength"})
     @Operation(summary = "Get rooms by hotel ID and capacity")
     @ApiResponses(value = {
-        @ApiResponse(responseCode = "200", description = "List of rooms matching criteria")
+      @ApiResponse(responseCode = "200", description = "List of rooms matching criteria"),
+      @ApiResponse(responseCode = "404", description = "No rooms with the specified capacity found or hotel not found")
     })
     @GetMapping("/hotel/{hotelId}/capacity/{capacity}")
     public ResponseEntity<Object> getRoomsByHotelIdAndCapacity(@PathVariable int hotelId, @PathVariable int capacity) {
       try {
-        logger.debug("Received request to fetch rooms for hotelId: {} and capacity: {}", hotelId, capacity);
         List<Room> rooms = roomService.getRoomsByHotelIdAndCapacity(hotelId, capacity);
+        if (rooms.isEmpty()) {
+          logger.warn("No rooms with capacity {} found for hotelId: {}", capacity, hotelId);
+          return ResponseEntity.status(HttpStatus.NOT_FOUND).body("No rooms with the specified capacity found");
+        }
         return ResponseEntity.ok(rooms);
       } catch (IllegalArgumentException e) {
         logger.error("Error: {}", e.getMessage());

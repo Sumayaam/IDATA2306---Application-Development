@@ -20,7 +20,6 @@ public class WebsiteService {
    *
    * @param websiteRepository The repository for websites.
    */
-  @Autowired
   public WebsiteService(WebsiteRepository websiteRepository) {
     this.websiteRepository = websiteRepository;
   }

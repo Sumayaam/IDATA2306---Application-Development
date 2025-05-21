@@ -9,7 +9,6 @@ import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import java.util.List;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
@@ -35,13 +34,11 @@ public class HotelController {
 
   private final HotelService hotelService;
 
-    /**
-     * Constructor for HotelController.
-     *
-     * @param hotelService the hotel service to be used by this controller.
-     */
-
-  @Autowired
+  /**
+   * Constructor for HotelController.
+   *
+   * @param hotelService the hotel service to be used by this controller.
+   */
   public HotelController(HotelService hotelService) {
     this.hotelService = hotelService;
   }
@@ -88,10 +85,8 @@ public class HotelController {
    * @param visible {@code true} to show the hotel, {@code false} to hide it.
    * @return the updated hotel.
    */
-  @Operation(summary = "Admin: Update hotel visibility", description = "Allows admin to hide or undo "
-     +
-     "hide" +
-    " a hotel.")
+  @Operation(summary = "Admin: Update hotel visibility", description =
+    "Allows admin to hide or show a hotel.")
   @ApiResponses(value = {
     @ApiResponse(responseCode = "200", description = "Hotel visibility updated successfully"),
     @ApiResponse(responseCode = "404", description = "Hotel not found"),
@@ -142,14 +137,17 @@ public class HotelController {
   @Operation(summary = "Get hotels by name", description = "Returns a list of hotels whose name contains any of the given search terms.")
   @ApiResponses(value = {
     @ApiResponse(responseCode = "200", description = "Successfully fetched hotels"),
+    @ApiResponse(responseCode = "404", description = "No hotels found with the given names"),
     @ApiResponse(responseCode = "500", description = "Internal server error")
   })
   @GetMapping("/search/by-names")
   public ResponseEntity<List<Hotel>> getHotelsByNames(@RequestParam List<String> hotelNames) {
     List<Hotel> hotels = hotelService.getHotelsByNames(hotelNames);
+    if (hotels.isEmpty()) {
+      return new ResponseEntity<>(HttpStatus.NOT_FOUND);
+    }
     return new ResponseEntity<>(hotels, HttpStatus.OK);
   }
-
   /**
    * Get a hotel by ID.
    *
@@ -201,8 +199,6 @@ public class HotelController {
    * @param hotel the updated hotel information.
    * @return the updated hotel.
    */
-
-
   @Operation(summary = "Update an existing hotel", description = "Updates an existing hotel in the database.")
   @ApiResponses(value = {
     @ApiResponse(responseCode = "200", description = "Hotel successfully updated"),

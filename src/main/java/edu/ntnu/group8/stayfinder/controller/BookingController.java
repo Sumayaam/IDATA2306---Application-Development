@@ -37,7 +37,6 @@ public class BookingController {
    * @param bookingService service for managing bookings
    *
    */
-  @Autowired
   public BookingController(BookingService bookingService) {
     this.bookingService = bookingService;
   }

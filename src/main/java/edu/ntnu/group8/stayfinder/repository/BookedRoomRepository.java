@@ -3,10 +3,12 @@ package edu.ntnu.group8.stayfinder.repository;
 import edu.ntnu.group8.stayfinder.entity.BookedRoom;
 import java.util.List;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.stereotype.Repository;
 
 /**
  * Repository interface for managing booked rooms in the database.
  */
+@Repository
 public interface BookedRoomRepository extends JpaRepository<BookedRoom, Integer> {
   /**
    * Find booked rooms by user ID.
