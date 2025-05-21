@@ -126,9 +126,9 @@ and backend development.
 ## Sprint 4
 - Connect the database to the project
 - Integrate the database through repository classes
-- Create more custom currency for the database.
+- Create more custom currency for the database
 - Add data to database 
-- Begin Postman testing 
+- Begin writing Postman tests 
 
 ### Review
 We’ve completed the database connection, repository integration, custom currency creation, and added data.
@@ -145,17 +145,20 @@ with the backend as well.
 
 ## Sprint 5
 - Create more custom currency for the database.
-- Test out postman 
-- Fix all authentication and login processes.
+- Implement the logic for custom currency using an API
+- Make test while creating the custom currency
+- Start creating endpoints for the hotel search filtering
+
 
 ### Review 
-We  have completed all tasks as planned. Custom currency has been added to the database. All API
-endpoint are ready and currently being tested in Postman. The main focus is on strengthening authentication,
-including securing login and improving overall access control before final deployment.
+We  have completed most of the  tasks as planned. Custom currency has been added to the database. We were able
+to test most of the API endpoints relating to the custom currency. We also just started the implementation of 
+the logic for hotel search filtering, but this will be continued in the next sprint.
 
 ### Retrospective
-The sprint went well, and the team is satisfied with the work. All planned task were delivered on time,
-and collaboration within the group was effective throughout the sprint.
+The sprint went well, and the team is satisfied with the work. Even though we did get some issues with API for
+currency not working, we were able to find a solution and implement it. 
+The team is happy with the progress made in this sprint, and will continue to work on the hotel search filtering.
 
 ---
 
@@ -173,7 +176,17 @@ and collaboration within the group was effective throughout the sprint.
 - Deploy the project on the server
 - Create a presentation video explaining the project
 - Make general diagram of the database.
+- Complete the filtering logic for the search bar
+- change secret key for JWT
+- Remove unnecessary debug logs
 
+### Review
+All planned tasks for this sprint were successfully completed. We have thoroughly documented the codebase using JavaDoc
+and enhanced API visibility with comprehensive Swagger documentation. The project has been deployed on the server, and a presentation 
+video has been created to explain its functionality and features. With all sprint goals achieved, the project is now ready for delivery.
 
-
+### Retrospective
+This sprint went smoothly, and the team is satisfied with both the process and the outcomes. Task completion aligned well
+with our initial plan, and collaboration remained effective throughout. The team is pleased with the overall progress and 
+confident in the quality of the final deliverable.
 
