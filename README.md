@@ -173,13 +173,14 @@ If you have the backend set up, ensure:
 This project has been tested using Postman.
 
 ### 6.1 Importing the Postman Collection & Environment
-1. Importing the Postman collection:
+1. Make sure you have the Postman version with the "Scripts" tab containing "Pre-request" and "Post-response" rather than the "Tests" tab.
+2. Importing the Postman collection:
    - Open Postman and go to the "Collections" tab.
    - Click on "Import" and select the `StayFinder.postman_collection.json` file from the project directory.
-2. Importing the environment:
+3. Importing the environment:
    - Go to the "Environments" tab in Postman.
    - Click on "Import" and select the `StayFinder.postman_environment.json` file from the project directory.
-3. Set the environment:
+4. Set the environment:
     - In the top right corner of Postman, select the imported environment from the dropdown menu.
 
 ### 6.2 Running Tests
@@ -294,7 +295,7 @@ The current filtering logic in the `HotelRepository` is implemented using a sing
 complex `@Query`. While it functions correctly, the query is long, difficult
 to maintain, and not easily extensible. In the future, it would be beneficial
 to refactor this into smaller, reusable components—either by using the Criteria
-API, QueryDSL, or Spring Data Specifications. These approaches can help make the
+API, QueryDSL, Spring Data Specifications, or something similar. These approaches can help make the
 logic more modular, readable, and easier to modify as new filtering features are
 added.
 
@@ -307,4 +308,9 @@ with no results or testing the limits of the database (e.g., maximum number of
 hotels, maximum number of amenities). These tests would help ensure that the
 system is robust and can handle a variety of scenarios without errors.
 
-### 9.3 Proper
+### 9.3 Decouple "Recently Viewed Hotels" and "Popular Hotels"
+It would be ideal to decouple the "Recently Viewed Hotels" and "Popular Hotels" features,
+making them independent of each other. Currently, both features rely on the same
+`viewed_hotels` table, which can lead to confusion and potential data integrity issues.
+However, we figured that for a project of this size, it would be acceptable to keep them
+together, as they are both based on the same concept of hotel views.

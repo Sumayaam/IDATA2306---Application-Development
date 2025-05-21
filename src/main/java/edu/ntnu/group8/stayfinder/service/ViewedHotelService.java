@@ -18,15 +18,19 @@ import org.springframework.stereotype.*;
 @Service
 public class ViewedHotelService {
   private static final Logger logger = LoggerFactory.getLogger(ViewedHotelService.class);
-
-  @Autowired
   private ViewedHotelRepository viewedHotelRepository;
-
-  @Autowired
   private UserRepository userRepository;
-
-  @Autowired
   private HotelRepository hotelRepository;
+
+  /**
+   * Constructor for the ViewedHotelService.
+   */
+  public ViewedHotelService(ViewedHotelRepository viewedHotelRepository, UserRepository userRepository,
+      HotelRepository hotelRepository) {
+    this.viewedHotelRepository = viewedHotelRepository;
+    this.userRepository = userRepository;
+    this.hotelRepository = hotelRepository;
+  }
 
   /**
    * Tracks a hotel view by a user.

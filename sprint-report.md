@@ -51,12 +51,13 @@ filters and user interactions.
 ### Planning
 -	Get an overview of project requirements
 -	Create UseCase Diagram
--	Set up empty java-project using spring frame work
+-	Set up empty java-project using Spring Boot
 -	Design an initial database schema.
 
-
 ### Review
-We successfully created a use case diagram to outline system interactions. We also designed an initial database schema, ensuring the structure aligns with project needs. Additionally, we set up an empty Java project using the Spring framework, providing a solid foundation for development.
+We successfully created a use case diagram to outline system interactions. We also designed
+an initial database schema, ensuring the structure aligns with project needs. Additionally,
+we set up an empty Java project using the Spring framework, providing a solid foundation for development.
 
 ### Retrospective
 Overall, the sprint went smoothly, and most tasks were completed efficiently.
@@ -64,7 +65,10 @@ However, there were some initial uncertainties regarding the database schema,
 leading to multiple revisions as we refined our understanding of the project requirements.
 Through discussions and collaboration, we resolved these challenges and aligned on a final schema design.
 
+---
+
 ## Sprint 2
+
 ### Planning
 - Create entity classes for the project
 - Implement basic CRUD operations for the database
@@ -72,13 +76,21 @@ Through discussions and collaboration, we resolved these challenges and aligned 
 - Set up database connection and configuration (On sever and UI on Datagrip)
 
 ### Review
-We have created the entity classes, setting a solid foundation for our data structure. The libraries were chosen early, ensuring smooth development.
-Basic CRUD operations for the database are implemented and working well, with edge cases and validation issues resolved.
-We also set up basic REST API endpoints, following best practices for easy expansion and clear error handling.
+We have created the entity classes, setting a solid foundation for our data structure.
+The libraries were chosen early, ensuring smooth development.
+Basic CRUD operations for the database are implemented and working well, with edge cases and validation
+issues resolved.
+We also set up basic REST API endpoints, following best practices for easy expansion and clear error
+handling.
 
 ### Retrospective
-In terms of progress, we’ve made great strides. The groundwork for our database structure, CRUD functionality, and API endpoints is in place, and the system is functional with basic capabilities. The biggest successes so far have been the consistency of our design, the smooth implementation of core operations, and the clear structure of our API.
+In terms of progress, we’ve made great strides. The groundwork for our database structure,
+CRUD functionality, and API endpoints is in place, and the system is functional with basic capabilities.
+The biggest successes so far have been the consistency of our design, the smooth implementation of core
+operations, and the clear structure of our API.
 However, there are still challenges and areas for improvement.
+
+---
 
 ## Sprint 3
 - Connect the database to the project
@@ -86,34 +98,60 @@ However, there are still challenges and areas for improvement.
 - Decide on how hotel rooms will be defined as booked or available (e.g. when to show a room as booked) (implementation is backend, design-part is frontend)
 
 ### Review
-We partially worked on connecting the database to the project but didn’t fully implement it yet. The integration of the database through repository classes was also started but not completed during this sprint. Additionally, we didn’t fully finalize the logic for when a hotel room is shown as booked or available.
+We partially worked on connecting the database to the project but didn’t fully implement it yet.
+The integration of the database through repository classes was also started but not completed during
+this sprint. Additionally, we didn’t fully finalize the logic for when a hotel room is shown as booked
+or available.
 
 ### Retrospective
-We didn’t accomplish everything we had planned for Sprint 3. Our focus shifted more toward frontend development, so progress on backend tasks was slower than expected. In the next sprint, the group plans to allocate more time to backend work and ensure a more balanced effort between frontend and backend development.
+We didn’t accomplish everything we had planned for Sprint 3. Our focus shifted more toward
+frontend development, so progress on backend tasks was slower than expected. In the next sprint,
+the group plans to allocate more time to backend work and ensure a more balanced effort between frontend
+and backend development.
+
+---
 
 ## Sprint 4
 - Connect the database to the project
 - Integrate the database through repository classes
 - Create more custom currency for the database.
 - Add data to database 
-- Test out postman 
+- Begin Postman testing 
 
 ### Review
-We’ve completed the database connection, repository integration, custom currency creation, and added data. The only remaining tasks are testing with Postman and creating more custom currencies.
+We’ve completed the database connection, repository integration, custom currency creation, and added data.
+The only remaining tasks are testing with Postman and creating more custom currencies.
+
 ### Retrospective
-This sprint went well. We got most of the things done that we aimed for. We managed to get image display working, created a table in the database to track which hotels users have viewed, and added data to it. We also connected this to the frontend so viewed hotels are now displayed. Compared to last time, where we mostly focused on frontend, it feels like we’ve made good progress and are off to a solid start with the backend as well.
+This sprint went well. We got most of the things done that we aimed for. We managed to get image display
+working, created a table in the database to track which hotels users have viewed, and added data to it.
+We also connected this to the frontend so viewed hotels are now displayed. Compared to last time,
+where we mostly focused on frontend, it feels like we’ve made good progress and are off to a solid start
+with the backend as well.
+
+---
 
 ## Sprint 5
 - Create more custom currency for the database.
 - Test out postman 
 - Fix all authentication and login processes.
+
 ### Review 
-We  have completed all tasks as planned. Custom currency has been added to the database. All API endpoint are ready and currently being tested in Postman. The main focus is on strengthening authentication, including securing login and improving overall access control before final deployment.
+We  have completed all tasks as planned. Custom currency has been added to the database. All API
+endpoint are ready and currently being tested in Postman. The main focus is on strengthening authentication,
+including securing login and improving overall access control before final deployment.
+
 ### Retrospective
-The sprint went well, and the team is satisfied with the work. All planned task were delivered on time, and collaboration within the group was effective throughout the sprint.
+The sprint went well, and the team is satisfied with the work. All planned task were delivered on time,
+and collaboration within the group was effective throughout the sprint.
+
+---
+
 ## Sprint 6
--  Complete all Postman testing 
-- Clean up the code and create proper documentation
+- Complete all Postman testing 
+- Clean up the code
+- Add proper JavaDoc
+- Add proper Swagger Documentation.
 - Deploy the project 
 - Create a presentation video
 - Make general diagram of the database.
