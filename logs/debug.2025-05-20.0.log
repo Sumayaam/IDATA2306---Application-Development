@@ -1,0 +1,9 @@
+2025-05-16 14:15:05 DEBUG StayFinderApplicationTests - Running with Spring Boot v3.4.2, Spring v6.2.2
+2025-05-16 14:19:34 DEBUG StayFinderApplication - Running with Spring Boot v3.4.2, Spring v6.2.2
+2025-05-16 14:22:37 DEBUG StayFinderApplicationTests - Running with Spring Boot v3.4.2, Spring v6.2.2
+2025-05-16 14:22:58 DEBUG StayFinderApplication - Running with Spring Boot v3.4.2, Spring v6.2.2
+2025-05-16 14:23:05 DEBUG JwtRequestFilter - Filter 'jwtRequestFilter' configured for use
+2025-05-19 11:12:22 DEBUG StayFinderApplication - Running with Spring Boot v3.4.2, Spring v6.2.2
+2025-05-19 11:12:28 DEBUG JwtRequestFilter - Filter 'jwtRequestFilter' configured for use
+2025-05-20 21:30:23 DEBUG StayFinderApplication - Running with Spring Boot v3.4.2, Spring v6.2.2
+2025-05-20 21:30:30 DEBUG JwtRequestFilter - Filter 'jwtRequestFilter' configured for use

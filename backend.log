@@ -1,0 +1,582 @@
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.4.2)
+
+2025-05-21 16:39:50 INFO  StayFinderApplication - Starting StayFinderApplication v1.0.0 using Java 21.0.7 with PID 397637 (/home/local/idata2306-group8/idata2306-application-development/target/StayFinder-1.0.0.jar started by chrda in /home/local/idata2306-group8/idata2306-application-development)
+2025-05-21 16:39:50 INFO  StayFinderApplication - No active profile set, falling back to 1 default profile: "default"
+2025-05-21 16:39:52 INFO  RepositoryConfigurationDelegate - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2025-05-21 16:39:52 INFO  RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 108 ms. Found 12 JPA repository interfaces.
+2025-05-21 16:39:53 INFO  TomcatWebServer - Tomcat initialized with port 8080 (http)
+2025-05-21 16:39:53 INFO  StandardService - Starting service [Tomcat]
+2025-05-21 16:39:53 INFO  StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.34]
+2025-05-21 16:39:53 INFO  [/] - Initializing Spring embedded WebApplicationContext
+2025-05-21 16:39:53 INFO  ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 2866 ms
+2025-05-21 16:39:53 INFO  HikariDataSource - HikariPool-1 - Starting...
+2025-05-21 16:39:54 INFO  HikariPool - HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@3d033453
+2025-05-21 16:39:54 INFO  HikariDataSource - HikariPool-1 - Start completed.
+2025-05-21 16:39:54 INFO  Version - HHH000412: Hibernate ORM core version 6.6.5.Final
+2025-05-21 16:39:54 INFO  RegionFactoryInitiator - HHH000026: Second-level cache disabled
+2025-05-21 16:39:54 INFO  SpringPersistenceUnitInfo - No LoadTimeWeaver setup: ignoring JPA class transformer
+2025-05-21 16:39:55 WARN  deprecation - HHH90000025: MySQL8Dialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2025-05-21 16:39:55 WARN  deprecation - HHH90000026: MySQL8Dialect has been deprecated; use org.hibernate.dialect.MySQLDialect instead
+2025-05-21 16:39:55 INFO  pooling - HHH10001005: Database info:
+	Database JDBC URL [Connecting through datasource 'HikariDataSource (HikariPool-1)']
+	Database driver: undefined/unknown
+	Database version: 8.0
+	Autocommit mode: undefined/unknown
+	Isolation level: undefined/unknown
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2025-05-21 16:39:56 INFO  JtaPlatformInitiator - HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2025-05-21 16:39:56 INFO  LocalContainerEntityManagerFactoryBean - Initialized JPA EntityManagerFactory for persistence unit 'default'
+2025-05-21 16:39:57 WARN  InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer - Global AuthenticationManager configured with an AuthenticationProvider bean. UserDetailsService beans will not be used by Spring Security for automatically configuring username/password login. Consider removing the AuthenticationProvider bean. Alternatively, consider using the UserDetailsService in a manually instantiated DaoAuthenticationProvider. If the current configuration is intentional, to turn off this warning, increase the logging level of 'org.springframework.security.config.annotation.authentication.configuration.InitializeUserDetailsBeanManagerConfigurer' to ERROR
+2025-05-21 16:39:57 INFO  QueryEnhancerFactory - Hibernate is in classpath; If applicable, HQL parser will be used.
+2025-05-21 16:40:00 WARN  JpaBaseConfiguration$JpaWebConfiguration - spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2025-05-21 16:40:01 INFO  TomcatWebServer - Tomcat started on port 8080 (http) with context path '/'
+2025-05-21 16:40:01 INFO  StayFinderApplication - Started StayFinderApplication in 11.778 seconds (process running for 12.71)
+2025-05-21 16:40:12 INFO  [/] - Initializing Spring DispatcherServlet 'dispatcherServlet'
+2025-05-21 16:40:12 INFO  DispatcherServlet - Initializing Servlet 'dispatcherServlet'
+2025-05-21 16:40:12 INFO  DispatcherServlet - Completed initialization in 3 ms
+2025-05-21 16:40:12 INFO  ViewedHotelController - Fetching top 10 most viewed hotels
+2025-05-21 16:40:19 INFO  ViewedHotelController - Fetching top 10 most viewed hotels
+2025-05-21 16:40:30 INFO  ViewedHotelController - Fetching top 10 most viewed hotels
+2025-05-21 16:40:34 INFO  ViewedHotelController - Fetching top 10 most viewed hotels
+2025-05-21 16:41:12 INFO  ViewedHotelController - Fetching top 10 most viewed hotels
+2025-05-21 16:41:19 INFO  HotelService - Info log test
+2025-05-21 16:41:19 ERROR HotelService - Error log test
+2025-05-21 16:41:19 INFO  ViewedHotelController - Tracking hotel view: userId=null, hotelId=2
+2025-05-21 16:41:19 INFO  ViewedHotelService - Recording view for anonymous user, hotelId=2
+2025-05-21 16:41:22 INFO  ViewedHotelController - Fetching top 10 most viewed hotels
+2025-05-21 16:41:33 INFO  ViewedHotelController - Tracking hotel view: userId=19, hotelId=2
+2025-05-21 16:41:33 INFO  HotelService - Info log test
+2025-05-21 16:41:33 ERROR HotelService - Error log test
+2025-05-21 16:41:37 INFO  JwtRequestFilter -  Authentication set for user: admin@example.com
+2025-05-21 16:41:41 INFO  JwtRequestFilter -  Authentication set for user: admin@example.com
+2025-05-21 16:41:46 INFO  JwtRequestFilter -  Authentication set for user: admin@example.com
+2025-05-21 16:41:46 INFO  JwtRequestFilter -  Authentication set for user: admin@example.com
+2025-05-21 16:41:53 INFO  JwtRequestFilter -  Authentication set for user: admin@example.com
+2025-05-21 16:41:54 INFO  JwtRequestFilter -  Authentication set for user: admin@example.com
+2025-05-21 16:42:03 INFO  JwtRequestFilter -  Authentication set for user: admin@example.com
+2025-05-21 16:42:04 INFO  JwtRequestFilter -  Authentication set for user: admin@example.com
+2025-05-21 16:42:09 INFO  JwtRequestFilter -  Authentication set for user: admin@example.com
+2025-05-21 16:42:12 INFO  JwtRequestFilter -  Authentication set for user: admin@example.com
+2025-05-21 16:42:40 INFO  JwtRequestFilter -  Authentication set for user: admin@example.com
+2025-05-21 16:43:19 INFO  ViewedHotelController - Fetching top 10 most viewed hotels
+2025-05-21 16:43:28 INFO  JwtRequestFilter -  Authentication set for user: admin@example.com
+2025-05-21 16:43:30 INFO  JwtRequestFilter -  Authentication set for user: admin@example.com
+2025-05-21 16:43:47 INFO  JwtRequestFilter -  Authentication set for user: admin@example.com
+2025-05-21 16:43:49 INFO  JwtRequestFilter -  Authentication set for user: admin@example.com
+2025-05-21 16:44:44 INFO  JwtRequestFilter -  Authentication set for user: admin@example.com
+2025-05-21 16:44:47 INFO  ViewedHotelController - Fetching top 10 most viewed hotels
+2025-05-21 16:44:47 INFO  ViewedHotelController - Fetching 10 most recent views for userId=19
+2025-05-21 16:44:49 INFO  JwtRequestFilter -  Authentication set for user: admin@example.com
+2025-05-21 16:44:50 INFO  JwtRequestFilter -  Authentication set for user: admin@example.com
+2025-05-21 16:44:53 INFO  JwtRequestFilter -  Authentication set for user: admin@example.com
+2025-05-21 16:44:54 INFO  JwtRequestFilter -  Authentication set for user: admin@example.com
+2025-05-21 16:45:10 INFO  ViewedHotelController - Tracking hotel view: userId=19, hotelId=2
+2025-05-21 16:45:10 INFO  HotelService - Info log test
+2025-05-21 16:45:10 ERROR HotelService - Error log test
+2025-05-21 16:45:13 INFO  JwtRequestFilter -  Authentication set for user: admin@example.com
+2025-05-21 16:45:15 INFO  JwtRequestFilter -  Authentication set for user: admin@example.com
+2025-05-21 16:45:17 INFO  JwtRequestFilter -  Authentication set for user: admin@example.com
+2025-05-21 16:45:18 INFO  JwtRequestFilter -  Authentication set for user: admin@example.com
+2025-05-21 16:45:24 INFO  ViewedHotelController - Fetching top 10 most viewed hotels
+2025-05-21 16:45:45 INFO  ViewedHotelController - Fetching top 10 most viewed hotels
+2025-05-21 16:46:01 INFO  HotelService - Info log test
+2025-05-21 16:46:01 ERROR HotelService - Error log test
+2025-05-21 16:46:01 INFO  ViewedHotelController - Tracking hotel view: userId=null, hotelId=2
+2025-05-21 16:46:01 INFO  ViewedHotelService - Recording view for anonymous user, hotelId=2
+2025-05-21 16:46:37 INFO  HotelService - Info log test
+2025-05-21 16:46:37 ERROR HotelService - Error log test
+2025-05-21 16:46:37 INFO  ViewedHotelController - Tracking hotel view: userId=null, hotelId=2
+2025-05-21 16:46:37 INFO  ViewedHotelService - Recording view for anonymous user, hotelId=2
+2025-05-21 16:46:38 INFO  JwtRequestFilter -  Authentication set for user: admin@example.com
+2025-05-21 16:46:39 INFO  JwtRequestFilter -  Authentication set for user: admin@example.com
+2025-05-21 16:46:48 INFO  ViewedHotelController - Fetching top 10 most viewed hotels
+2025-05-21 16:46:49 INFO  ViewedHotelController - Fetching top 10 most viewed hotels
+2025-05-21 16:46:49 INFO  ViewedHotelController - Fetching 10 most recent views for userId=19
+2025-05-21 16:46:57 INFO  JwtRequestFilter -  Authentication set for user: admin@example.com
+2025-05-21 16:47:00 INFO  ViewedHotelController - Fetching top 10 most viewed hotels
+2025-05-21 16:47:00 INFO  ViewedHotelController - Fetching 10 most recent views for userId=19
+2025-05-21 16:48:00 INFO  ViewedHotelController - Fetching top 10 most viewed hotels
+2025-05-21 16:48:02 INFO  HotelService - Info log test
+2025-05-21 16:48:02 ERROR HotelService - Error log test
+2025-05-21 16:48:02 INFO  ViewedHotelController - Tracking hotel view: userId=null, hotelId=3
+2025-05-21 16:48:02 INFO  ViewedHotelService - Recording view for anonymous user, hotelId=3
+2025-05-21 16:49:46 INFO  ViewedHotelController - Fetching top 10 most viewed hotels
+2025-05-21 16:50:00 INFO  WebsiteController - Fetching all websites...
+2025-05-21 16:50:00 INFO  WebsiteController - Successfully retrieved 5 websites.
+2025-05-21 16:50:02 INFO  JwtRequestFilter -  Authentication set for user: admin@example.com
+2025-05-21 16:50:03 INFO  JwtRequestFilter -  Authentication set for user: admin@example.com
+2025-05-21 16:50:04 INFO  JwtRequestFilter -  Authentication set for user: admin@example.com
+2025-05-21 16:50:04 INFO  UserController - Admin user with ID 19 requested all users
+2025-05-21 16:54:22 INFO  HotelService - Info log test
+2025-05-21 16:54:22 ERROR HotelService - Error log test
+2025-05-21 16:54:22 INFO  ViewedHotelController - Tracking hotel view: userId=null, hotelId=2
+2025-05-21 16:54:22 INFO  ViewedHotelService - Recording view for anonymous user, hotelId=2
+2025-05-21 16:54:30 INFO  WebsiteController - Fetching all websites...
+2025-05-21 16:54:30 INFO  WebsiteController - Successfully retrieved 5 websites.
+2025-05-21 16:54:43 INFO  ViewedHotelController - Tracking hotel view: userId=null, hotelId=2
+2025-05-21 16:54:43 INFO  HotelService - Info log test
+2025-05-21 16:54:43 ERROR HotelService - Error log test
+2025-05-21 16:54:43 INFO  ViewedHotelService - Recording view for anonymous user, hotelId=2
+2025-05-21 16:54:47 INFO  ViewedHotelController - Fetching top 10 most viewed hotels
+2025-05-21 16:54:51 INFO  ViewedHotelController - Tracking hotel view: userId=null, hotelId=2
+2025-05-21 16:54:51 INFO  HotelService - Info log test
+2025-05-21 16:54:51 ERROR HotelService - Error log test
+2025-05-21 16:54:51 INFO  ViewedHotelService - Recording view for anonymous user, hotelId=2
+2025-05-21 16:54:52 INFO  HotelService - Info log test
+2025-05-21 16:54:52 ERROR HotelService - Error log test
+2025-05-21 16:54:52 INFO  ViewedHotelController - Tracking hotel view: userId=null, hotelId=2
+2025-05-21 16:54:52 INFO  ViewedHotelService - Recording view for anonymous user, hotelId=2
+2025-05-21 16:54:56 INFO  ViewedHotelController - Tracking hotel view: userId=null, hotelId=2
+2025-05-21 16:54:56 INFO  HotelService - Info log test
+2025-05-21 16:54:56 ERROR HotelService - Error log test
+2025-05-21 16:54:56 INFO  ViewedHotelService - Recording view for anonymous user, hotelId=2
+2025-05-21 16:54:58 INFO  ViewedHotelController - Tracking hotel view: userId=null, hotelId=2
+2025-05-21 16:54:58 INFO  HotelService - Info log test
+2025-05-21 16:54:58 ERROR HotelService - Error log test
+2025-05-21 16:54:58 INFO  ViewedHotelService - Recording view for anonymous user, hotelId=2
+2025-05-21 16:55:01 INFO  ViewedHotelController - Fetching top 10 most viewed hotels
+2025-05-21 16:55:13 INFO  HotelService - Info log test
+2025-05-21 16:55:13 ERROR HotelService - Error log test
+2025-05-21 16:55:13 INFO  ViewedHotelController - Tracking hotel view: userId=null, hotelId=2
+2025-05-21 16:55:13 INFO  ViewedHotelService - Recording view for anonymous user, hotelId=2
+2025-05-21 16:55:14 INFO  ViewedHotelController - Fetching top 10 most viewed hotels
+2025-05-21 16:55:28 INFO  HotelService - Info log test
+2025-05-21 16:55:28 ERROR HotelService - Error log test
+2025-05-21 16:55:28 INFO  ViewedHotelController - Tracking hotel view: userId=null, hotelId=2
+2025-05-21 16:55:28 INFO  ViewedHotelService - Recording view for anonymous user, hotelId=2
+2025-05-21 16:55:36 INFO  ViewedHotelController - Fetching top 10 most viewed hotels
+2025-05-21 16:55:41 INFO  ViewedHotelController - Fetching top 10 most viewed hotels
+2025-05-21 16:55:43 INFO  HotelService - Info log test
+2025-05-21 16:55:43 ERROR HotelService - Error log test
+2025-05-21 16:55:43 INFO  ViewedHotelController - Tracking hotel view: userId=null, hotelId=2
+2025-05-21 16:55:43 INFO  ViewedHotelService - Recording view for anonymous user, hotelId=2
+2025-05-21 16:55:48 INFO  ViewedHotelController - Fetching top 10 most viewed hotels
+2025-05-21 16:56:23 INFO  WebsiteController - Fetching all websites...
+2025-05-21 16:56:23 INFO  WebsiteController - Successfully retrieved 5 websites.
+2025-05-21 16:56:24 INFO  ViewedHotelController - Fetching top 10 most viewed hotels
+2025-05-21 16:56:34 INFO  ViewedHotelController - Fetching top 10 most viewed hotels
+2025-05-21 16:58:31 INFO  ViewedHotelController - Fetching top 10 most viewed hotels
+2025-05-21 16:58:31 INFO  ViewedHotelController - Fetching 10 most recent views for userId=19
+2025-05-21 16:59:21 INFO  ViewedHotelController - Fetching top 10 most viewed hotels
+2025-05-21 16:59:41 INFO  ViewedHotelController - Fetching top 10 most viewed hotels
+2025-05-21 16:59:49 INFO  ViewedHotelController - Fetching top 10 most viewed hotels
+2025-05-21 16:59:49 INFO  ViewedHotelController - Fetching top 10 most viewed hotels
+2025-05-21 16:59:56 INFO  ViewedHotelController - Fetching top 10 most viewed hotels
+2025-05-21 17:00:41 INFO  ViewedHotelController - Fetching top 10 most viewed hotels
+2025-05-21 17:01:05 INFO  ViewedHotelController - Fetching top 10 most viewed hotels
+2025-05-21 17:01:06 INFO  ViewedHotelController - Fetching top 10 most viewed hotels
+2025-05-21 17:01:43 INFO  UserService - User successfully saved: Cici.john@example.com
+2025-05-21 17:01:43 INFO  AuthenticationController - User successfully registered: Cici.john@example.com
+2025-05-21 17:01:44 INFO  JwtRequestFilter -  Authentication set for user: admin@example.com
+2025-05-21 17:01:44 INFO  HotelService - Adding hotel 'Test Hotel'
+2025-05-21 17:01:44 INFO  JwtRequestFilter -  Authentication set for user: Cici.john@example.com
+2025-05-21 17:01:44 INFO  JwtRequestFilter -  Authentication set for user: admin@example.com
+2025-05-21 17:01:44 INFO  HotelService - Updating visibility of hotel ID 79 to false
+2025-05-21 17:01:44 INFO  JwtRequestFilter -  Authentication set for user: Cici.john@example.com
+2025-05-21 17:01:45 INFO  JwtRequestFilter -  Authentication set for user: admin@example.com
+2025-05-21 17:01:45 INFO  HotelService - Updating visibility of hotel ID 79 to true
+2025-05-21 17:01:45 INFO  JwtRequestFilter -  Authentication set for user: admin@example.com
+2025-05-21 17:01:45 INFO  AmenityController - Adding new amenity: TEST
+2025-05-21 17:01:45 INFO  AmenityService - Attempting to save amenity: edu.ntnu.group8.stayfinder.entity.Amenity@2f80849e
+2025-05-21 17:01:45 INFO  AmenityController - Amenity created with ID: 79
+2025-05-21 17:01:45 INFO  JwtRequestFilter -  Authentication set for user: admin@example.com
+2025-05-21 17:01:45 INFO  AmenityController - Updating amenity with ID: 79
+2025-05-21 17:01:45 INFO  AmenityController - Successfully updated amenity with ID: 79
+2025-05-21 17:01:45 INFO  AmenityController - Fetching amenity with ID: 79
+2025-05-21 17:01:46 INFO  HotelService - Info log test
+2025-05-21 17:01:46 ERROR HotelService - Error log test
+2025-05-21 17:01:46 INFO  JwtRequestFilter -  Authentication set for user: admin@example.com
+2025-05-21 17:01:46 INFO  AmenityController - Deleting amenity with ID: 79
+2025-05-21 17:01:46 INFO  AmenityController - Successfully deleted amenity with ID: 79
+2025-05-21 17:01:46 INFO  JwtRequestFilter -  Authentication set for user: Cici.john@example.com
+2025-05-21 17:01:47 INFO  JwtRequestFilter -  Authentication set for user: Cici.john@example.com
+2025-05-21 17:01:47 INFO  JwtRequestFilter -  Authentication set for user: Cici.john@example.com
+2025-05-21 17:01:47 WARN  BookingController - Unauthorized access attempt by user 45 to access bookings of user 1
+2025-05-21 17:01:47 INFO  JwtRequestFilter -  Authentication set for user: Cici.john@example.com
+2025-05-21 17:01:47 INFO  JwtRequestFilter -  Authentication set for user: Cici.john@example.com
+2025-05-21 17:01:47 INFO  JwtRequestFilter -  Authentication set for user: Cici.john@example.com
+2025-05-21 17:01:48 INFO  JwtRequestFilter -  Authentication set for user: Cici.john@example.com
+2025-05-21 17:01:48 INFO  JwtRequestFilter -  Authentication set for user: Cici.john@example.com
+2025-05-21 17:01:48 INFO  JwtRequestFilter -  Authentication set for user: Cici.john@example.com
+2025-05-21 17:01:48 INFO  JwtRequestFilter -  Authentication set for user: Cici.john@example.com
+2025-05-21 17:01:48 INFO  JwtRequestFilter -  Authentication set for user: Cici.john@example.com
+2025-05-21 17:01:48 INFO  JwtRequestFilter -  Authentication set for user: admin@example.com
+2025-05-21 17:01:48 INFO  RoomService - Adding room to hotel ID: 79
+2025-05-21 17:01:48 INFO  RoomController - Room with number 432 added to hotel ID 79
+2025-05-21 17:01:48 INFO  JwtRequestFilter -  Authentication set for user: admin@example.com
+2025-05-21 17:01:49 WARN  RoomController - Room with number 432 already exists in hotel 79
+2025-05-21 17:01:49 INFO  JwtRequestFilter -  Authentication set for user: admin@example.com
+2025-05-21 17:01:49 WARN  RoomController - Hotel with ID -1 not found
+2025-05-21 17:01:49 INFO  JwtRequestFilter -  Authentication set for user: admin@example.com
+2025-05-21 17:01:49 INFO  RoomService - Deleted room with ID: 108
+2025-05-21 17:01:50 INFO  JwtRequestFilter -  Authentication set for user: admin@example.com
+2025-05-21 17:01:50 ERROR RoomController - Error deleting room: Room not found with ID: 108
+2025-05-21 17:01:50 INFO  JwtRequestFilter -  Authentication set for user: Cici.john@example.com
+2025-05-21 17:01:50 INFO  ViewedHotelController - Tracking hotel view: userId=45, hotelId=79
+2025-05-21 17:01:50 INFO  ViewedHotelController - Tracking hotel view: userId=null, hotelId=79
+2025-05-21 17:01:50 INFO  ViewedHotelService - Recording view for anonymous user, hotelId=79
+2025-05-21 17:01:50 INFO  JwtRequestFilter -  Authentication set for user: Cici.john@example.com
+2025-05-21 17:01:50 INFO  ViewedHotelController - Fetching 10 most recent views for userId=45
+2025-05-21 17:01:50 INFO  ViewedHotelController - Fetching top 10 most viewed hotels
+2025-05-21 17:01:50 INFO  JwtRequestFilter -  Authentication set for user: admin@example.com
+2025-05-21 17:01:50 INFO  HotelService - Deleting hotel with ID 79
+2025-05-21 17:01:50 INFO  JwtRequestFilter -  Authentication set for user: Cici.john@example.com
+2025-05-21 17:01:50 INFO  UserService - User successfully deleted: Cici.john@example.com
+2025-05-21 17:01:50 INFO  UserController - User with ID 45 deleted successfully by user 45
+2025-05-21 17:05:29 INFO  ViewedHotelController - Fetching top 10 most viewed hotels
+2025-05-21 17:10:15 INFO  ViewedHotelController - Fetching top 10 most viewed hotels
+2025-05-21 17:10:21 INFO  ViewedHotelController - Fetching top 10 most viewed hotels
+2025-05-21 17:10:52 INFO  ViewedHotelController - Tracking hotel view: userId=null, hotelId=13
+2025-05-21 17:10:52 INFO  HotelService - Info log test
+2025-05-21 17:10:52 ERROR HotelService - Error log test
+2025-05-21 17:10:52 INFO  ViewedHotelService - Recording view for anonymous user, hotelId=13
+2025-05-21 17:11:19 INFO  ViewedHotelController - Fetching top 10 most viewed hotels
+2025-05-21 17:11:31 INFO  ViewedHotelController - Fetching top 10 most viewed hotels
+2025-05-21 17:12:03 INFO  ViewedHotelController - Fetching top 10 most viewed hotels
+2025-05-21 17:12:52 INFO  ViewedHotelController - Fetching top 10 most viewed hotels
+2025-05-21 17:13:25 INFO  ViewedHotelController - Fetching top 10 most viewed hotels
+2025-05-21 17:13:43 INFO  ViewedHotelController - Fetching top 10 most viewed hotels
+2025-05-21 17:13:46 INFO  ViewedHotelController - Fetching top 10 most viewed hotels
+2025-05-21 17:13:55 INFO  ViewedHotelController - Fetching top 10 most viewed hotels
+2025-05-21 17:14:38 INFO  ViewedHotelController - Fetching top 10 most viewed hotels
+2025-05-21 17:14:52 INFO  ViewedHotelController - Fetching top 10 most viewed hotels
+2025-05-21 17:19:16 INFO  ViewedHotelController - Fetching top 10 most viewed hotels
+2025-05-21 17:19:30 INFO  ViewedHotelController - Fetching top 10 most viewed hotels
+2025-05-21 17:19:30 INFO  ViewedHotelController - Fetching 10 most recent views for userId=19
+2025-05-21 17:19:33 INFO  JwtRequestFilter -  Authentication set for user: admin@example.com
+2025-05-21 17:19:33 INFO  UserController - Admin user with ID 19 requested all users
+2025-05-21 17:23:21 INFO  ViewedHotelController - Fetching top 10 most viewed hotels
+2025-05-21 17:24:06 INFO  ViewedHotelController - Fetching top 10 most viewed hotels
+2025-05-21 17:24:23 INFO  ViewedHotelController - Fetching top 10 most viewed hotels
+2025-05-21 17:24:56 INFO  ViewedHotelController - Fetching top 10 most viewed hotels
+2025-05-21 17:33:42 INFO  HotelService - Info log test
+2025-05-21 17:33:42 ERROR HotelService - Error log test
+2025-05-21 17:33:42 INFO  ViewedHotelController - Tracking hotel view: userId=null, hotelId=4
+2025-05-21 17:33:42 INFO  ViewedHotelService - Recording view for anonymous user, hotelId=4
+2025-05-21 17:33:43 INFO  ViewedHotelController - Tracking hotel view: userId=null, hotelId=4
+2025-05-21 17:33:43 INFO  HotelService - Info log test
+2025-05-21 17:33:43 ERROR HotelService - Error log test
+2025-05-21 17:33:43 INFO  ViewedHotelService - Recording view for anonymous user, hotelId=4
+2025-05-21 17:33:44 INFO  ViewedHotelController - Fetching top 10 most viewed hotels
+2025-05-21 17:34:29 INFO  ViewedHotelController - Fetching top 10 most viewed hotels
+2025-05-21 17:34:53 INFO  ViewedHotelController - Fetching top 10 most viewed hotels
+2025-05-21 17:34:59 INFO  ViewedHotelController - Fetching top 10 most viewed hotels
+2025-05-21 17:34:59 INFO  ViewedHotelController - Fetching 10 most recent views for userId=19
+2025-05-21 17:35:29 INFO  ViewedHotelController - Fetching top 10 most viewed hotels
+2025-05-21 17:35:46 INFO  ViewedHotelController - Fetching top 10 most viewed hotels
+2025-05-21 17:35:48 INFO  ViewedHotelController - Fetching top 10 most viewed hotels
+2025-05-21 17:36:05 INFO  ViewedHotelController - Fetching top 10 most viewed hotels
+2025-05-21 17:36:13 INFO  ViewedHotelController - Fetching top 10 most viewed hotels
+2025-05-21 17:36:27 INFO  ViewedHotelController - Fetching top 10 most viewed hotels
+2025-05-21 17:36:31 INFO  ViewedHotelController - Fetching top 10 most viewed hotels
+2025-05-21 17:36:42 INFO  ViewedHotelController - Fetching top 10 most viewed hotels
+2025-05-21 17:36:44 INFO  HotelService - Info log test
+2025-05-21 17:36:44 ERROR HotelService - Error log test
+2025-05-21 17:36:44 INFO  ViewedHotelController - Tracking hotel view: userId=null, hotelId=3
+2025-05-21 17:36:44 INFO  ViewedHotelService - Recording view for anonymous user, hotelId=3
+2025-05-21 17:36:48 INFO  ViewedHotelController - Fetching top 10 most viewed hotels
+2025-05-21 17:36:55 INFO  WebsiteController - Fetching all websites...
+2025-05-21 17:36:55 INFO  WebsiteController - Successfully retrieved 5 websites.
+2025-05-21 17:36:57 INFO  ViewedHotelController - Fetching top 10 most viewed hotels
+2025-05-21 17:36:58 INFO  ViewedHotelController - Tracking hotel view: userId=null, hotelId=3
+2025-05-21 17:36:58 INFO  HotelService - Info log test
+2025-05-21 17:36:58 ERROR HotelService - Error log test
+2025-05-21 17:36:58 INFO  ViewedHotelService - Recording view for anonymous user, hotelId=3
+2025-05-21 17:36:59 INFO  ViewedHotelController - Fetching top 10 most viewed hotels
+2025-05-21 17:37:11 INFO  ViewedHotelController - Fetching top 10 most viewed hotels
+2025-05-21 17:37:16 INFO  WebsiteController - Fetching all websites...
+2025-05-21 17:37:16 INFO  WebsiteController - Successfully retrieved 5 websites.
+2025-05-21 17:37:17 INFO  WebsiteController - Fetching all websites...
+2025-05-21 17:37:17 INFO  WebsiteController - Successfully retrieved 5 websites.
+2025-05-21 17:37:31 INFO  ViewedHotelController - Fetching top 10 most viewed hotels
+2025-05-21 17:37:36 INFO  ViewedHotelController - Fetching top 10 most viewed hotels
+2025-05-21 17:40:41 INFO  ViewedHotelController - Fetching top 10 most viewed hotels
+2025-05-21 17:41:03 INFO  ViewedHotelController - Fetching top 10 most viewed hotels
+2025-05-21 17:42:53 INFO  HotelService - Info log test
+2025-05-21 17:42:53 ERROR HotelService - Error log test
+2025-05-21 17:42:53 INFO  ViewedHotelController - Tracking hotel view: userId=null, hotelId=4
+2025-05-21 17:42:53 INFO  ViewedHotelService - Recording view for anonymous user, hotelId=4
+2025-05-21 17:43:38 INFO  ViewedHotelController - Fetching top 10 most viewed hotels
+2025-05-21 17:46:57 INFO  ViewedHotelController - Tracking hotel view: userId=null, hotelId=4
+2025-05-21 17:46:57 INFO  ViewedHotelService - Recording view for anonymous user, hotelId=4
+2025-05-21 17:46:57 INFO  HotelService - Info log test
+2025-05-21 17:46:57 ERROR HotelService - Error log test
+2025-05-21 17:47:07 INFO  ViewedHotelController - Fetching top 10 most viewed hotels
+2025-05-21 17:47:36 INFO  ViewedHotelController - Fetching top 10 most viewed hotels
+2025-05-21 17:47:58 INFO  ViewedHotelController - Fetching top 10 most viewed hotels
+2025-05-21 17:48:00 INFO  ViewedHotelController - Fetching top 10 most viewed hotels
+2025-05-21 17:48:09 INFO  ViewedHotelController - Fetching top 10 most viewed hotels
+2025-05-21 17:48:20 INFO  ViewedHotelController - Fetching top 10 most viewed hotels
+2025-05-21 17:48:22 INFO  ViewedHotelController - Fetching top 10 most viewed hotels
+2025-05-21 17:48:22 INFO  ViewedHotelController - Fetching top 10 most viewed hotels
+2025-05-21 17:48:23 INFO  WebsiteController - Fetching all websites...
+2025-05-21 17:48:23 INFO  WebsiteController - Successfully retrieved 5 websites.
+2025-05-21 17:48:33 INFO  ViewedHotelController - Fetching top 10 most viewed hotels
+2025-05-21 17:49:20 INFO  ViewedHotelController - Fetching top 10 most viewed hotels
+2025-05-21 17:50:28 INFO  ViewedHotelController - Tracking hotel view: userId=null, hotelId=2
+2025-05-21 17:50:28 INFO  HotelService - Info log test
+2025-05-21 17:50:28 ERROR HotelService - Error log test
+2025-05-21 17:50:28 INFO  ViewedHotelService - Recording view for anonymous user, hotelId=2
+2025-05-21 17:52:36 INFO  ViewedHotelController - Fetching top 10 most viewed hotels
+2025-05-21 17:53:29 INFO  ViewedHotelController - Fetching top 10 most viewed hotels
+2025-05-21 17:53:35 INFO  ViewedHotelController - Fetching top 10 most viewed hotels
+2025-05-21 17:53:54 INFO  ViewedHotelController - Fetching top 10 most viewed hotels
+2025-05-21 17:54:15 INFO  ViewedHotelController - Fetching top 10 most viewed hotels
+2025-05-21 17:54:15 INFO  ViewedHotelController - Fetching top 10 most viewed hotels
+2025-05-21 17:54:17 INFO  ViewedHotelController - Fetching top 10 most viewed hotels
+2025-05-21 17:55:09 INFO  ViewedHotelController - Fetching top 10 most viewed hotels
+2025-05-21 17:55:19 INFO  ViewedHotelController - Fetching top 10 most viewed hotels
+2025-05-21 17:55:27 INFO  ViewedHotelController - Fetching top 10 most viewed hotels
+2025-05-21 17:55:30 INFO  WebsiteController - Fetching all websites...
+2025-05-21 17:55:30 INFO  WebsiteController - Successfully retrieved 5 websites.
+2025-05-21 17:55:32 INFO  ViewedHotelController - Fetching top 10 most viewed hotels
+2025-05-21 17:56:31 INFO  ViewedHotelController - Fetching top 10 most viewed hotels
+2025-05-21 17:56:47 INFO  ViewedHotelController - Fetching top 10 most viewed hotels
+2025-05-21 17:59:20 INFO  ViewedHotelController - Fetching top 10 most viewed hotels
+2025-05-21 17:59:32 INFO  ViewedHotelController - Fetching top 10 most viewed hotels
+2025-05-21 17:59:35 INFO  HotelService - Info log test
+2025-05-21 17:59:35 ERROR HotelService - Error log test
+2025-05-21 17:59:35 INFO  ViewedHotelController - Tracking hotel view: userId=null, hotelId=4
+2025-05-21 17:59:35 INFO  ViewedHotelService - Recording view for anonymous user, hotelId=4
+2025-05-21 17:59:42 INFO  ViewedHotelController - Fetching top 10 most viewed hotels
+2025-05-21 18:00:24 INFO  ViewedHotelController - Fetching top 10 most viewed hotels
+2025-05-21 18:00:26 INFO  ViewedHotelController - Fetching top 10 most viewed hotels
+2025-05-21 18:00:35 INFO  ViewedHotelController - Fetching top 10 most viewed hotels
+2025-05-21 18:00:47 INFO  ViewedHotelController - Fetching top 10 most viewed hotels
+2025-05-21 18:00:48 INFO  ViewedHotelController - Fetching top 10 most viewed hotels
+2025-05-21 18:00:52 INFO  ViewedHotelController - Fetching top 10 most viewed hotels
+2025-05-21 18:01:14 INFO  ViewedHotelController - Fetching top 10 most viewed hotels
+2025-05-21 18:01:57 INFO  ViewedHotelController - Fetching top 10 most viewed hotels
+2025-05-21 18:04:18 INFO  ViewedHotelController - Fetching top 10 most viewed hotels
+2025-05-21 18:05:14 INFO  ViewedHotelController - Fetching top 10 most viewed hotels
+2025-05-21 18:05:15 INFO  ViewedHotelController - Fetching top 10 most viewed hotels
+2025-05-21 18:05:25 INFO  ViewedHotelController - Fetching top 10 most viewed hotels
+2025-05-21 18:05:27 INFO  ViewedHotelController - Fetching top 10 most viewed hotels
+2025-05-21 18:06:03 INFO  ViewedHotelController - Fetching top 10 most viewed hotels
+2025-05-21 18:06:04 INFO  ViewedHotelController - Fetching top 10 most viewed hotels
+2025-05-21 18:06:46 INFO  ViewedHotelController - Fetching top 10 most viewed hotels
+2025-05-21 18:07:53 INFO  ViewedHotelController - Fetching top 10 most viewed hotels
+2025-05-21 18:08:34 INFO  ViewedHotelController - Fetching top 10 most viewed hotels
+2025-05-21 18:11:53 INFO  ViewedHotelController - Fetching top 10 most viewed hotels
+2025-05-21 18:11:58 INFO  ViewedHotelController - Fetching top 10 most viewed hotels
+2025-05-21 18:11:59 INFO  ViewedHotelController - Fetching top 10 most viewed hotels
+2025-05-21 18:12:17 INFO  ViewedHotelController - Fetching top 10 most viewed hotels
+2025-05-21 18:13:49 INFO  ViewedHotelController - Fetching top 10 most viewed hotels
+2025-05-21 18:15:16 INFO  ViewedHotelController - Fetching top 10 most viewed hotels
+2025-05-21 18:15:20 INFO  ViewedHotelController - Fetching top 10 most viewed hotels
+2025-05-21 18:16:12 INFO  ViewedHotelController - Fetching top 10 most viewed hotels
+2025-05-21 18:16:42 INFO  ViewedHotelController - Fetching top 10 most viewed hotels
+2025-05-21 18:16:48 INFO  ViewedHotelController - Fetching top 10 most viewed hotels
+2025-05-21 18:17:43 INFO  HotelService - Info log test
+2025-05-21 18:17:43 ERROR HotelService - Error log test
+2025-05-21 18:17:43 INFO  ViewedHotelController - Tracking hotel view: userId=null, hotelId=2
+2025-05-21 18:17:43 INFO  ViewedHotelService - Recording view for anonymous user, hotelId=2
+2025-05-21 18:17:49 INFO  ViewedHotelController - Tracking hotel view: userId=null, hotelId=2
+2025-05-21 18:17:49 INFO  ViewedHotelService - Recording view for anonymous user, hotelId=2
+2025-05-21 18:17:49 INFO  HotelService - Info log test
+2025-05-21 18:17:49 ERROR HotelService - Error log test
+2025-05-21 18:17:57 INFO  ViewedHotelController - Tracking hotel view: userId=null, hotelId=2
+2025-05-21 18:17:57 INFO  HotelService - Info log test
+2025-05-21 18:17:57 ERROR HotelService - Error log test
+2025-05-21 18:17:57 INFO  ViewedHotelService - Recording view for anonymous user, hotelId=2
+2025-05-21 18:18:00 INFO  ViewedHotelController - Fetching top 10 most viewed hotels
+2025-05-21 18:18:01 INFO  HotelService - Info log test
+2025-05-21 18:18:01 ERROR HotelService - Error log test
+2025-05-21 18:18:01 INFO  ViewedHotelController - Tracking hotel view: userId=null, hotelId=2
+2025-05-21 18:18:01 INFO  ViewedHotelService - Recording view for anonymous user, hotelId=2
+2025-05-21 18:21:37 INFO  ViewedHotelController - Fetching top 10 most viewed hotels
+2025-05-21 18:22:07 INFO  ViewedHotelController - Fetching top 10 most viewed hotels
+2025-05-21 18:22:07 INFO  ViewedHotelController - Fetching 10 most recent views for userId=44
+2025-05-21 18:22:14 INFO  ViewedHotelController - Tracking hotel view: userId=44, hotelId=2
+2025-05-21 18:22:14 INFO  HotelService - Info log test
+2025-05-21 18:22:14 ERROR HotelService - Error log test
+2025-05-21 18:22:17 INFO  ViewedHotelController - Fetching 10 most recent views for userId=44
+2025-05-21 18:22:17 INFO  ViewedHotelController - Fetching top 10 most viewed hotels
+2025-05-21 18:22:22 INFO  JwtRequestFilter -  Authentication set for user: Chuck@example.com
+2025-05-21 18:22:27 INFO  JwtRequestFilter -  Authentication set for user: Chuck@example.com
+2025-05-21 18:22:27 INFO  JwtRequestFilter -  Authentication set for user: Chuck@example.com
+2025-05-21 18:22:33 INFO  JwtRequestFilter -  Authentication set for user: Chuck@example.com
+2025-05-21 18:22:46 INFO  ViewedHotelController - Fetching top 10 most viewed hotels
+2025-05-21 18:22:46 INFO  JwtRequestFilter -  Authentication set for user: Chuck@example.com
+2025-05-21 18:22:49 INFO  JwtRequestFilter -  Authentication set for user: Chuck@example.com
+2025-05-21 18:22:49 INFO  JwtRequestFilter -  Authentication set for user: Chuck@example.com
+2025-05-21 18:23:00 INFO  ViewedHotelController - Fetching top 10 most viewed hotels
+2025-05-21 18:23:36 INFO  ViewedHotelController - Fetching top 10 most viewed hotels
+2025-05-21 18:23:37 INFO  ViewedHotelController - Fetching top 10 most viewed hotels
+2025-05-21 18:23:40 INFO  ViewedHotelController - Fetching top 10 most viewed hotels
+2025-05-21 18:23:46 INFO  ViewedHotelController - Fetching top 10 most viewed hotels
+2025-05-21 18:23:49 INFO  ViewedHotelController - Fetching top 10 most viewed hotels
+2025-05-21 18:23:51 INFO  ViewedHotelController - Fetching top 10 most viewed hotels
+2025-05-21 18:23:53 INFO  ViewedHotelController - Fetching top 10 most viewed hotels
+2025-05-21 18:24:07 INFO  ViewedHotelController - Fetching top 10 most viewed hotels
+2025-05-21 18:24:12 INFO  JwtRequestFilter -  Authentication set for user: Chuck@example.com
+2025-05-21 18:24:15 INFO  JwtRequestFilter -  Authentication set for user: Chuck@example.com
+2025-05-21 18:24:15 INFO  JwtRequestFilter -  Authentication set for user: Chuck@example.com
+2025-05-21 18:24:17 INFO  ViewedHotelController - Fetching top 10 most viewed hotels
+2025-05-21 18:24:27 ERROR [dispatcherServlet] - Servlet.service() for servlet [dispatcherServlet] in context with path [] threw exception [Request processing failed: java.lang.NullPointerException: Cannot invoke "edu.ntnu.group8.stayfinder.security.AccessUserDetails.getUserId()" because "userDetails" is null] with root cause
+java.lang.NullPointerException: Cannot invoke "edu.ntnu.group8.stayfinder.security.AccessUserDetails.getUserId()" because "userDetails" is null
+	at edu.ntnu.group8.stayfinder.controller.FolderFavoriteController.getFoldersForUser(FolderFavoriteController.java:106)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.springframework.web.method.support.InvocableHandlerMethod.doInvoke(InvocableHandlerMethod.java:257)
+	at org.springframework.web.method.support.InvocableHandlerMethod.invokeForRequest(InvocableHandlerMethod.java:190)
+	at org.springframework.web.servlet.mvc.method.annotation.ServletInvocableHandlerMethod.invokeAndHandle(ServletInvocableHandlerMethod.java:118)
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.invokeHandlerMethod(RequestMappingHandlerAdapter.java:986)
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.handleInternal(RequestMappingHandlerAdapter.java:891)
+	at org.springframework.web.servlet.mvc.method.AbstractHandlerMethodAdapter.handle(AbstractHandlerMethodAdapter.java:87)
+	at org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:1088)
+	at org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:978)
+	at org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1014)
+	at org.springframework.web.servlet.FrameworkServlet.doGet(FrameworkServlet.java:903)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:564)
+	at org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:885)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:658)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:195)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:51)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:110)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:108)
+	at org.springframework.security.web.FilterChainProxy.lambda$doFilterInternal$3(FilterChainProxy.java:231)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:365)
+	at org.springframework.security.web.access.intercept.AuthorizationFilter.doFilter(AuthorizationFilter.java:101)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.security.web.access.ExceptionTranslationFilter.doFilter(ExceptionTranslationFilter.java:126)
+	at org.springframework.security.web.access.ExceptionTranslationFilter.doFilter(ExceptionTranslationFilter.java:120)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.security.web.session.SessionManagementFilter.doFilter(SessionManagementFilter.java:131)
+	at org.springframework.security.web.session.SessionManagementFilter.doFilter(SessionManagementFilter.java:85)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.security.web.authentication.AnonymousAuthenticationFilter.doFilter(AnonymousAuthenticationFilter.java:100)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter.doFilter(SecurityContextHolderAwareRequestFilter.java:179)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.security.web.savedrequest.RequestCacheAwareFilter.doFilter(RequestCacheAwareFilter.java:63)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at edu.ntnu.group8.stayfinder.security.JwtRequestFilter.doFilterInternal(JwtRequestFilter.java:94)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.security.web.authentication.logout.LogoutFilter.doFilter(LogoutFilter.java:107)
+	at org.springframework.security.web.authentication.logout.LogoutFilter.doFilter(LogoutFilter.java:93)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.web.filter.CorsFilter.doFilterInternal(CorsFilter.java:91)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.security.web.header.HeaderWriterFilter.doHeadersAfter(HeaderWriterFilter.java:90)
+	at org.springframework.security.web.header.HeaderWriterFilter.doFilterInternal(HeaderWriterFilter.java:75)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.security.web.context.SecurityContextHolderFilter.doFilter(SecurityContextHolderFilter.java:82)
+	at org.springframework.security.web.context.SecurityContextHolderFilter.doFilter(SecurityContextHolderFilter.java:69)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter.doFilterInternal(WebAsyncManagerIntegrationFilter.java:62)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.security.web.session.DisableEncodeUrlFilter.doFilterInternal(DisableEncodeUrlFilter.java:42)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.security.web.FilterChainProxy.doFilterInternal(FilterChainProxy.java:233)
+	at org.springframework.security.web.FilterChainProxy.doFilter(FilterChainProxy.java:191)
+	at org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:113)
+	at org.springframework.web.servlet.handler.HandlerMappingIntrospector.lambda$createCacheFilter$3(HandlerMappingIntrospector.java:243)
+	at org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:113)
+	at org.springframework.web.filter.CompositeFilter.doFilter(CompositeFilter.java:74)
+	at org.springframework.security.config.annotation.web.configuration.WebMvcSecurityConfiguration$CompositeFilterChainProxy.doFilter(WebMvcSecurityConfiguration.java:238)
+	at org.springframework.web.filter.DelegatingFilterProxy.invokeDelegate(DelegatingFilterProxy.java:362)
+	at org.springframework.web.filter.DelegatingFilterProxy.doFilter(DelegatingFilterProxy.java:278)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.springframework.web.filter.RequestContextFilter.doFilterInternal(RequestContextFilter.java:100)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.springframework.web.filter.FormContentFilter.doFilterInternal(FormContentFilter.java:93)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.springframework.web.filter.CharacterEncodingFilter.doFilterInternal(CharacterEncodingFilter.java:201)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:167)
+	at org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:90)
+	at org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:483)
+	at org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:115)
+	at org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:93)
+	at org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:74)
+	at org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:344)
+	at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:397)
+	at org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:63)
+	at org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:905)
+	at org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:1741)
+	at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:52)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1190)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:659)
+	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:63)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+2025-05-21 18:24:33 INFO  JwtRequestFilter -  Authentication set for user: Chuck@example.com
+2025-05-21 18:27:05 INFO  ViewedHotelController - Fetching top 10 most viewed hotels
+2025-05-21 18:27:51 INFO  JwtRequestFilter -  Authentication set for user: Chuck@example.com
+2025-05-21 18:28:04 INFO  ViewedHotelController - Fetching top 10 most viewed hotels
+2025-05-21 18:28:23 INFO  ViewedHotelController - Fetching 10 most recent views for userId=44
+2025-05-21 18:28:23 INFO  ViewedHotelController - Fetching top 10 most viewed hotels
+2025-05-21 18:28:26 INFO  JwtRequestFilter -  Authentication set for user: Chuck@example.com
+2025-05-21 18:28:37 INFO  JwtRequestFilter -  Authentication set for user: Chuck@example.com
+2025-05-21 18:28:37 INFO  JwtRequestFilter -  Authentication set for user: Chuck@example.com
+2025-05-21 18:28:42 INFO  JwtRequestFilter -  Authentication set for user: Chuck@example.com
+2025-05-21 18:28:42 INFO  JwtRequestFilter -  Authentication set for user: Chuck@example.com
+2025-05-21 18:28:43 INFO  JwtRequestFilter -  Authentication set for user: Chuck@example.com
+2025-05-21 18:28:43 INFO  JwtRequestFilter -  Authentication set for user: Chuck@example.com
+2025-05-21 18:28:46 INFO  JwtRequestFilter -  Authentication set for user: Chuck@example.com
+2025-05-21 18:28:46 INFO  JwtRequestFilter -  Authentication set for user: Chuck@example.com
+2025-05-21 18:28:48 INFO  JwtRequestFilter -  Authentication set for user: Chuck@example.com
+2025-05-21 18:28:48 INFO  JwtRequestFilter -  Authentication set for user: Chuck@example.com
+2025-05-21 18:28:51 INFO  JwtRequestFilter -  Authentication set for user: Chuck@example.com
+2025-05-21 18:28:51 INFO  JwtRequestFilter -  Authentication set for user: Chuck@example.com
+2025-05-21 18:28:52 INFO  JwtRequestFilter -  Authentication set for user: Chuck@example.com
+2025-05-21 18:28:52 INFO  JwtRequestFilter -  Authentication set for user: Chuck@example.com
+2025-05-21 18:28:54 INFO  JwtRequestFilter -  Authentication set for user: Chuck@example.com
+2025-05-21 18:28:54 INFO  JwtRequestFilter -  Authentication set for user: Chuck@example.com
+2025-05-21 18:28:54 INFO  JwtRequestFilter -  Authentication set for user: Chuck@example.com
+2025-05-21 18:28:59 INFO  JwtRequestFilter -  Authentication set for user: Chuck@example.com
+2025-05-21 18:28:59 INFO  JwtRequestFilter -  Authentication set for user: Chuck@example.com
+2025-05-21 18:29:00 INFO  JwtRequestFilter -  Authentication set for user: Chuck@example.com
+2025-05-21 18:29:00 INFO  JwtRequestFilter -  Authentication set for user: Chuck@example.com
+2025-05-21 18:29:01 INFO  JwtRequestFilter -  Authentication set for user: Chuck@example.com
+2025-05-21 18:29:01 INFO  JwtRequestFilter -  Authentication set for user: Chuck@example.com
+2025-05-21 18:29:15 INFO  JwtRequestFilter -  Authentication set for user: Chuck@example.com
+2025-05-21 18:29:15 INFO  JwtRequestFilter -  Authentication set for user: Chuck@example.com
+2025-05-21 18:29:21 INFO  JwtRequestFilter -  Authentication set for user: Chuck@example.com
+2025-05-21 18:29:21 INFO  JwtRequestFilter -  Authentication set for user: Chuck@example.com
+2025-05-21 18:32:33 INFO  ViewedHotelController - Fetching top 10 most viewed hotels
+2025-05-21 18:32:35 INFO  ViewedHotelController - Fetching top 10 most viewed hotels
+2025-05-21 18:32:48 INFO  ViewedHotelController - Fetching top 10 most viewed hotels
+2025-05-21 18:32:49 INFO  ViewedHotelController - Fetching top 10 most viewed hotels
+2025-05-21 18:32:56 INFO  ViewedHotelController - Fetching top 10 most viewed hotels
+2025-05-21 18:32:56 INFO  ViewedHotelController - Fetching top 10 most viewed hotels
+2025-05-21 18:33:02 INFO  ViewedHotelController - Fetching top 10 most viewed hotels
+2025-05-21 18:33:02 INFO  ViewedHotelController - Fetching top 10 most viewed hotels
+2025-05-21 18:33:27 INFO  ViewedHotelController - Fetching top 10 most viewed hotels
+2025-05-21 18:34:29 INFO  ViewedHotelController - Fetching top 10 most viewed hotels
+2025-05-21 21:58:30 INFO  ViewedHotelController - Fetching top 10 most viewed hotels
+2025-05-21 21:59:00 INFO  HotelService - Info log test
+2025-05-21 21:59:00 ERROR HotelService - Error log test
+2025-05-21 21:59:00 INFO  ViewedHotelController - Tracking hotel view: userId=null, hotelId=9
+2025-05-21 21:59:00 INFO  ViewedHotelService - Recording view for anonymous user, hotelId=9
+2025-05-21 22:00:36 INFO  ViewedHotelController - Fetching top 10 most viewed hotels
+2025-05-21 22:01:24 INFO  ViewedHotelController - Fetching top 10 most viewed hotels
+2025-05-21 22:01:56 INFO  ViewedHotelController - Fetching top 10 most viewed hotels
+2025-05-21 22:02:46 INFO  ViewedHotelController - Fetching top 10 most viewed hotels
+2025-05-21 22:04:17 INFO  ViewedHotelController - Fetching top 10 most viewed hotels
