@@ -30,8 +30,6 @@ import java.util.List;
  * <p>
  * If any parameter is {@code null}, the corresponding filter is not applied to the query.
  */
-@SuppressWarnings({"checkstyle:SummaryJavadoc", "checkstyle:JavadocParagraph",
-  "checkstyle:LineLength"})
 public class HotelFilterRequest {
 
   private String destination;
@@ -65,7 +63,6 @@ public class HotelFilterRequest {
    * @param sortBy            the field by which the results should be sorted (e.g., "price", "stars", "name"). Can be {@code null}.
    * @param sortDirection     the direction of sorting, either "asc" for ascending or "desc" for descending. Can be {@code null}.
    */
-  @SuppressWarnings("checkstyle:LineLength")
   public HotelFilterRequest(String destination, LocalDate fromDate, LocalDate toDate,
                             Integer numberOfRooms, Integer guests, List<String> requiredAmenities,
                             Double minAveragePrice, Double maxAveragePrice, String sortBy,
@@ -96,7 +93,6 @@ public class HotelFilterRequest {
    *
    * @param destination the destination to filter by (e.g., hotel name, city, or country). Can be {@code null}.
    */
-  @SuppressWarnings("checkstyle:LineLength")
   public void setDestination(String destination) {
     this.destination = destination;
   }
@@ -187,7 +183,6 @@ public class HotelFilterRequest {
    *
    * @param requiredAmenities a list of amenities that must be present in the hotels. Can be {@code null}.
    */
-  @SuppressWarnings("checkstyle:LineLength")
   public void setRequiredAmenities(List<String> requiredAmenities) {
     this.requiredAmenities = requiredAmenities;
   }
@@ -269,7 +264,6 @@ public class HotelFilterRequest {
    *
    * @return a string representation of the filter request
    */
-  @SuppressWarnings("checkstyle:OperatorWrap")
   @Override
   public String toString() {
     return "HotelFilterRequest{" +

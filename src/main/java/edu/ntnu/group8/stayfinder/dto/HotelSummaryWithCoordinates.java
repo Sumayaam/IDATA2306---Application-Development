@@ -4,7 +4,6 @@ package edu.ntnu.group8.stayfinder.dto;
  * Data Transfer Object (DTO) for adding a hotel to a favorite folder.
  */
 public class HotelSummaryWithCoordinates extends HotelSummary {
-
   private double latitude;
   private double longitude;
 
@@ -27,18 +26,38 @@ public class HotelSummaryWithCoordinates extends HotelSummary {
     this.longitude = longitude;
   }
 
+  /**
+   * Gets the latitude of the hotel.
+   *
+   * @return the latitude of the hotel
+   */
   public double getLatitude() {
     return latitude;
   }
 
+  /**
+   * Sets the latitude of the hotel.
+   *
+   * @param latitude the latitude of the hotel
+   */
   public void setLatitude(double latitude) {
     this.latitude = latitude;
   }
 
+  /**
+   * Gets the longitude of the hotel.
+   *
+   * @return the longitude of the hotel
+   */
   public double getLongitude() {
     return longitude;
   }
 
+  /**
+   * Sets the longitude of the hotel.
+   *
+   * @param longitude the longitude of the hotel
+   */
   public void setLongitude(double longitude) {
     this.longitude = longitude;
   }

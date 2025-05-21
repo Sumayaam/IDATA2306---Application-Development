@@ -1,5 +1,8 @@
 package edu.ntnu.group8.stayfinder.dto;
 
+/**
+ * Data Transfer Object (DTO) for room pricing information.
+ */
 public class RoomPricing {
   private final int roomId;
   private final String roomNumber;
@@ -10,6 +13,18 @@ public class RoomPricing {
   private String currencyCode;
   private final String hotelName;
 
+  /**
+   * Constructs a RoomPricing DTO.
+   *
+   * @param roomId       the ID of the room
+   * @param roomNumber   the number of the room
+   * @param roomType     the type of the room
+   * @param websiteId    the ID of the website
+   * @param websiteName  the name of the website
+   * @param price        the price of the room
+   * @param currencyCode the currency code for the price
+   * @param hotelName    the name of the hotel
+   */
   public RoomPricing(int roomId, String roomNumber, String roomType,
                      int websiteId, String websiteName, double price,
                      String currencyCode, String hotelName) {
@@ -23,6 +38,11 @@ public class RoomPricing {
     this.hotelName = hotelName;
   }
 
+  /**
+   * Constructs a RoomPricing DTO by copying another RoomPricing object.
+   *
+   * @param other the RoomPricing object to copy
+   */
   public RoomPricing(RoomPricing other) {
     this.roomId = other.roomId;
     this.roomNumber = other.roomNumber;
@@ -51,8 +71,9 @@ public class RoomPricing {
   }
 
   /**
-   * Gets website nam
-   * @return
+   * Gets website name
+   *
+   * @return the name of the website
    */
   public String getWebsiteName() {
     return websiteName;
@@ -60,7 +81,8 @@ public class RoomPricing {
 
   /**
    * Sets the website name
-   * @param websiteName
+   *
+   * @param websiteName the name of the website
    */
   public void setWebsiteName(String websiteName) {
     this.websiteName = websiteName;
@@ -68,23 +90,26 @@ public class RoomPricing {
 
   /**
    * Gets the price
-   * @return price
+   *
+   * @return price of the room
    */
   public double getPrice() {
     return price;
   }
 
   /**
-   * Sets the prive of a room
-   * @param price
+   * Sets the price of a room
+   *
+   * @param price price of the room
    */
   public void setPrice(double price) {
     this.price = price;
   }
 
   /**
-   * Set the curreny of
-   * @param currencyCode code
+   * Set the currency
+   *
+   * @param currencyCode the currency code
    */
   public void setCurrencyCode(String currencyCode) {
     this.currencyCode = currencyCode;
@@ -92,15 +117,27 @@ public class RoomPricing {
 
   /**
    * Gets the currency
-   * @return the currency
+   *
+   * @return the currency code
    */
   public String getCurrency() {
     return currencyCode;
   }
 
+  /**
+   * Gets the hotel name
+   *
+   * @return the name of the hotel
+   */
   public String getRoomType() {
     return roomType;
   }
+
+  /**
+   * Sets the room type
+   *
+   * @param roomType the type of the room
+   */
   public void setRoomType(String roomType) {
     this.roomType = roomType;
   }

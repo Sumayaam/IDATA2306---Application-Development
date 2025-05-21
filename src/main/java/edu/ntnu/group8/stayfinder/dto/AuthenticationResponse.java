@@ -16,6 +16,11 @@ public class AuthenticationResponse {
     this.jwt = jwt;
   }
 
+  /**
+   * Get the JWT token.
+   *
+   * @return the JWT token
+   */
   public String getJwt() {
     return jwt;
   }
