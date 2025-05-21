@@ -11,10 +11,22 @@ and ensured that everyone stayed aligned and up to date.
 He also led the work on the database — setting it up, designing the schema,
 and making changes as new requirements arose.
 
+Chris handled most of the interaction with the server, setting up certificates for HTTPS, configuring
+NGINX, setting up photo serving, etc.
+
+He also set up everything related to filtering hotels, both backend and frontend, which included gathering
+data, keeping data between pages, sending data to backend, building the query appropriately, and
+displaying the results.
+
 ### Sumaya
 Sumaya was in charge of implementing security. She created all necessary backend
 components for a JWT-based authentication system, along with the corresponding
 frontend integration.
+
+Sumaya set up favorites and the folder system, allowing users to save their favorite hotels and
+organize them into folders. She also did the currency conversion logic in both frontend and backend, and  did the
+room implementations in both frontend and backend. She also helped with some styling and design choices for several
+pages such as search overview, hotel overview.
 
 ### Hamdi
 
@@ -22,7 +34,7 @@ Hamdi took on the role of scrum master, overseeing sprint planning and sprint
 reports for both the frontend and backend. She ensured that we were always on
 track and avoided falling behind or facing last-minute stress.
 
-She also implemented the login, favorite, signup and forget password pages, except for the authentication logic.
+She also implemented the login, signup, and forget password pages, except for the authentication logic. In addition, she developed the booking cart and ensured it was working properly, and also added currency.
 
 ### Mona
 

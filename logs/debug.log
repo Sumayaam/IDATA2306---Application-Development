@@ -1,0 +1,16 @@
+2025-05-21 11:06:01 DEBUG StayFinderApplication - Running with Spring Boot v3.4.2, Spring v6.2.2
+2025-05-21 11:06:06 DEBUG JwtRequestFilter - Filter 'jwtRequestFilter' configured for use
+2025-05-21 11:06:27 DEBUG AmenityController - Fetching all amenities
+2025-05-21 11:06:28 DEBUG HotelService - Filtering hotels with request: HotelFilterRequest{destination='null', fromDate=2025-05-21, toDate=2025-05-22, numberOfRooms=1, guests=1, requiredAmenities=null, minAveragePrice=null, maxAveragePrice=null, sortBy='null', sortDirection='null'}
+2025-05-21 11:08:34 DEBUG AmenityController - Fetching all amenities
+2025-05-21 11:08:34 DEBUG HotelService - Filtering hotels with request: HotelFilterRequest{destination='null', fromDate=2025-05-21, toDate=2025-05-22, numberOfRooms=1, guests=1, requiredAmenities=null, minAveragePrice=null, maxAveragePrice=null, sortBy='null', sortDirection='null'}
+2025-05-21 11:09:38 DEBUG AmenityController - Fetching all amenities
+2025-05-21 11:09:38 DEBUG HotelService - Filtering hotels with request: HotelFilterRequest{destination='null', fromDate=2025-05-21, toDate=2025-05-22, numberOfRooms=1, guests=1, requiredAmenities=null, minAveragePrice=null, maxAveragePrice=null, sortBy='null', sortDirection='null'}
+2025-05-21 11:09:42 DEBUG AmenityController - Fetching all amenities
+2025-05-21 11:09:42 DEBUG HotelService - Filtering hotels with request: HotelFilterRequest{destination='null', fromDate=2025-05-21, toDate=2025-05-22, numberOfRooms=1, guests=1, requiredAmenities=null, minAveragePrice=null, maxAveragePrice=null, sortBy='null', sortDirection='null'}
+2025-05-21 11:10:12 DEBUG AmenityController - Fetching all amenities
+2025-05-21 11:10:12 DEBUG HotelService - Filtering hotels with request: HotelFilterRequest{destination='null', fromDate=2025-05-21, toDate=2025-05-22, numberOfRooms=1, guests=1, requiredAmenities=null, minAveragePrice=null, maxAveragePrice=null, sortBy='null', sortDirection='null'}
+2025-05-21 11:16:10 DEBUG AmenityController - Fetching all amenities
+2025-05-21 11:16:10 DEBUG HotelService - Filtering hotels with request: HotelFilterRequest{destination='null', fromDate=2025-05-21, toDate=2025-05-22, numberOfRooms=1, guests=1, requiredAmenities=null, minAveragePrice=null, maxAveragePrice=null, sortBy='null', sortDirection='null'}
+2025-05-21 11:21:46 DEBUG AmenityController - Fetching all amenities
+2025-05-21 11:21:46 DEBUG HotelService - Filtering hotels with request: HotelFilterRequest{destination='null', fromDate=2025-05-21, toDate=2025-05-22, numberOfRooms=1, guests=1, requiredAmenities=null, minAveragePrice=null, maxAveragePrice=null, sortBy='null', sortDirection='null'}
