@@ -10,21 +10,6 @@ import org.springframework.stereotype.Repository;
  */
 @Repository
 public interface WebsiteRepository extends JpaRepository<Website, Integer> {
-
-  /**
-   * Find a website by its name.
-   *
-   * @param name the name of the website
-   * @return a list of websites matching the given name
-   */
-  List<Website> findByName(String name);
-
-  /**
-   * Check if a website exists by its name.
-   *
-   * @param name the name of the website
-   * @return true if the website exists, false otherwise
-   */
-  boolean existsByName(String name);
+  // Uses the default methods from JpaRepository
 }
 

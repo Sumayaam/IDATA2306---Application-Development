@@ -27,17 +27,27 @@ import java.util.List;
  */
 @Service
 public class FolderFavoriteService {
-
-  @Autowired
   private FolderRepository folderRepository;
-  @Autowired
   private FavoriteRepository favoriteRepository;
-  @Autowired
   private HotelRepository hotelRepository;
-  @Autowired
   private UserRepository userRepository;
   private final Logger logger = LoggerFactory.getLogger(FolderFavoriteService.class);
 
+  /**
+   * Constructor for FolderFavoriteService.
+   *
+   * @param folderRepository the repository for folders
+   * @param favoriteRepository the repository for favorites
+   * @param hotelRepository the repository for hotels
+   * @param userRepository the repository for users
+   */
+  public FolderFavoriteService(FolderRepository folderRepository, FavoriteRepository favoriteRepository,
+      HotelRepository hotelRepository, UserRepository userRepository) {
+    this.folderRepository = folderRepository;
+    this.favoriteRepository = favoriteRepository;
+    this.hotelRepository = hotelRepository;
+    this.userRepository = userRepository;
+  }
 
   /**
    * Creates a new folder for a user.

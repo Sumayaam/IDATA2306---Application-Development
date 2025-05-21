@@ -22,8 +22,8 @@ public interface ViewedHotelRepository extends JpaRepository<ViewedHotel, Intege
    * @return a list of the most viewed {@link Hotel} entities
    */
   @Query("""
-        SELECT v.hotel 
-        FROM ViewedHotel v 
+        SELECT v.hotel
+        FROM ViewedHotel v
         WHERE v.hotel.visible = true
         GROUP BY v.hotel.id 
         ORDER BY COUNT(v) DESC

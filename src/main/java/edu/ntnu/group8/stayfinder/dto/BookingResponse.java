@@ -7,7 +7,6 @@ import java.util.List;
 /**
  * Data Transfer Object (DTO) for booking responses.
  */
-
 public class BookingResponse {
   private int bookingNumber;
   private LocalDate bookedFrom;

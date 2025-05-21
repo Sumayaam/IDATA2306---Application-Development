@@ -27,10 +27,10 @@ public class RoomWebsitePricingService {
    *
    * @param roomWebsitePricingRepository The repository for RoomWebsitePricing.
    */
-  @Autowired
   public RoomWebsitePricingService(RoomWebsitePricingRepository roomWebsitePricingRepository) {
     this.roomWebsitePricingRepository = roomWebsitePricingRepository;
   }
+
   public RoomPricing getRoomWithMinPriceByHotel(int hotelId) {
     Page<RoomWebsitePricing>
       result = roomWebsitePricingRepository.findRoomsByHotelOrderByPriceAsc(hotelId, PageRequest.of(0, 1));

@@ -4,7 +4,6 @@ import edu.ntnu.group8.stayfinder.entity.User;
 import java.util.Collection;
 import java.util.LinkedList;
 import java.util.List;
-import java.util.Set;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
@@ -94,7 +93,6 @@ public class AccessUserDetails implements UserDetails {
    *
    * @return true if the user's account is enabled
    */
-
   @Override
   public boolean isEnabled() {
     return true;

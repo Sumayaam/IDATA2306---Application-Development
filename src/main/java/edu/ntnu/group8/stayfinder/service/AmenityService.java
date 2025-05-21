@@ -3,6 +3,7 @@ package edu.ntnu.group8.stayfinder.service;
 import edu.ntnu.group8.stayfinder.entity.Amenity;
 import edu.ntnu.group8.stayfinder.repository.AmenityRepository;
 import java.util.ArrayList;
+import java.util.NoSuchElementException;
 import java.util.stream.Collectors;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -13,12 +14,14 @@ import java.util.List;
 
 @Service
 public class AmenityService {
-
   private final AmenityRepository amenityRepository;
   private static final Logger logger = LoggerFactory.getLogger(AmenityService.class);
 
-
-  @Autowired
+  /**
+   * Constructor for AmenityService.
+   *
+   * @param amenityRepository The repository for amenities.
+   */
   public AmenityService(AmenityRepository amenityRepository) {
     this.amenityRepository = amenityRepository;
   }
@@ -55,7 +58,7 @@ public class AmenityService {
   public Amenity getAmenityById(int id) {
     return amenityRepository.findById(id)
       .orElseThrow(
-        () -> new RuntimeException("Amenity not found")); //TODO: Consider custom exception
+        () -> new NoSuchElementException("Amenity not found"));
   }
 
   /**
@@ -94,12 +97,9 @@ public class AmenityService {
    * @param id The ID of the amenity to delete.
    */
   public void deleteAmenity(int id) {
-    // Check if the amenity exists
     if (!amenityRepository.existsById(id)) {
-      throw new RuntimeException("Amenity not found");
+      throw new NoSuchElementException("Amenity not found");
     }
-
-    // Delete the amenity
     amenityRepository.deleteById(id);
   }
 

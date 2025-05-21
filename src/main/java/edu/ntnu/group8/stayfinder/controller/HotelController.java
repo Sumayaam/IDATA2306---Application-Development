@@ -222,7 +222,7 @@ public class HotelController {
    */
   @Operation(summary = "Delete a hotel", description = "Deletes a hotel from the database.")
   @ApiResponses(value = {
-    @ApiResponse(responseCode = "200", description = "Hotel successfully deleted"),
+    @ApiResponse(responseCode = "204", description = "Hotel successfully deleted"),
     @ApiResponse(responseCode = "500", description = "Internal server error")
   })
   @DeleteMapping("/{id}")

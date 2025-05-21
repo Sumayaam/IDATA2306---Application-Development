@@ -28,9 +28,14 @@ import org.springframework.stereotype.Service;
 public class UserService implements UserDetailsService {
   private final Logger logger = LoggerFactory.getLogger(this.getClass());
   private static final int MIN_PASSWORD_LENGTH = 6;
-  @Autowired
-  UserRepository userRepository;
+  private UserRepository userRepository;
 
+  /**
+   * Constructor for UserService.
+   */
+  public UserService(UserRepository userRepository) {
+    this.userRepository = userRepository;
+  }
 
   /**
    * Load user by username, where email is used as username.

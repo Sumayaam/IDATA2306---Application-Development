@@ -4,9 +4,7 @@ import java.time.LocalDate;
 import java.util.List;
 /**
  * Data Transfer Object (DTO) for booking requests.
- * This class is used to transfer booking request data between the client and server.
  */
-
 public class BookingRequest {
   private int userId;
   private List<Integer> roomIds;

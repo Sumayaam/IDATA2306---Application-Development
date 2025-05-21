@@ -14,6 +14,8 @@ import java.util.HashSet;
 import java.util.Map;
 import java.util.Set;
 import java.util.stream.Collectors;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -26,8 +28,8 @@ public class BookingService {
   private final BookedRoomRepository bookedRoomRepository;
   private final RoomRepository roomRepository;
   private final UserRepository userRepository;
+  private static final Logger logger = LoggerFactory.getLogger(BookingService.class);
 
-  @Autowired
   public BookingService(BookedRoomRepository bookedRoomRepository, RoomRepository roomRepository,
                         UserRepository userRepository) {
     this.bookedRoomRepository = bookedRoomRepository;
@@ -89,9 +91,11 @@ public class BookingService {
     List<BookedRoom> bookedRooms = bookedRoomRepository.findByRoomId(roomId);
     for (BookedRoom bookedRoom : bookedRooms) {
       if ((fromDate.isBefore(bookedRoom.getBookedTo()) && toDate.isAfter(bookedRoom.getBookedFrom()))) {
+        logger.debug("Room {} is not available from {} to {}", roomId, fromDate, toDate);
         return false;  // Room is not available if there's an overlap
       }
     }
+    logger.debug("Room {} is available from {} to {}", roomId, fromDate, toDate);
     return true;  // Room is available if no overlaps
   }
 
@@ -109,6 +113,7 @@ public class BookingService {
       bookingNumber = 10000 + random.nextInt(90000);// 5-digit random number
     } while (bookingNumberExists(bookingNumber));
 
+    logger.debug("Generated booking number: {}", bookingNumber);
     return bookingNumber;
   }
 
