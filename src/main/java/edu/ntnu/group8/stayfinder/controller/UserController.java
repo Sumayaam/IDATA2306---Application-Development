@@ -196,8 +196,6 @@ public class UserController {
    * @param updateDTO The object containing the updated user details (name, email, etc.)
    * @return ResponseEntity with success or error message
    */
-  @SuppressWarnings({"checkstyle:LineLength", "checkstyle:Indentation",
-    "checkstyle:AbbreviationAsWordInName"})
   @Operation(summary = "Update user details", description = "Update the user's first name, last name, and/or email address.")
   @ApiResponses(value = {
     @ApiResponse(responseCode = "200", description = "User details updated successfully"),
@@ -238,9 +236,14 @@ public class UserController {
   }
 
 
-
-  @SuppressWarnings({"checkstyle:LineLength", "checkstyle:Indentation",
-    "checkstyle:MissingJavadocMethod"})
+    /**
+     * Change the user's password.
+     *
+     * @param userId The ID of the user whose password is to be changed
+     * @param passwordChangeRequest The object containing the current and new passwords
+     * @param userDetails The authenticated user's details
+     * @return ResponseEntity with success or error message
+     */
   @Operation(summary = "Change user password", description = "Allows the user to change their password.")
   @ApiResponses(value = {
     @ApiResponse(responseCode = "200", description = "Password updated successfully"),
