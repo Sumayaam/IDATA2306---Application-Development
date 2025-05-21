@@ -8,9 +8,6 @@ import org.springframework.stereotype.Service;
 import java.util.List;
 import java.util.Optional;
 
-/**
- * Service class for managing room types.
- */
 @Service
 public class RoomTypeService {
 
@@ -21,6 +18,7 @@ public class RoomTypeService {
      *
      * @param roomTypeRepository Repository for RoomType entity
      */
+    @Autowired
     public RoomTypeService(RoomTypeRepository roomTypeRepository) {
         this.roomTypeRepository = roomTypeRepository;
     }
