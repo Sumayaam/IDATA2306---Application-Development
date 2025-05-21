@@ -38,7 +38,16 @@ public class FolderFavoriteController {
 
   private static final Logger logger = LoggerFactory.getLogger(FolderFavoriteController.class);
 
-  @Autowired private FolderFavoriteService folderFavoriteService;
+  private FolderFavoriteService folderFavoriteService;
+
+  /**
+   * Constructs a FolderFavoriteController with the provided FolderFavoriteService.
+   *
+   * @param folderFavoriteService service for managing folders and favorites
+   */
+  public FolderFavoriteController(FolderFavoriteService folderFavoriteService) {
+    this.folderFavoriteService = folderFavoriteService;
+  }
 
   /**
    * Create a new folder.
@@ -47,7 +56,6 @@ public class FolderFavoriteController {
    * @param userDetails the authenticated user details
    * @return the created folder
    */
-  @SuppressWarnings("checkstyle:Indentation")
   @Operation(
       summary = "Create a new folder",
       description = "Creates a new folder for the authenticated user.")
@@ -63,8 +71,8 @@ public class FolderFavoriteController {
   public ResponseEntity<Folder> createFolder(
     @RequestBody FolderDTO folderDto, @AuthenticationPrincipal AccessUserDetails userDetails) {
 
-    logger.info("Authenticated userId: {}", userDetails.getUserId());
-    logger.info("DTO userId: {}", folderDto.getUserId());
+    logger.debug("Authenticated userId: {}", userDetails.getUserId());
+    logger.debug("DTO userId: {}", folderDto.getUserId());
 
     if (userDetails.getUserId() != folderDto.getUserId()) {
       throw new ResponseStatusException(
@@ -82,7 +90,6 @@ public class FolderFavoriteController {
    * @param userDetails the authenticated user details
    * @return a list of folders for the user
    */
-  @SuppressWarnings("checkstyle:Indentation")
   @Operation(
     summary = "Get folders for a user",
     description = "Returns all folders for the authenticated user.")
@@ -114,7 +121,6 @@ public class FolderFavoriteController {
    * @param userDetails the authenticated user details
    * @return the updated folder
    */
-  @SuppressWarnings("checkstyle:Indentation")
   @Operation(
     summary = "Update folder name",
     description = "Updates the name of a folder owned by the authenticated user.")
@@ -140,7 +146,6 @@ public class FolderFavoriteController {
    * @param userDetails the authenticated user details
    * @return a response entity with no content
    */
-  @SuppressWarnings("checkstyle:Indentation")
   @Operation(
     summary = "Delete a folder",
     description = "Deletes a folder owned by the authenticated user.")
@@ -167,7 +172,6 @@ public class FolderFavoriteController {
    * @param userDetails the authenticated user details
    * @return the created favorite or appropriate error response
    */
-  @SuppressWarnings("checkstyle:Indentation")
   @Operation(
     summary = "Add a hotel to favorites in a folder",
     description = "Adds a favorite hotel to the specified folder, owned by the authenticated user.")
@@ -207,7 +211,6 @@ public class FolderFavoriteController {
    * @param userDetails the authenticated user details
    * @return a list of favorite hotels in the folder
    */
-  @SuppressWarnings("checkstyle:Indentation")
   @Operation(
     summary = "Get favorite hotels in a folder",
     description = "Returns the list of favorite hotels in the specified folder.")
@@ -233,7 +236,6 @@ public class FolderFavoriteController {
    * @param userDetails the authenticated user details
    * @return the updated favorite hotel
    */
-  @SuppressWarnings("checkstyle:Indentation")
   @Operation(
     summary = "Move a favorite to a new folder",
     description = "Moves a favorite hotel to a different folder, ensuring ownership.")
@@ -262,7 +264,6 @@ public class FolderFavoriteController {
    * @param userDetails the authenticated user details
    * @return a response entity with no content
    */
-  @SuppressWarnings("checkstyle:Indentation")
   @Operation(
     summary = "Delete a favorite",
     description = "Deletes a favorite hotel from the authenticated user's folder.")
