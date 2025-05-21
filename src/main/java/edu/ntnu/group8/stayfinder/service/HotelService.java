@@ -1,29 +1,20 @@
 package edu.ntnu.group8.stayfinder.service;
 
 import edu.ntnu.group8.stayfinder.dto.HotelFilterRequest;
-import edu.ntnu.group8.stayfinder.dto.HotelSummary;
 import edu.ntnu.group8.stayfinder.dto.HotelSummaryWithCoordinates;
 import edu.ntnu.group8.stayfinder.entity.Amenity;
 import edu.ntnu.group8.stayfinder.entity.Hotel;
-import edu.ntnu.group8.stayfinder.entity.Room;
 import edu.ntnu.group8.stayfinder.repository.HotelRepository;
 import edu.ntnu.group8.stayfinder.repository.RoomRepository;
-import jakarta.annotation.Nullable;
 import jakarta.transaction.Transactional;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.ArrayList;
-import java.util.Collections;
-import java.util.Comparator;
 import java.util.HashSet;
 import java.util.List;
-import java.util.Map;
-import java.util.Optional;
 import java.util.Set;
-import java.util.stream.Collectors;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 /**
@@ -37,15 +28,22 @@ public class HotelService {
   private final RoomWebsitePricingService roomWebsitePricingService;
   private static final Logger logger = LoggerFactory.getLogger(HotelService.class);
 
-  @Autowired
+  /**
+   * Constructor for HotelService.
+   *
+   * @param hotelRepository           The repository for hotels.
+   * @param roomRepository            The repository for rooms.
+   * @param bookingService            The service for booking operations.
+   * @param roomWebsitePricingService The service for room pricing operations.
+   */
   public HotelService(HotelRepository hotelRepository, RoomRepository roomRepository,
-                      BookingService bookingService, RoomWebsitePricingService roomWebsitePricingService) {
+                      BookingService bookingService,
+                      RoomWebsitePricingService roomWebsitePricingService) {
     this.hotelRepository = hotelRepository;
     this.roomRepository = roomRepository;
     this.bookingService = bookingService;
     this.roomWebsitePricingService = roomWebsitePricingService;
   }
-
 
   /**
    * Filters and retrieves a list of hotels based on the provided filtering criteria, such as destination, date range,
@@ -56,8 +54,8 @@ public class HotelService {
    * @param request the {@link HotelFilterRequest} containing all the filtering criteria such as destination, dates,
    *                number of rooms, guests, price range, required amenities, and sorting options.
    * @return a list of {@link Hotel} objects that match the filtering criteria, including available rooms for the
-   *         requested date range, sorted by the specified sorting options.
-   *         If no hotels match the criteria, an empty list is returned.
+   * requested date range, sorted by the specified sorting options.
+   * If no hotels match the criteria, an empty list is returned.
    */
   public List<HotelSummaryWithCoordinates> getFilteredHotels(HotelFilterRequest request) {
     logger.debug("Filtering hotels with request: {}", request);
@@ -68,7 +66,8 @@ public class HotelService {
     }
 
     // Get the size of requiredAmenities, defaulting to 0 if null
-    int requiredAmenitiesSize = (request.getRequiredAmenities() != null) ? request.getRequiredAmenities().size() : 0;
+    int requiredAmenitiesSize =
+      (request.getRequiredAmenities() != null) ? request.getRequiredAmenities().size() : 0;
 
     // Perform DB-level filtering
     List<Object[]> rawResults = hotelRepository.findFilteredHotels(
@@ -101,13 +100,14 @@ public class HotelService {
    * Validates that the dates are not in the past and that the end date is after the start date.
    *
    * @param fromDate the start date
-   * @param toDate the end date
+   * @param toDate   the end date
    * @throws IllegalArgumentException if the dates are invalid
    */
   private void validateBookingDates(LocalDate fromDate, LocalDate toDate) {
     LocalDate today = LocalDate.now();
     if (fromDate.isBefore(today) || toDate.isBefore(today)) {
-      logger.warn("Booking dates are in the past: fromDate={}, toDate={}, today={}", fromDate, toDate, today);
+      logger.warn("Booking dates are in the past: fromDate={}, toDate={}, today={}", fromDate,
+        toDate, today);
       throw new IllegalArgumentException("Booking dates cannot be in the past.");
     }
     if (toDate.isBefore(fromDate)) {
@@ -115,7 +115,6 @@ public class HotelService {
       throw new IllegalArgumentException("End date must be after or equal to start date.");
     }
   }
-
 
   /**
    * Retrieve all hotels.
@@ -167,7 +166,7 @@ public class HotelService {
   /**
    * Update an existing hotel.
    *
-   * @param id the ID of the hotel to update
+   * @param id           the ID of the hotel to update
    * @param updatedHotel the updated hotel data
    * @return the updated hotel
    */

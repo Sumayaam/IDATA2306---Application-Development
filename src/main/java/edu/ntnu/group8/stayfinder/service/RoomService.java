@@ -1,21 +1,13 @@
 package edu.ntnu.group8.stayfinder.service;
 
-import edu.ntnu.group8.stayfinder.dto.RoomPricing;
 import edu.ntnu.group8.stayfinder.entity.Room;
 import edu.ntnu.group8.stayfinder.entity.RoomType;
-import edu.ntnu.group8.stayfinder.entity.RoomWebsitePricing;
 import edu.ntnu.group8.stayfinder.repository.HotelRepository;
 import edu.ntnu.group8.stayfinder.repository.RoomRepository;
-import edu.ntnu.group8.stayfinder.repository.RoomWebsitePricingRepository;
-import java.util.stream.Collectors;
+import java.util.List;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.data.domain.Page;
-import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Service;
-
-import java.util.List;
 
 @Service
 public class RoomService {
@@ -24,7 +16,12 @@ public class RoomService {
   private final HotelRepository hotelRepository;
   private static final Logger logger = LoggerFactory.getLogger(RoomService.class);
 
-  @Autowired
+  /**
+   * Constructor for RoomService.
+   *
+   * @param roomRepository  roomRepository to use
+   * @param hotelRepository hotelRepository to use
+   */
   public RoomService(RoomRepository roomRepository, HotelRepository hotelRepository) {
     this.roomRepository = roomRepository;
     this.hotelRepository = hotelRepository;
@@ -38,6 +35,7 @@ public class RoomService {
   public List<Room> getAllRooms() {
     return roomRepository.findAll();
   }
+
   /**
    * Get room by ID.
    *
@@ -90,6 +88,7 @@ public class RoomService {
     roomRepository.deleteById(id);
     logger.info("Deleted room with ID: {}", id);
   }
+
   /**
    * Get rooms by hotel ID and room type.
    *
@@ -106,7 +105,7 @@ public class RoomService {
    *
    * @param hotelId  hotel ID
    * @param capacity capacity
-   * @return
+   * @return List of rooms for the given hotel with the specified capacity.
    */
   public List<Room> getRoomsByHotelIdAndCapacity(int hotelId, int capacity) {
     logger.debug("Checking if hotel with ID {} exists", hotelId);

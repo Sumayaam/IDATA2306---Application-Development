@@ -23,28 +23,37 @@ import org.springframework.web.filter.OncePerRequestFilter;
  */
 @Component
 public class JwtRequestFilter extends OncePerRequestFilter {
-
   private static final Logger logger = LoggerFactory.getLogger(JwtRequestFilter.class);
-
-  @Autowired
   private UserDetailsService userDetailsService;
-  @Autowired
   private JwtUtil jwtUtil;
 
+  /**
+   * Constructor for JwtRequestFilter.
+   */
+  public JwtRequestFilter(UserDetailsService userDetailsService, JwtUtil jwtUtil) {
+    this.userDetailsService = userDetailsService;
+    this.jwtUtil = jwtUtil;
+  }
 
-
+  /**
+   * Filter method that checks for a valid JWT token in the request header.
+   *
+   * @param request the HTTP request
+   * @param response the HTTP response
+   * @param filterChain the filter chain
+   */
   @Override
   protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response,
                                   FilterChain filterChain)
       throws jakarta.servlet.ServletException, java.io.IOException {
 
-    //logger.debug("Request Path: {}", request.getServletPath());
+    logger.debug("Request Path: {}", request.getServletPath());
 
     // Log all request headers
     Enumeration<String> headerNames = request.getHeaderNames();
     while (headerNames.hasMoreElements()) {
       String headerName = headerNames.nextElement();
-      //logger.debug("Header: {} = {}", headerName, request.getHeader(headerName));
+      logger.debug("Header: {} = {}", headerName, request.getHeader(headerName));
     }
 
     final String authorizationHeader = request.getHeader("Authorization");
