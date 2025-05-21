@@ -72,6 +72,9 @@ public class SecurityConfigurer {
 
       // Configure authorization for endpoints
       .authorizeHttpRequests(auth -> auth
+        // Allow Swagger UI and OpenAPI docs publicly
+        .requestMatchers("/swagger-ui/**", "/v3/api-docs/**").permitAll()
+
         // Public endpoints
         .requestMatchers(HttpMethod.GET, "/api/viewed-hotels/**").permitAll()
         .requestMatchers(HttpMethod.GET, "/api/amenities/**").permitAll()

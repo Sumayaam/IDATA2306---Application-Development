@@ -1,0 +1,2 @@
+2025-05-21 21:56:28 DEBUG StayFinderApplication - Running with Spring Boot v3.4.2, Spring v6.2.2
+2025-05-21 21:57:33 DEBUG JwtRequestFilter - Filter 'jwtRequestFilter' configured for use
