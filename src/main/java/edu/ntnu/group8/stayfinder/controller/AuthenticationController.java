@@ -79,11 +79,10 @@ public class AuthenticationController {
    *
    * @param signUpInfo The request JSON object containing user information
    * @return ResponseEntity with a message and status code
-   * @throws IOException If an error occurs during user registration
    */
   @PostMapping("/signup")
-  public ResponseEntity<Map<String, Object>> signUpUser(@RequestBody SignupDTO signUpInfo)
-    throws IOException {
+
+  public ResponseEntity<Map<String, Object>> signUpUser(@RequestBody SignupDTO signUpInfo) {
     User user = userService.tryCreateNewUser(signUpInfo.getFirstName(), signUpInfo.getLastName(),
       signUpInfo.getEmail(), signUpInfo.getPassword());
 

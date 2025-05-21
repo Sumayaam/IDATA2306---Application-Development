@@ -26,13 +26,6 @@ public interface AmenityRepository extends JpaRepository<Amenity, Integer> {
    */
   List<Amenity> findByAmenityNameContainingIgnoreCase(String amenityName);
 
-  /**
-   * Find amenities by description (case-insensitive).
-   *
-   * @param description Description to search for.
-   * @return List of matching amenities.
-   */
-  List<Amenity> findByAmenityDescriptionContainingIgnoreCase(String description);
 
   /**
    * Save an amenity (insert or update).

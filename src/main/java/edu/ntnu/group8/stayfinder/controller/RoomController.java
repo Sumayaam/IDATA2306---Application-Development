@@ -55,13 +55,17 @@ public class RoomController {
    */
   @Operation(summary = "Get all rooms")
   @ApiResponses(value = {
-    @ApiResponse(responseCode = "200", description = "List of all rooms")
+    @ApiResponse(responseCode = "200", description = "List of all rooms"),
+    @ApiResponse(responseCode = "404", description = "No rooms found")
   })
   @GetMapping
-  public List<Room> getAllRooms() {
-    return roomService.getAllRooms();
+  public ResponseEntity<List<Room>> getAllRooms() {
+    List<Room> rooms = roomService.getAllRooms();
+    if (rooms.isEmpty()) {
+      return ResponseEntity.status(HttpStatus.NOT_FOUND).body(null);
+    }
+    return ResponseEntity.ok(rooms);
   }
-
   /**
    * Retrieves a room by its ID.
    *
@@ -213,13 +217,17 @@ public class RoomController {
      */
     @Operation(summary = "Get rooms by hotel ID and capacity")
     @ApiResponses(value = {
-        @ApiResponse(responseCode = "200", description = "List of rooms matching criteria")
+      @ApiResponse(responseCode = "200", description = "List of rooms matching criteria"),
+      @ApiResponse(responseCode = "404", description = "No rooms with the specified capacity found or hotel not found")
     })
     @GetMapping("/hotel/{hotelId}/capacity/{capacity}")
     public ResponseEntity<Object> getRoomsByHotelIdAndCapacity(@PathVariable int hotelId, @PathVariable int capacity) {
       try {
-        logger.debug("Received request to fetch rooms for hotelId: {} and capacity: {}", hotelId, capacity);
         List<Room> rooms = roomService.getRoomsByHotelIdAndCapacity(hotelId, capacity);
+        if (rooms.isEmpty()) {
+          logger.warn("No rooms with capacity {} found for hotelId: {}", capacity, hotelId);
+          return ResponseEntity.status(HttpStatus.NOT_FOUND).body("No rooms with the specified capacity found");
+        }
         return ResponseEntity.ok(rooms);
       } catch (IllegalArgumentException e) {
         logger.error("Error: {}", e.getMessage());

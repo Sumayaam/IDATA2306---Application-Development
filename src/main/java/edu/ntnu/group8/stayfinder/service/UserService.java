@@ -49,18 +49,6 @@ public class UserService implements UserDetailsService {
   }
 
   /**
-   * Get the user which is authenticated for the current session.
-   *
-   * @return User object or null if no user has logged in
-   */
-  public User getSessionUser() {
-    SecurityContext securityContext = SecurityContextHolder.getContext();
-    Authentication authentication = securityContext.getAuthentication();
-    String email = authentication.getName();
-    return userRepository.findByEmail(email).orElse(null);
-  }
-
-  /**
    * Check if user with given email exists in the database (case-insensitive).
    *
    * @param email Email of the user to check
@@ -117,12 +105,9 @@ public class UserService implements UserDetailsService {
       errorMessage = "Password must be at least " + MIN_PASSWORD_LENGTH + " characters";
     } else if (!password.matches(".*[A-Z].*")) {
       errorMessage = "Password must contain at least one uppercase letter";
-    } else if (!password.matches(".*[!@#$%^&*(),.?\":{}|<>].*")) {
-      errorMessage = "Password must contain at least one special character";
     }
     return errorMessage;
   }
-
 
   /**
    * Create a new user in the database.

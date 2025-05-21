@@ -68,7 +68,6 @@ public class RoomWebsitePricingController {
    * @param hotelId the ID of the hotel
    * @return the room with the minimum price
    */
-  @SuppressWarnings({"checkstyle:LineLength", "checkstyle:NeedBraces", "checkstyle:Indentation"})
   @Operation(summary = "Get room with the minimum price for a specific hotel")
   @ApiResponses(value = {
     @ApiResponse(responseCode = "200", description = "Room with minimum price found",
@@ -104,15 +103,8 @@ public class RoomWebsitePricingController {
    * @param hotelId the ID of the hotel
    * @return the room with the maximum price
    */
-  @SuppressWarnings({"checkstyle:LineLength", "checkstyle:NeedBraces", "checkstyle:Indentation"})
-  @Operation(summary = "Get room with the maximum price for a specific hotel")
-  @ApiResponses(value = {
-    @ApiResponse(responseCode = "200", description = "Room with maximum price found",
-      content = @Content(schema = @Schema(implementation = RoomWebsitePricing.class))),
-    @ApiResponse(responseCode = "404", description = "Room not found")
-  })
   @GetMapping("/hotel/{hotelId}/max")
-  public ResponseEntity<RoomPricing> getRoomWithMaxPriceByHotel(
+  public ResponseEntity<?> getRoomWithMaxPriceByHotel(
     @PathVariable int hotelId,
     @RequestParam(required = false) String currency) {
 
@@ -122,16 +114,18 @@ public class RoomWebsitePricingController {
     }
 
     if (currency != null) {
-      Optional<Double> converted =
-        currencyService.convert(result.getPrice(), result.getCurrency(), currency);
-      converted.ifPresent(value -> {
-        result.setPrice(value);
+      Optional<Double> converted = currencyService.convert(result.getPrice(), result.getCurrency(), currency);
+      if (converted.isPresent()) {
+        result.setPrice(converted.get());
         result.setCurrencyCode(currency.toUpperCase());
-      });
+      } else {
+        return ResponseEntity.badRequest().body("Currency conversion failed for currency: " + currency);
+      }
     }
 
     return ResponseEntity.ok(result);
   }
+
 
 
   /**
@@ -140,7 +134,6 @@ public class RoomWebsitePricingController {
    * @param hotelId the ID of the hotel
    * @return the average price
    */
-  @SuppressWarnings({"checkstyle:NeedBraces", "checkstyle:LineLength", "checkstyle:Indentation"})
   @Operation(summary = "Get average price of all rooms in a specific hotel")
   @ApiResponses(value = {
     @ApiResponse(responseCode = "200", description = "Average price found",
@@ -186,7 +179,7 @@ public class RoomWebsitePricingController {
     @ApiResponse(responseCode = "404", description = "Hotel not found")
   })
   @GetMapping("/hotel/{hotelId}")
-  public ResponseEntity<List<RoomPricing>> getAllRoomPricesByHotel(
+  public ResponseEntity<List<RoomPricing>> getAllRoomPricesByRoomType(
     @PathVariable int hotelId,
     @RequestParam(required = false) String currency) {
 
@@ -380,7 +373,8 @@ public class RoomWebsitePricingController {
     return ResponseEntity.ok(currencies);
   }
 
-  @SuppressWarnings({"checkstyle:Indentation", "checkstyle:NeedBraces"})
+
+
   private void convertPrices(List<RoomPricing> prices, String currency) {
     if (currency == null) {
       return;

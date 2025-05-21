@@ -264,6 +264,7 @@ public class FolderFavoriteController {
    * @param userDetails the authenticated user details
    * @return a response entity with no content
    */
+
   @Operation(
     summary = "Delete a favorite",
     description = "Deletes a favorite hotel from the authenticated user's folder.")

@@ -1,5 +1,0 @@
-2025-05-21 10:22:04 DEBUG SQL - select rwp1_0.room_id,rwp1_0.website_id,rwp1_0.currency_id,rwp1_0.price from room_website_pricing rwp1_0 join rooms r1_0 on r1_0.room_id=rwp1_0.room_id where r1_0.hotel_id=? order by rwp1_0.price desc limit ?
-2025-05-21 10:22:04 DEBUG SQL - select c1_0.currency_id,c1_0.currency_code from currencies c1_0 where c1_0.currency_id=?
-2025-05-21 10:22:04 DEBUG SQL - select r1_0.room_id,r1_0.hotel_id,h1_0.hotel_id,h1_0.city,h1_0.country,h1_0.description,h1_0.established_year,h1_0.introduction,h1_0.latitude,h1_0.location_type,h1_0.longitude,h1_0.name,h1_0.photo_folder,h1_0.stars,h1_0.visible,r1_0.room_number,r1_0.type_id,rt1_0.type_id,rt1_0.capacity,rt1_0.description,rt1_0.type_name from rooms r1_0 join hotels h1_0 on h1_0.hotel_id=r1_0.hotel_id join room_types rt1_0 on rt1_0.type_id=r1_0.type_id where r1_0.room_id=?
-2025-05-21 10:22:04 DEBUG SQL - select w1_0.site_id,w1_0.description,w1_0.name from websites w1_0 where w1_0.site_id=?
-2025-05-21 10:22:04 DEBUG SQL - select count(*) from room_website_pricing rwp1_0 join rooms r1_0 on r1_0.room_id=rwp1_0.room_id where r1_0.hotel_id=?
