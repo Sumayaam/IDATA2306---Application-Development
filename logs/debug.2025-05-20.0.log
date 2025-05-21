@@ -1,0 +1,996 @@
+2025-05-20 20:14:42 DEBUG StayFinderApplication - Running with Spring Boot v3.4.2, Spring v6.2.2
+2025-05-20 20:14:45 DEBUG JwtRequestFilter - Filter 'jwtRequestFilter' configured for use
+2025-05-20 21:58:30 DEBUG HotelService - Filtering hotels with request: HotelFilterRequest{destination='Norway', fromDate=2025-09-01, toDate=2025-09-10, numberOfRooms=2, guests=4, requiredAmenities=[Wi-Fi, Business Center], minAveragePrice=100.0, maxAveragePrice=3000.0, sortBy='price', sortDirection='asc'}
+2025-05-20 22:00:45 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbkBleGFtcGxlLmNvbSIsInVzZXJfaWQiOjE5LCJyb2xlcyI6W3siYXV0aG9yaXR5IjoiUk9MRV9BRE1JTiJ9XSwiaWF0IjoxNzQ3NzcxMjQ0LCJleHAiOjE3NDc3NzQ4NDR9.navndrIPG4iyXtvjcL_BrGsSNJbgfP5G3SJE6X3rfZs
+2025-05-20 22:00:45 DEBUG JwtRequestFilter - Extracted email: admin@example.com
+2025-05-20 22:00:45 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjozNCwicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3NzcxMjQ0LCJleHAiOjE3NDc3NzQ4NDR9.xkb2QrN5Baw0a0pACZx8Wu2oE-utH99nxm5szI4GpZc
+2025-05-20 22:00:45 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-20 22:00:45 DEBUG HotelService - Fetching all visible hotels.
+2025-05-20 22:00:46 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbkBleGFtcGxlLmNvbSIsInVzZXJfaWQiOjE5LCJyb2xlcyI6W3siYXV0aG9yaXR5IjoiUk9MRV9BRE1JTiJ9XSwiaWF0IjoxNzQ3NzcxMjQ0LCJleHAiOjE3NDc3NzQ4NDR9.navndrIPG4iyXtvjcL_BrGsSNJbgfP5G3SJE6X3rfZs
+2025-05-20 22:00:46 DEBUG JwtRequestFilter - Extracted email: admin@example.com
+2025-05-20 22:00:47 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjozNCwicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3NzcxMjQ0LCJleHAiOjE3NDc3NzQ4NDR9.xkb2QrN5Baw0a0pACZx8Wu2oE-utH99nxm5szI4GpZc
+2025-05-20 22:00:47 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-20 22:00:47 DEBUG HotelService - Fetching all visible hotels.
+2025-05-20 22:00:48 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbkBleGFtcGxlLmNvbSIsInVzZXJfaWQiOjE5LCJyb2xlcyI6W3siYXV0aG9yaXR5IjoiUk9MRV9BRE1JTiJ9XSwiaWF0IjoxNzQ3NzcxMjQ0LCJleHAiOjE3NDc3NzQ4NDR9.navndrIPG4iyXtvjcL_BrGsSNJbgfP5G3SJE6X3rfZs
+2025-05-20 22:00:48 DEBUG JwtRequestFilter - Extracted email: admin@example.com
+2025-05-20 22:00:48 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbkBleGFtcGxlLmNvbSIsInVzZXJfaWQiOjE5LCJyb2xlcyI6W3siYXV0aG9yaXR5IjoiUk9MRV9BRE1JTiJ9XSwiaWF0IjoxNzQ3NzcxMjQ0LCJleHAiOjE3NDc3NzQ4NDR9.navndrIPG4iyXtvjcL_BrGsSNJbgfP5G3SJE6X3rfZs
+2025-05-20 22:00:48 DEBUG JwtRequestFilter - Extracted email: admin@example.com
+2025-05-20 22:00:48 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbkBleGFtcGxlLmNvbSIsInVzZXJfaWQiOjE5LCJyb2xlcyI6W3siYXV0aG9yaXR5IjoiUk9MRV9BRE1JTiJ9XSwiaWF0IjoxNzQ3NzcxMjQ0LCJleHAiOjE3NDc3NzQ4NDR9.navndrIPG4iyXtvjcL_BrGsSNJbgfP5G3SJE6X3rfZs
+2025-05-20 22:00:48 DEBUG JwtRequestFilter - Extracted email: admin@example.com
+2025-05-20 22:00:50 DEBUG HotelService - Fetching amenities for hotel ID 2
+2025-05-20 22:00:50 DEBUG HotelService - Debugging log test
+2025-05-20 22:00:50 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbkBleGFtcGxlLmNvbSIsInVzZXJfaWQiOjE5LCJyb2xlcyI6W3siYXV0aG9yaXR5IjoiUk9MRV9BRE1JTiJ9XSwiaWF0IjoxNzQ3NzcxMjQ0LCJleHAiOjE3NDc3NzQ4NDR9.navndrIPG4iyXtvjcL_BrGsSNJbgfP5G3SJE6X3rfZs
+2025-05-20 22:00:50 DEBUG JwtRequestFilter - Extracted email: admin@example.com
+2025-05-20 22:00:51 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjozNCwicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3NzcxMjQ0LCJleHAiOjE3NDc3NzQ4NDR9.xkb2QrN5Baw0a0pACZx8Wu2oE-utH99nxm5szI4GpZc
+2025-05-20 22:00:51 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-20 22:00:53 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjozNCwicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3NzcxMjQ0LCJleHAiOjE3NDc3NzQ4NDR9.xkb2QrN5Baw0a0pACZx8Wu2oE-utH99nxm5szI4GpZc
+2025-05-20 22:00:53 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-20 22:00:54 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjozNCwicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3NzcxMjQ0LCJleHAiOjE3NDc3NzQ4NDR9.xkb2QrN5Baw0a0pACZx8Wu2oE-utH99nxm5szI4GpZc
+2025-05-20 22:00:54 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-20 22:00:54 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjozNCwicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3NzcxMjQ0LCJleHAiOjE3NDc3NzQ4NDR9.xkb2QrN5Baw0a0pACZx8Wu2oE-utH99nxm5szI4GpZc
+2025-05-20 22:00:54 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-20 22:00:54 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjozNCwicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3NzcxMjQ0LCJleHAiOjE3NDc3NzQ4NDR9.xkb2QrN5Baw0a0pACZx8Wu2oE-utH99nxm5szI4GpZc
+2025-05-20 22:00:54 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-20 22:00:55 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjozNCwicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3NzcxMjQ0LCJleHAiOjE3NDc3NzQ4NDR9.xkb2QrN5Baw0a0pACZx8Wu2oE-utH99nxm5szI4GpZc
+2025-05-20 22:00:55 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-20 22:00:55 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjozNCwicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3NzcxMjQ0LCJleHAiOjE3NDc3NzQ4NDR9.xkb2QrN5Baw0a0pACZx8Wu2oE-utH99nxm5szI4GpZc
+2025-05-20 22:00:55 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-20 22:00:56 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjozNCwicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3NzcxMjQ0LCJleHAiOjE3NDc3NzQ4NDR9.xkb2QrN5Baw0a0pACZx8Wu2oE-utH99nxm5szI4GpZc
+2025-05-20 22:00:56 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-20 22:00:57 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjozNCwicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3NzcxMjQ0LCJleHAiOjE3NDc3NzQ4NDR9.xkb2QrN5Baw0a0pACZx8Wu2oE-utH99nxm5szI4GpZc
+2025-05-20 22:00:57 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-20 22:00:58 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjozNCwicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3NzcxMjQ0LCJleHAiOjE3NDc3NzQ4NDR9.xkb2QrN5Baw0a0pACZx8Wu2oE-utH99nxm5szI4GpZc
+2025-05-20 22:00:58 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-20 22:00:59 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjozNCwicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3NzcxMjQ0LCJleHAiOjE3NDc3NzQ4NDR9.xkb2QrN5Baw0a0pACZx8Wu2oE-utH99nxm5szI4GpZc
+2025-05-20 22:00:59 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-20 22:01:00 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbkBleGFtcGxlLmNvbSIsInVzZXJfaWQiOjE5LCJyb2xlcyI6W3siYXV0aG9yaXR5IjoiUk9MRV9BRE1JTiJ9XSwiaWF0IjoxNzQ3NzcxMjQ0LCJleHAiOjE3NDc3NzQ4NDR9.navndrIPG4iyXtvjcL_BrGsSNJbgfP5G3SJE6X3rfZs
+2025-05-20 22:01:00 DEBUG JwtRequestFilter - Extracted email: admin@example.com
+2025-05-20 22:01:02 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbkBleGFtcGxlLmNvbSIsInVzZXJfaWQiOjE5LCJyb2xlcyI6W3siYXV0aG9yaXR5IjoiUk9MRV9BRE1JTiJ9XSwiaWF0IjoxNzQ3NzcxMjQ0LCJleHAiOjE3NDc3NzQ4NDR9.navndrIPG4iyXtvjcL_BrGsSNJbgfP5G3SJE6X3rfZs
+2025-05-20 22:01:02 DEBUG JwtRequestFilter - Extracted email: admin@example.com
+2025-05-20 22:01:03 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbkBleGFtcGxlLmNvbSIsInVzZXJfaWQiOjE5LCJyb2xlcyI6W3siYXV0aG9yaXR5IjoiUk9MRV9BRE1JTiJ9XSwiaWF0IjoxNzQ3NzcxMjQ0LCJleHAiOjE3NDc3NzQ4NDR9.navndrIPG4iyXtvjcL_BrGsSNJbgfP5G3SJE6X3rfZs
+2025-05-20 22:01:03 DEBUG JwtRequestFilter - Extracted email: admin@example.com
+2025-05-20 22:01:04 DEBUG RoomController - Received request to fetch rooms for hotelId: 49 and capacity: 2
+2025-05-20 22:01:04 DEBUG RoomService - Checking if hotel with ID 49 exists
+2025-05-20 22:01:04 DEBUG RoomService - Fetching rooms for hotelId: 49 and capacity: 2
+2025-05-20 22:01:05 DEBUG RoomService - Rooms fetched: [edu.ntnu.group8.stayfinder.entity.Room@b0d565d]
+2025-05-20 22:01:08 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbkBleGFtcGxlLmNvbSIsInVzZXJfaWQiOjE5LCJyb2xlcyI6W3siYXV0aG9yaXR5IjoiUk9MRV9BRE1JTiJ9XSwiaWF0IjoxNzQ3NzcxMjQ0LCJleHAiOjE3NDc3NzQ4NDR9.navndrIPG4iyXtvjcL_BrGsSNJbgfP5G3SJE6X3rfZs
+2025-05-20 22:01:08 DEBUG JwtRequestFilter - Extracted email: admin@example.com
+2025-05-20 22:01:08 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbkBleGFtcGxlLmNvbSIsInVzZXJfaWQiOjE5LCJyb2xlcyI6W3siYXV0aG9yaXR5IjoiUk9MRV9BRE1JTiJ9XSwiaWF0IjoxNzQ3NzcxMjQ0LCJleHAiOjE3NDc3NzQ4NDR9.navndrIPG4iyXtvjcL_BrGsSNJbgfP5G3SJE6X3rfZs
+2025-05-20 22:01:08 DEBUG JwtRequestFilter - Extracted email: admin@example.com
+2025-05-20 22:01:09 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjozNCwicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3NzcxMjQ0LCJleHAiOjE3NDc3NzQ4NDR9.xkb2QrN5Baw0a0pACZx8Wu2oE-utH99nxm5szI4GpZc
+2025-05-20 22:01:09 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-20 22:01:11 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjozNCwicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3NzcxMjQ0LCJleHAiOjE3NDc3NzQ4NDR9.xkb2QrN5Baw0a0pACZx8Wu2oE-utH99nxm5szI4GpZc
+2025-05-20 22:01:11 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-20 22:01:11 DEBUG HotelService - Filtering hotels with request: HotelFilterRequest{destination='Norway', fromDate=2025-09-01, toDate=2025-09-10, numberOfRooms=2, guests=4, requiredAmenities=[Wi-Fi, Business Center], minAveragePrice=100.0, maxAveragePrice=3000.0, sortBy='price', sortDirection='asc'}
+2025-05-20 22:01:11 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbkBleGFtcGxlLmNvbSIsInVzZXJfaWQiOjE5LCJyb2xlcyI6W3siYXV0aG9yaXR5IjoiUk9MRV9BRE1JTiJ9XSwiaWF0IjoxNzQ3NzcxMjQ0LCJleHAiOjE3NDc3NzQ4NDR9.navndrIPG4iyXtvjcL_BrGsSNJbgfP5G3SJE6X3rfZs
+2025-05-20 22:01:11 DEBUG JwtRequestFilter - Extracted email: admin@example.com
+2025-05-20 22:01:12 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjozNCwicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3NzcxMjQ0LCJleHAiOjE3NDc3NzQ4NDR9.xkb2QrN5Baw0a0pACZx8Wu2oE-utH99nxm5szI4GpZc
+2025-05-20 22:01:12 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-20 22:01:27 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbkBleGFtcGxlLmNvbSIsInVzZXJfaWQiOjE5LCJyb2xlcyI6W3siYXV0aG9yaXR5IjoiUk9MRV9BRE1JTiJ9XSwiaWF0IjoxNzQ3NzcxMjQ0LCJleHAiOjE3NDc3NzQ4NDR9.navndrIPG4iyXtvjcL_BrGsSNJbgfP5G3SJE6X3rfZs
+2025-05-20 22:01:27 DEBUG JwtRequestFilter - Extracted email: admin@example.com
+2025-05-20 22:01:33 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbkBleGFtcGxlLmNvbSIsInVzZXJfaWQiOjE5LCJyb2xlcyI6W3siYXV0aG9yaXR5IjoiUk9MRV9BRE1JTiJ9XSwiaWF0IjoxNzQ3NzcxMjQ0LCJleHAiOjE3NDc3NzQ4NDR9.navndrIPG4iyXtvjcL_BrGsSNJbgfP5G3SJE6X3rfZs
+2025-05-20 22:01:33 DEBUG JwtRequestFilter - Extracted email: admin@example.com
+2025-05-20 22:04:10 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbkBleGFtcGxlLmNvbSIsInVzZXJfaWQiOjE5LCJyb2xlcyI6W3siYXV0aG9yaXR5IjoiUk9MRV9BRE1JTiJ9XSwiaWF0IjoxNzQ3NzcxNDUwLCJleHAiOjE3NDc3NzUwNTB9.wSSMIWjwquimovjchm-xKPLBQoEFxal5KdlUOUMW9bU
+2025-05-20 22:04:10 DEBUG JwtRequestFilter - Extracted email: admin@example.com
+2025-05-20 22:04:11 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjozNSwicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3NzcxNDUwLCJleHAiOjE3NDc3NzUwNTB9.O3v_wixk6tsugZsK4IoQ3vwajpAXP9gK0VSn7PolZkk
+2025-05-20 22:04:11 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-20 22:04:11 DEBUG HotelService - Fetching all visible hotels.
+2025-05-20 22:04:12 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbkBleGFtcGxlLmNvbSIsInVzZXJfaWQiOjE5LCJyb2xlcyI6W3siYXV0aG9yaXR5IjoiUk9MRV9BRE1JTiJ9XSwiaWF0IjoxNzQ3NzcxNDUwLCJleHAiOjE3NDc3NzUwNTB9.wSSMIWjwquimovjchm-xKPLBQoEFxal5KdlUOUMW9bU
+2025-05-20 22:04:12 DEBUG JwtRequestFilter - Extracted email: admin@example.com
+2025-05-20 22:04:12 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjozNSwicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3NzcxNDUwLCJleHAiOjE3NDc3NzUwNTB9.O3v_wixk6tsugZsK4IoQ3vwajpAXP9gK0VSn7PolZkk
+2025-05-20 22:04:12 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-20 22:04:12 DEBUG HotelService - Fetching all visible hotels.
+2025-05-20 22:04:13 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbkBleGFtcGxlLmNvbSIsInVzZXJfaWQiOjE5LCJyb2xlcyI6W3siYXV0aG9yaXR5IjoiUk9MRV9BRE1JTiJ9XSwiaWF0IjoxNzQ3NzcxNDUwLCJleHAiOjE3NDc3NzUwNTB9.wSSMIWjwquimovjchm-xKPLBQoEFxal5KdlUOUMW9bU
+2025-05-20 22:04:13 DEBUG JwtRequestFilter - Extracted email: admin@example.com
+2025-05-20 22:04:14 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbkBleGFtcGxlLmNvbSIsInVzZXJfaWQiOjE5LCJyb2xlcyI6W3siYXV0aG9yaXR5IjoiUk9MRV9BRE1JTiJ9XSwiaWF0IjoxNzQ3NzcxNDUwLCJleHAiOjE3NDc3NzUwNTB9.wSSMIWjwquimovjchm-xKPLBQoEFxal5KdlUOUMW9bU
+2025-05-20 22:04:14 DEBUG JwtRequestFilter - Extracted email: admin@example.com
+2025-05-20 22:04:14 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbkBleGFtcGxlLmNvbSIsInVzZXJfaWQiOjE5LCJyb2xlcyI6W3siYXV0aG9yaXR5IjoiUk9MRV9BRE1JTiJ9XSwiaWF0IjoxNzQ3NzcxNDUwLCJleHAiOjE3NDc3NzUwNTB9.wSSMIWjwquimovjchm-xKPLBQoEFxal5KdlUOUMW9bU
+2025-05-20 22:04:14 DEBUG JwtRequestFilter - Extracted email: admin@example.com
+2025-05-20 22:04:15 DEBUG HotelService - Fetching amenities for hotel ID 2
+2025-05-20 22:04:15 DEBUG HotelService - Debugging log test
+2025-05-20 22:04:16 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbkBleGFtcGxlLmNvbSIsInVzZXJfaWQiOjE5LCJyb2xlcyI6W3siYXV0aG9yaXR5IjoiUk9MRV9BRE1JTiJ9XSwiaWF0IjoxNzQ3NzcxNDUwLCJleHAiOjE3NDc3NzUwNTB9.wSSMIWjwquimovjchm-xKPLBQoEFxal5KdlUOUMW9bU
+2025-05-20 22:04:16 DEBUG JwtRequestFilter - Extracted email: admin@example.com
+2025-05-20 22:04:16 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjozNSwicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3NzcxNDUwLCJleHAiOjE3NDc3NzUwNTB9.O3v_wixk6tsugZsK4IoQ3vwajpAXP9gK0VSn7PolZkk
+2025-05-20 22:04:16 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-20 22:04:19 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjozNSwicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3NzcxNDUwLCJleHAiOjE3NDc3NzUwNTB9.O3v_wixk6tsugZsK4IoQ3vwajpAXP9gK0VSn7PolZkk
+2025-05-20 22:04:19 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-20 22:04:19 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjozNSwicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3NzcxNDUwLCJleHAiOjE3NDc3NzUwNTB9.O3v_wixk6tsugZsK4IoQ3vwajpAXP9gK0VSn7PolZkk
+2025-05-20 22:04:19 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-20 22:04:19 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjozNSwicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3NzcxNDUwLCJleHAiOjE3NDc3NzUwNTB9.O3v_wixk6tsugZsK4IoQ3vwajpAXP9gK0VSn7PolZkk
+2025-05-20 22:04:19 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-20 22:04:20 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjozNSwicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3NzcxNDUwLCJleHAiOjE3NDc3NzUwNTB9.O3v_wixk6tsugZsK4IoQ3vwajpAXP9gK0VSn7PolZkk
+2025-05-20 22:04:20 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-20 22:04:20 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjozNSwicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3NzcxNDUwLCJleHAiOjE3NDc3NzUwNTB9.O3v_wixk6tsugZsK4IoQ3vwajpAXP9gK0VSn7PolZkk
+2025-05-20 22:04:20 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-20 22:04:20 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjozNSwicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3NzcxNDUwLCJleHAiOjE3NDc3NzUwNTB9.O3v_wixk6tsugZsK4IoQ3vwajpAXP9gK0VSn7PolZkk
+2025-05-20 22:04:20 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-20 22:04:22 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjozNSwicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3NzcxNDUwLCJleHAiOjE3NDc3NzUwNTB9.O3v_wixk6tsugZsK4IoQ3vwajpAXP9gK0VSn7PolZkk
+2025-05-20 22:04:22 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-20 22:04:22 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjozNSwicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3NzcxNDUwLCJleHAiOjE3NDc3NzUwNTB9.O3v_wixk6tsugZsK4IoQ3vwajpAXP9gK0VSn7PolZkk
+2025-05-20 22:04:22 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-20 22:04:23 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjozNSwicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3NzcxNDUwLCJleHAiOjE3NDc3NzUwNTB9.O3v_wixk6tsugZsK4IoQ3vwajpAXP9gK0VSn7PolZkk
+2025-05-20 22:04:23 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-20 22:04:24 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjozNSwicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3NzcxNDUwLCJleHAiOjE3NDc3NzUwNTB9.O3v_wixk6tsugZsK4IoQ3vwajpAXP9gK0VSn7PolZkk
+2025-05-20 22:04:24 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-20 22:04:25 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbkBleGFtcGxlLmNvbSIsInVzZXJfaWQiOjE5LCJyb2xlcyI6W3siYXV0aG9yaXR5IjoiUk9MRV9BRE1JTiJ9XSwiaWF0IjoxNzQ3NzcxNDUwLCJleHAiOjE3NDc3NzUwNTB9.wSSMIWjwquimovjchm-xKPLBQoEFxal5KdlUOUMW9bU
+2025-05-20 22:04:25 DEBUG JwtRequestFilter - Extracted email: admin@example.com
+2025-05-20 22:04:27 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbkBleGFtcGxlLmNvbSIsInVzZXJfaWQiOjE5LCJyb2xlcyI6W3siYXV0aG9yaXR5IjoiUk9MRV9BRE1JTiJ9XSwiaWF0IjoxNzQ3NzcxNDUwLCJleHAiOjE3NDc3NzUwNTB9.wSSMIWjwquimovjchm-xKPLBQoEFxal5KdlUOUMW9bU
+2025-05-20 22:04:27 DEBUG JwtRequestFilter - Extracted email: admin@example.com
+2025-05-20 22:04:28 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbkBleGFtcGxlLmNvbSIsInVzZXJfaWQiOjE5LCJyb2xlcyI6W3siYXV0aG9yaXR5IjoiUk9MRV9BRE1JTiJ9XSwiaWF0IjoxNzQ3NzcxNDUwLCJleHAiOjE3NDc3NzUwNTB9.wSSMIWjwquimovjchm-xKPLBQoEFxal5KdlUOUMW9bU
+2025-05-20 22:04:28 DEBUG JwtRequestFilter - Extracted email: admin@example.com
+2025-05-20 22:04:29 DEBUG RoomController - Received request to fetch rooms for hotelId: 52 and capacity: 2
+2025-05-20 22:04:29 DEBUG RoomService - Checking if hotel with ID 52 exists
+2025-05-20 22:04:29 DEBUG RoomService - Fetching rooms for hotelId: 52 and capacity: 2
+2025-05-20 22:04:30 DEBUG RoomService - Rooms fetched: [edu.ntnu.group8.stayfinder.entity.Room@5b9902fa]
+2025-05-20 22:04:32 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbkBleGFtcGxlLmNvbSIsInVzZXJfaWQiOjE5LCJyb2xlcyI6W3siYXV0aG9yaXR5IjoiUk9MRV9BRE1JTiJ9XSwiaWF0IjoxNzQ3NzcxNDUwLCJleHAiOjE3NDc3NzUwNTB9.wSSMIWjwquimovjchm-xKPLBQoEFxal5KdlUOUMW9bU
+2025-05-20 22:04:32 DEBUG JwtRequestFilter - Extracted email: admin@example.com
+2025-05-20 22:04:32 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbkBleGFtcGxlLmNvbSIsInVzZXJfaWQiOjE5LCJyb2xlcyI6W3siYXV0aG9yaXR5IjoiUk9MRV9BRE1JTiJ9XSwiaWF0IjoxNzQ3NzcxNDUwLCJleHAiOjE3NDc3NzUwNTB9.wSSMIWjwquimovjchm-xKPLBQoEFxal5KdlUOUMW9bU
+2025-05-20 22:04:32 DEBUG JwtRequestFilter - Extracted email: admin@example.com
+2025-05-20 22:04:33 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjozNSwicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3NzcxNDUwLCJleHAiOjE3NDc3NzUwNTB9.O3v_wixk6tsugZsK4IoQ3vwajpAXP9gK0VSn7PolZkk
+2025-05-20 22:04:33 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-20 22:04:34 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjozNSwicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3NzcxNDUwLCJleHAiOjE3NDc3NzUwNTB9.O3v_wixk6tsugZsK4IoQ3vwajpAXP9gK0VSn7PolZkk
+2025-05-20 22:04:34 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-20 22:04:35 DEBUG HotelService - Filtering hotels with request: HotelFilterRequest{destination='Norway', fromDate=2025-09-01, toDate=2025-09-10, numberOfRooms=2, guests=4, requiredAmenities=[Wi-Fi, Business Center], minAveragePrice=100.0, maxAveragePrice=3000.0, sortBy='price', sortDirection='asc'}
+2025-05-20 22:04:35 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbkBleGFtcGxlLmNvbSIsInVzZXJfaWQiOjE5LCJyb2xlcyI6W3siYXV0aG9yaXR5IjoiUk9MRV9BRE1JTiJ9XSwiaWF0IjoxNzQ3NzcxNDUwLCJleHAiOjE3NDc3NzUwNTB9.wSSMIWjwquimovjchm-xKPLBQoEFxal5KdlUOUMW9bU
+2025-05-20 22:04:35 DEBUG JwtRequestFilter - Extracted email: admin@example.com
+2025-05-20 22:04:36 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjozNSwicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3NzcxNDUwLCJleHAiOjE3NDc3NzUwNTB9.O3v_wixk6tsugZsK4IoQ3vwajpAXP9gK0VSn7PolZkk
+2025-05-20 22:04:36 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-20 22:04:54 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjozNSwicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3NzcxNDUwLCJleHAiOjE3NDc3NzUwNTB9.O3v_wixk6tsugZsK4IoQ3vwajpAXP9gK0VSn7PolZkk
+2025-05-20 22:04:54 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-20 22:04:54 DEBUG HotelService - Fetching all visible hotels.
+2025-05-20 22:05:12 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbkBleGFtcGxlLmNvbSIsInVzZXJfaWQiOjE5LCJyb2xlcyI6W3siYXV0aG9yaXR5IjoiUk9MRV9BRE1JTiJ9XSwiaWF0IjoxNzQ3NzcxNDUwLCJleHAiOjE3NDc3NzUwNTB9.wSSMIWjwquimovjchm-xKPLBQoEFxal5KdlUOUMW9bU
+2025-05-20 22:05:12 DEBUG JwtRequestFilter - Extracted email: admin@example.com
+2025-05-20 22:05:17 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbkBleGFtcGxlLmNvbSIsInVzZXJfaWQiOjE5LCJyb2xlcyI6W3siYXV0aG9yaXR5IjoiUk9MRV9BRE1JTiJ9XSwiaWF0IjoxNzQ3NzcxNDUwLCJleHAiOjE3NDc3NzUwNTB9.wSSMIWjwquimovjchm-xKPLBQoEFxal5KdlUOUMW9bU
+2025-05-20 22:05:17 DEBUG JwtRequestFilter - Extracted email: admin@example.com
+2025-05-20 22:05:23 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbkBleGFtcGxlLmNvbSIsInVzZXJfaWQiOjE5LCJyb2xlcyI6W3siYXV0aG9yaXR5IjoiUk9MRV9BRE1JTiJ9XSwiaWF0IjoxNzQ3NzcxNDUwLCJleHAiOjE3NDc3NzUwNTB9.wSSMIWjwquimovjchm-xKPLBQoEFxal5KdlUOUMW9bU
+2025-05-20 22:05:23 DEBUG JwtRequestFilter - Extracted email: admin@example.com
+2025-05-20 22:05:26 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjozNSwicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3NzcxNDUwLCJleHAiOjE3NDc3NzUwNTB9.O3v_wixk6tsugZsK4IoQ3vwajpAXP9gK0VSn7PolZkk
+2025-05-20 22:05:27 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-20 22:05:27 DEBUG HotelService - Fetching all visible hotels.
+2025-05-20 22:12:14 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbkBleGFtcGxlLmNvbSIsInVzZXJfaWQiOjE5LCJyb2xlcyI6W3siYXV0aG9yaXR5IjoiUk9MRV9BRE1JTiJ9XSwiaWF0IjoxNzQ3NzcxNDUwLCJleHAiOjE3NDc3NzUwNTB9.wSSMIWjwquimovjchm-xKPLBQoEFxal5KdlUOUMW9bU
+2025-05-20 22:12:14 DEBUG JwtRequestFilter - Extracted email: admin@example.com
+2025-05-20 22:12:19 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbkBleGFtcGxlLmNvbSIsInVzZXJfaWQiOjE5LCJyb2xlcyI6W3siYXV0aG9yaXR5IjoiUk9MRV9BRE1JTiJ9XSwiaWF0IjoxNzQ3NzcxNDUwLCJleHAiOjE3NDc3NzUwNTB9.wSSMIWjwquimovjchm-xKPLBQoEFxal5KdlUOUMW9bU
+2025-05-20 22:12:19 DEBUG JwtRequestFilter - Extracted email: admin@example.com
+2025-05-20 22:12:22 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjozNSwicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3NzcxNDUwLCJleHAiOjE3NDc3NzUwNTB9.O3v_wixk6tsugZsK4IoQ3vwajpAXP9gK0VSn7PolZkk
+2025-05-20 22:12:22 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-20 22:12:22 DEBUG HotelService - Fetching all visible hotels.
+2025-05-20 22:14:24 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbkBleGFtcGxlLmNvbSIsInVzZXJfaWQiOjE5LCJyb2xlcyI6W3siYXV0aG9yaXR5IjoiUk9MRV9BRE1JTiJ9XSwiaWF0IjoxNzQ3NzcxNDUwLCJleHAiOjE3NDc3NzUwNTB9.wSSMIWjwquimovjchm-xKPLBQoEFxal5KdlUOUMW9bU
+2025-05-20 22:14:24 DEBUG JwtRequestFilter - Extracted email: admin@example.com
+2025-05-20 22:14:36 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjozNSwicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3NzcxNDUwLCJleHAiOjE3NDc3NzUwNTB9.O3v_wixk6tsugZsK4IoQ3vwajpAXP9gK0VSn7PolZkk
+2025-05-20 22:14:36 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-20 22:14:36 DEBUG HotelService - Fetching all visible hotels.
+2025-05-20 22:15:28 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjozNSwicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3NzcxNDUwLCJleHAiOjE3NDc3NzUwNTB9.O3v_wixk6tsugZsK4IoQ3vwajpAXP9gK0VSn7PolZkk
+2025-05-20 22:15:28 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-20 22:15:28 DEBUG HotelService - Fetching all visible hotels.
+2025-05-20 22:16:01 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbkBleGFtcGxlLmNvbSIsInVzZXJfaWQiOjE5LCJyb2xlcyI6W3siYXV0aG9yaXR5IjoiUk9MRV9BRE1JTiJ9XSwiaWF0IjoxNzQ3NzcxNDUwLCJleHAiOjE3NDc3NzUwNTB9.wSSMIWjwquimovjchm-xKPLBQoEFxal5KdlUOUMW9bU
+2025-05-20 22:16:01 DEBUG JwtRequestFilter - Extracted email: admin@example.com
+2025-05-20 22:16:06 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjozNSwicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3NzcxNDUwLCJleHAiOjE3NDc3NzUwNTB9.O3v_wixk6tsugZsK4IoQ3vwajpAXP9gK0VSn7PolZkk
+2025-05-20 22:16:06 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-20 22:16:06 DEBUG HotelService - Fetching all visible hotels.
+2025-05-20 22:17:08 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjozNSwicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3NzcxNDUwLCJleHAiOjE3NDc3NzUwNTB9.O3v_wixk6tsugZsK4IoQ3vwajpAXP9gK0VSn7PolZkk
+2025-05-20 22:17:08 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-20 22:17:08 DEBUG HotelService - Fetching all visible hotels.
+2025-05-20 22:17:51 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbkBleGFtcGxlLmNvbSIsInVzZXJfaWQiOjE5LCJyb2xlcyI6W3siYXV0aG9yaXR5IjoiUk9MRV9BRE1JTiJ9XSwiaWF0IjoxNzQ3NzcxNDUwLCJleHAiOjE3NDc3NzUwNTB9.wSSMIWjwquimovjchm-xKPLBQoEFxal5KdlUOUMW9bU
+2025-05-20 22:17:51 DEBUG JwtRequestFilter - Extracted email: admin@example.com
+2025-05-20 22:17:54 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjozNSwicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3NzcxNDUwLCJleHAiOjE3NDc3NzUwNTB9.O3v_wixk6tsugZsK4IoQ3vwajpAXP9gK0VSn7PolZkk
+2025-05-20 22:17:54 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-20 22:17:54 DEBUG HotelService - Fetching all visible hotels.
+2025-05-20 22:18:01 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjozNSwicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3NzcxNDUwLCJleHAiOjE3NDc3NzUwNTB9.O3v_wixk6tsugZsK4IoQ3vwajpAXP9gK0VSn7PolZkk
+2025-05-20 22:18:02 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-20 22:18:02 DEBUG HotelService - Fetching all visible hotels.
+2025-05-20 22:18:18 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbkBleGFtcGxlLmNvbSIsInVzZXJfaWQiOjE5LCJyb2xlcyI6W3siYXV0aG9yaXR5IjoiUk9MRV9BRE1JTiJ9XSwiaWF0IjoxNzQ3NzcxNDUwLCJleHAiOjE3NDc3NzUwNTB9.wSSMIWjwquimovjchm-xKPLBQoEFxal5KdlUOUMW9bU
+2025-05-20 22:18:18 DEBUG JwtRequestFilter - Extracted email: admin@example.com
+2025-05-20 22:18:21 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjozNSwicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3NzcxNDUwLCJleHAiOjE3NDc3NzUwNTB9.O3v_wixk6tsugZsK4IoQ3vwajpAXP9gK0VSn7PolZkk
+2025-05-20 22:18:21 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-20 22:18:21 DEBUG HotelService - Fetching all visible hotels.
+2025-05-20 22:18:27 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbkBleGFtcGxlLmNvbSIsInVzZXJfaWQiOjE5LCJyb2xlcyI6W3siYXV0aG9yaXR5IjoiUk9MRV9BRE1JTiJ9XSwiaWF0IjoxNzQ3NzcxNDUwLCJleHAiOjE3NDc3NzUwNTB9.wSSMIWjwquimovjchm-xKPLBQoEFxal5KdlUOUMW9bU
+2025-05-20 22:18:27 DEBUG JwtRequestFilter - Extracted email: admin@example.com
+2025-05-20 22:18:32 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjozNSwicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3NzcxNDUwLCJleHAiOjE3NDc3NzUwNTB9.O3v_wixk6tsugZsK4IoQ3vwajpAXP9gK0VSn7PolZkk
+2025-05-20 22:18:32 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-20 22:18:32 DEBUG HotelService - Fetching all visible hotels.
+2025-05-20 22:19:15 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbkBleGFtcGxlLmNvbSIsInVzZXJfaWQiOjE5LCJyb2xlcyI6W3siYXV0aG9yaXR5IjoiUk9MRV9BRE1JTiJ9XSwiaWF0IjoxNzQ3NzcyMzU1LCJleHAiOjE3NDc3NzU5NTV9.j3qvxuv8ft4sjGOEY3KzW3Fds3prBMBNWcMIiwH15cQ
+2025-05-20 22:19:15 DEBUG JwtRequestFilter - Extracted email: admin@example.com
+2025-05-20 22:19:16 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjozNiwicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3NzcyMzU1LCJleHAiOjE3NDc3NzU5NTV9.2FUWnB8gKzEXnV1zyZf9uYlsOn-o06DsNbNylbw113Q
+2025-05-20 22:19:16 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-20 22:19:16 DEBUG HotelService - Fetching all visible hotels.
+2025-05-20 22:19:17 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbkBleGFtcGxlLmNvbSIsInVzZXJfaWQiOjE5LCJyb2xlcyI6W3siYXV0aG9yaXR5IjoiUk9MRV9BRE1JTiJ9XSwiaWF0IjoxNzQ3NzcyMzU1LCJleHAiOjE3NDc3NzU5NTV9.j3qvxuv8ft4sjGOEY3KzW3Fds3prBMBNWcMIiwH15cQ
+2025-05-20 22:19:17 DEBUG JwtRequestFilter - Extracted email: admin@example.com
+2025-05-20 22:19:17 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjozNiwicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3NzcyMzU1LCJleHAiOjE3NDc3NzU5NTV9.2FUWnB8gKzEXnV1zyZf9uYlsOn-o06DsNbNylbw113Q
+2025-05-20 22:19:17 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-20 22:19:17 DEBUG HotelService - Fetching all visible hotels.
+2025-05-20 22:19:18 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbkBleGFtcGxlLmNvbSIsInVzZXJfaWQiOjE5LCJyb2xlcyI6W3siYXV0aG9yaXR5IjoiUk9MRV9BRE1JTiJ9XSwiaWF0IjoxNzQ3NzcyMzU1LCJleHAiOjE3NDc3NzU5NTV9.j3qvxuv8ft4sjGOEY3KzW3Fds3prBMBNWcMIiwH15cQ
+2025-05-20 22:19:18 DEBUG JwtRequestFilter - Extracted email: admin@example.com
+2025-05-20 22:19:19 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbkBleGFtcGxlLmNvbSIsInVzZXJfaWQiOjE5LCJyb2xlcyI6W3siYXV0aG9yaXR5IjoiUk9MRV9BRE1JTiJ9XSwiaWF0IjoxNzQ3NzcyMzU1LCJleHAiOjE3NDc3NzU5NTV9.j3qvxuv8ft4sjGOEY3KzW3Fds3prBMBNWcMIiwH15cQ
+2025-05-20 22:19:19 DEBUG JwtRequestFilter - Extracted email: admin@example.com
+2025-05-20 22:19:19 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbkBleGFtcGxlLmNvbSIsInVzZXJfaWQiOjE5LCJyb2xlcyI6W3siYXV0aG9yaXR5IjoiUk9MRV9BRE1JTiJ9XSwiaWF0IjoxNzQ3NzcyMzU1LCJleHAiOjE3NDc3NzU5NTV9.j3qvxuv8ft4sjGOEY3KzW3Fds3prBMBNWcMIiwH15cQ
+2025-05-20 22:19:19 DEBUG JwtRequestFilter - Extracted email: admin@example.com
+2025-05-20 22:19:20 DEBUG HotelService - Fetching amenities for hotel ID 2
+2025-05-20 22:19:20 DEBUG HotelService - Debugging log test
+2025-05-20 22:19:21 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbkBleGFtcGxlLmNvbSIsInVzZXJfaWQiOjE5LCJyb2xlcyI6W3siYXV0aG9yaXR5IjoiUk9MRV9BRE1JTiJ9XSwiaWF0IjoxNzQ3NzcyMzU1LCJleHAiOjE3NDc3NzU5NTV9.j3qvxuv8ft4sjGOEY3KzW3Fds3prBMBNWcMIiwH15cQ
+2025-05-20 22:19:21 DEBUG JwtRequestFilter - Extracted email: admin@example.com
+2025-05-20 22:19:21 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjozNiwicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3NzcyMzU1LCJleHAiOjE3NDc3NzU5NTV9.2FUWnB8gKzEXnV1zyZf9uYlsOn-o06DsNbNylbw113Q
+2025-05-20 22:19:21 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-20 22:19:24 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjozNiwicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3NzcyMzU1LCJleHAiOjE3NDc3NzU5NTV9.2FUWnB8gKzEXnV1zyZf9uYlsOn-o06DsNbNylbw113Q
+2025-05-20 22:19:24 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-20 22:19:24 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjozNiwicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3NzcyMzU1LCJleHAiOjE3NDc3NzU5NTV9.2FUWnB8gKzEXnV1zyZf9uYlsOn-o06DsNbNylbw113Q
+2025-05-20 22:19:24 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-20 22:19:24 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjozNiwicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3NzcyMzU1LCJleHAiOjE3NDc3NzU5NTV9.2FUWnB8gKzEXnV1zyZf9uYlsOn-o06DsNbNylbw113Q
+2025-05-20 22:19:24 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-20 22:19:25 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjozNiwicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3NzcyMzU1LCJleHAiOjE3NDc3NzU5NTV9.2FUWnB8gKzEXnV1zyZf9uYlsOn-o06DsNbNylbw113Q
+2025-05-20 22:19:25 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-20 22:19:25 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjozNiwicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3NzcyMzU1LCJleHAiOjE3NDc3NzU5NTV9.2FUWnB8gKzEXnV1zyZf9uYlsOn-o06DsNbNylbw113Q
+2025-05-20 22:19:25 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-20 22:19:26 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjozNiwicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3NzcyMzU1LCJleHAiOjE3NDc3NzU5NTV9.2FUWnB8gKzEXnV1zyZf9uYlsOn-o06DsNbNylbw113Q
+2025-05-20 22:19:26 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-20 22:19:27 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjozNiwicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3NzcyMzU1LCJleHAiOjE3NDc3NzU5NTV9.2FUWnB8gKzEXnV1zyZf9uYlsOn-o06DsNbNylbw113Q
+2025-05-20 22:19:27 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-20 22:19:28 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjozNiwicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3NzcyMzU1LCJleHAiOjE3NDc3NzU5NTV9.2FUWnB8gKzEXnV1zyZf9uYlsOn-o06DsNbNylbw113Q
+2025-05-20 22:19:28 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-20 22:19:29 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjozNiwicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3NzcyMzU1LCJleHAiOjE3NDc3NzU5NTV9.2FUWnB8gKzEXnV1zyZf9uYlsOn-o06DsNbNylbw113Q
+2025-05-20 22:19:29 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-20 22:19:30 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjozNiwicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3NzcyMzU1LCJleHAiOjE3NDc3NzU5NTV9.2FUWnB8gKzEXnV1zyZf9uYlsOn-o06DsNbNylbw113Q
+2025-05-20 22:19:30 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-20 22:19:31 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbkBleGFtcGxlLmNvbSIsInVzZXJfaWQiOjE5LCJyb2xlcyI6W3siYXV0aG9yaXR5IjoiUk9MRV9BRE1JTiJ9XSwiaWF0IjoxNzQ3NzcyMzU1LCJleHAiOjE3NDc3NzU5NTV9.j3qvxuv8ft4sjGOEY3KzW3Fds3prBMBNWcMIiwH15cQ
+2025-05-20 22:19:31 DEBUG JwtRequestFilter - Extracted email: admin@example.com
+2025-05-20 22:19:32 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbkBleGFtcGxlLmNvbSIsInVzZXJfaWQiOjE5LCJyb2xlcyI6W3siYXV0aG9yaXR5IjoiUk9MRV9BRE1JTiJ9XSwiaWF0IjoxNzQ3NzcyMzU1LCJleHAiOjE3NDc3NzU5NTV9.j3qvxuv8ft4sjGOEY3KzW3Fds3prBMBNWcMIiwH15cQ
+2025-05-20 22:19:32 DEBUG JwtRequestFilter - Extracted email: admin@example.com
+2025-05-20 22:19:33 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbkBleGFtcGxlLmNvbSIsInVzZXJfaWQiOjE5LCJyb2xlcyI6W3siYXV0aG9yaXR5IjoiUk9MRV9BRE1JTiJ9XSwiaWF0IjoxNzQ3NzcyMzU1LCJleHAiOjE3NDc3NzU5NTV9.j3qvxuv8ft4sjGOEY3KzW3Fds3prBMBNWcMIiwH15cQ
+2025-05-20 22:19:33 DEBUG JwtRequestFilter - Extracted email: admin@example.com
+2025-05-20 22:19:35 DEBUG RoomController - Received request to fetch rooms for hotelId: 53 and capacity: 2
+2025-05-20 22:19:35 DEBUG RoomService - Checking if hotel with ID 53 exists
+2025-05-20 22:19:35 DEBUG RoomService - Fetching rooms for hotelId: 53 and capacity: 2
+2025-05-20 22:19:35 DEBUG RoomService - Rooms fetched: [edu.ntnu.group8.stayfinder.entity.Room@6f41e2b2]
+2025-05-20 22:19:38 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbkBleGFtcGxlLmNvbSIsInVzZXJfaWQiOjE5LCJyb2xlcyI6W3siYXV0aG9yaXR5IjoiUk9MRV9BRE1JTiJ9XSwiaWF0IjoxNzQ3NzcyMzU1LCJleHAiOjE3NDc3NzU5NTV9.j3qvxuv8ft4sjGOEY3KzW3Fds3prBMBNWcMIiwH15cQ
+2025-05-20 22:19:38 DEBUG JwtRequestFilter - Extracted email: admin@example.com
+2025-05-20 22:19:39 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbkBleGFtcGxlLmNvbSIsInVzZXJfaWQiOjE5LCJyb2xlcyI6W3siYXV0aG9yaXR5IjoiUk9MRV9BRE1JTiJ9XSwiaWF0IjoxNzQ3NzcyMzU1LCJleHAiOjE3NDc3NzU5NTV9.j3qvxuv8ft4sjGOEY3KzW3Fds3prBMBNWcMIiwH15cQ
+2025-05-20 22:19:39 DEBUG JwtRequestFilter - Extracted email: admin@example.com
+2025-05-20 22:19:39 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjozNiwicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3NzcyMzU1LCJleHAiOjE3NDc3NzU5NTV9.2FUWnB8gKzEXnV1zyZf9uYlsOn-o06DsNbNylbw113Q
+2025-05-20 22:19:39 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-20 22:19:41 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjozNiwicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3NzcyMzU1LCJleHAiOjE3NDc3NzU5NTV9.2FUWnB8gKzEXnV1zyZf9uYlsOn-o06DsNbNylbw113Q
+2025-05-20 22:19:41 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-20 22:19:41 DEBUG HotelService - Filtering hotels with request: HotelFilterRequest{destination='Norway', fromDate=2025-09-01, toDate=2025-09-10, numberOfRooms=2, guests=4, requiredAmenities=[Wi-Fi, Business Center], minAveragePrice=100.0, maxAveragePrice=3000.0, sortBy='price', sortDirection='asc'}
+2025-05-20 22:19:41 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbkBleGFtcGxlLmNvbSIsInVzZXJfaWQiOjE5LCJyb2xlcyI6W3siYXV0aG9yaXR5IjoiUk9MRV9BRE1JTiJ9XSwiaWF0IjoxNzQ3NzcyMzU1LCJleHAiOjE3NDc3NzU5NTV9.j3qvxuv8ft4sjGOEY3KzW3Fds3prBMBNWcMIiwH15cQ
+2025-05-20 22:19:41 DEBUG JwtRequestFilter - Extracted email: admin@example.com
+2025-05-20 22:19:42 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjozNiwicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3NzcyMzU1LCJleHAiOjE3NDc3NzU5NTV9.2FUWnB8gKzEXnV1zyZf9uYlsOn-o06DsNbNylbw113Q
+2025-05-20 22:19:42 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-20 22:20:12 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbkBleGFtcGxlLmNvbSIsInVzZXJfaWQiOjE5LCJyb2xlcyI6W3siYXV0aG9yaXR5IjoiUk9MRV9BRE1JTiJ9XSwiaWF0IjoxNzQ3NzcyMzU1LCJleHAiOjE3NDc3NzU5NTV9.j3qvxuv8ft4sjGOEY3KzW3Fds3prBMBNWcMIiwH15cQ
+2025-05-20 22:20:12 DEBUG JwtRequestFilter - Extracted email: admin@example.com
+2025-05-20 22:20:19 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjozNiwicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3NzcyMzU1LCJleHAiOjE3NDc3NzU5NTV9.2FUWnB8gKzEXnV1zyZf9uYlsOn-o06DsNbNylbw113Q
+2025-05-20 22:20:19 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-20 22:20:20 DEBUG HotelService - Fetching all visible hotels.
+2025-05-20 22:20:24 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbkBleGFtcGxlLmNvbSIsInVzZXJfaWQiOjE5LCJyb2xlcyI6W3siYXV0aG9yaXR5IjoiUk9MRV9BRE1JTiJ9XSwiaWF0IjoxNzQ3NzcyMzU1LCJleHAiOjE3NDc3NzU5NTV9.j3qvxuv8ft4sjGOEY3KzW3Fds3prBMBNWcMIiwH15cQ
+2025-05-20 22:20:24 DEBUG JwtRequestFilter - Extracted email: admin@example.com
+2025-05-20 22:20:27 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjozNiwicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3NzcyMzU1LCJleHAiOjE3NDc3NzU5NTV9.2FUWnB8gKzEXnV1zyZf9uYlsOn-o06DsNbNylbw113Q
+2025-05-20 22:20:27 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-20 22:20:28 DEBUG HotelService - Fetching all visible hotels.
+2025-05-20 22:20:31 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbkBleGFtcGxlLmNvbSIsInVzZXJfaWQiOjE5LCJyb2xlcyI6W3siYXV0aG9yaXR5IjoiUk9MRV9BRE1JTiJ9XSwiaWF0IjoxNzQ3NzcyMzU1LCJleHAiOjE3NDc3NzU5NTV9.j3qvxuv8ft4sjGOEY3KzW3Fds3prBMBNWcMIiwH15cQ
+2025-05-20 22:20:31 DEBUG JwtRequestFilter - Extracted email: admin@example.com
+2025-05-20 22:20:38 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjozNiwicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3NzcyMzU1LCJleHAiOjE3NDc3NzU5NTV9.2FUWnB8gKzEXnV1zyZf9uYlsOn-o06DsNbNylbw113Q
+2025-05-20 22:20:38 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-20 22:20:38 DEBUG HotelService - Fetching all visible hotels.
+2025-05-20 22:20:42 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbkBleGFtcGxlLmNvbSIsInVzZXJfaWQiOjE5LCJyb2xlcyI6W3siYXV0aG9yaXR5IjoiUk9MRV9BRE1JTiJ9XSwiaWF0IjoxNzQ3NzcyMzU1LCJleHAiOjE3NDc3NzU5NTV9.j3qvxuv8ft4sjGOEY3KzW3Fds3prBMBNWcMIiwH15cQ
+2025-05-20 22:20:42 DEBUG JwtRequestFilter - Extracted email: admin@example.com
+2025-05-20 22:21:54 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbkBleGFtcGxlLmNvbSIsInVzZXJfaWQiOjE5LCJyb2xlcyI6W3siYXV0aG9yaXR5IjoiUk9MRV9BRE1JTiJ9XSwiaWF0IjoxNzQ3NzcyMzU1LCJleHAiOjE3NDc3NzU5NTV9.j3qvxuv8ft4sjGOEY3KzW3Fds3prBMBNWcMIiwH15cQ
+2025-05-20 22:21:54 DEBUG JwtRequestFilter - Extracted email: admin@example.com
+2025-05-20 22:22:01 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjozNiwicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3NzcyMzU1LCJleHAiOjE3NDc3NzU5NTV9.2FUWnB8gKzEXnV1zyZf9uYlsOn-o06DsNbNylbw113Q
+2025-05-20 22:22:01 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-20 22:22:01 DEBUG HotelService - Fetching all visible hotels.
+2025-05-20 22:22:11 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbkBleGFtcGxlLmNvbSIsInVzZXJfaWQiOjE5LCJyb2xlcyI6W3siYXV0aG9yaXR5IjoiUk9MRV9BRE1JTiJ9XSwiaWF0IjoxNzQ3NzcyMzU1LCJleHAiOjE3NDc3NzU5NTV9.j3qvxuv8ft4sjGOEY3KzW3Fds3prBMBNWcMIiwH15cQ
+2025-05-20 22:22:11 DEBUG JwtRequestFilter - Extracted email: admin@example.com
+2025-05-20 22:22:37 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbkBleGFtcGxlLmNvbSIsInVzZXJfaWQiOjE5LCJyb2xlcyI6W3siYXV0aG9yaXR5IjoiUk9MRV9BRE1JTiJ9XSwiaWF0IjoxNzQ3NzcyNTU3LCJleHAiOjE3NDc3NzYxNTd9.H2FSs-oMNVX7KtXY8cMmDoaWBwrgezfy0cKXPszwDXI
+2025-05-20 22:22:37 DEBUG JwtRequestFilter - Extracted email: admin@example.com
+2025-05-20 22:22:37 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjozNywicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3NzcyNTU2LCJleHAiOjE3NDc3NzYxNTZ9.r9rTeON7qe7Zuge51P7Fp2MD1c--mZChWLumq4s4X8Y
+2025-05-20 22:22:37 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-20 22:22:37 DEBUG HotelService - Fetching all visible hotels.
+2025-05-20 22:22:38 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbkBleGFtcGxlLmNvbSIsInVzZXJfaWQiOjE5LCJyb2xlcyI6W3siYXV0aG9yaXR5IjoiUk9MRV9BRE1JTiJ9XSwiaWF0IjoxNzQ3NzcyNTU3LCJleHAiOjE3NDc3NzYxNTd9.H2FSs-oMNVX7KtXY8cMmDoaWBwrgezfy0cKXPszwDXI
+2025-05-20 22:22:38 DEBUG JwtRequestFilter - Extracted email: admin@example.com
+2025-05-20 22:22:38 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjozNywicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3NzcyNTU2LCJleHAiOjE3NDc3NzYxNTZ9.r9rTeON7qe7Zuge51P7Fp2MD1c--mZChWLumq4s4X8Y
+2025-05-20 22:22:38 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-20 22:22:38 DEBUG HotelService - Fetching all visible hotels.
+2025-05-20 22:22:39 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbkBleGFtcGxlLmNvbSIsInVzZXJfaWQiOjE5LCJyb2xlcyI6W3siYXV0aG9yaXR5IjoiUk9MRV9BRE1JTiJ9XSwiaWF0IjoxNzQ3NzcyNTU3LCJleHAiOjE3NDc3NzYxNTd9.H2FSs-oMNVX7KtXY8cMmDoaWBwrgezfy0cKXPszwDXI
+2025-05-20 22:22:39 DEBUG JwtRequestFilter - Extracted email: admin@example.com
+2025-05-20 22:22:40 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbkBleGFtcGxlLmNvbSIsInVzZXJfaWQiOjE5LCJyb2xlcyI6W3siYXV0aG9yaXR5IjoiUk9MRV9BRE1JTiJ9XSwiaWF0IjoxNzQ3NzcyNTU3LCJleHAiOjE3NDc3NzYxNTd9.H2FSs-oMNVX7KtXY8cMmDoaWBwrgezfy0cKXPszwDXI
+2025-05-20 22:22:40 DEBUG JwtRequestFilter - Extracted email: admin@example.com
+2025-05-20 22:22:40 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbkBleGFtcGxlLmNvbSIsInVzZXJfaWQiOjE5LCJyb2xlcyI6W3siYXV0aG9yaXR5IjoiUk9MRV9BRE1JTiJ9XSwiaWF0IjoxNzQ3NzcyNTU3LCJleHAiOjE3NDc3NzYxNTd9.H2FSs-oMNVX7KtXY8cMmDoaWBwrgezfy0cKXPszwDXI
+2025-05-20 22:22:40 DEBUG JwtRequestFilter - Extracted email: admin@example.com
+2025-05-20 22:22:41 DEBUG HotelService - Fetching amenities for hotel ID 2
+2025-05-20 22:22:41 DEBUG HotelService - Debugging log test
+2025-05-20 22:22:42 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbkBleGFtcGxlLmNvbSIsInVzZXJfaWQiOjE5LCJyb2xlcyI6W3siYXV0aG9yaXR5IjoiUk9MRV9BRE1JTiJ9XSwiaWF0IjoxNzQ3NzcyNTU3LCJleHAiOjE3NDc3NzYxNTd9.H2FSs-oMNVX7KtXY8cMmDoaWBwrgezfy0cKXPszwDXI
+2025-05-20 22:22:42 DEBUG JwtRequestFilter - Extracted email: admin@example.com
+2025-05-20 22:22:43 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjozNywicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3NzcyNTU2LCJleHAiOjE3NDc3NzYxNTZ9.r9rTeON7qe7Zuge51P7Fp2MD1c--mZChWLumq4s4X8Y
+2025-05-20 22:22:43 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-20 22:22:45 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjozNywicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3NzcyNTU2LCJleHAiOjE3NDc3NzYxNTZ9.r9rTeON7qe7Zuge51P7Fp2MD1c--mZChWLumq4s4X8Y
+2025-05-20 22:22:45 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-20 22:22:45 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjozNywicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3NzcyNTU2LCJleHAiOjE3NDc3NzYxNTZ9.r9rTeON7qe7Zuge51P7Fp2MD1c--mZChWLumq4s4X8Y
+2025-05-20 22:22:45 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-20 22:22:45 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjozNywicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3NzcyNTU2LCJleHAiOjE3NDc3NzYxNTZ9.r9rTeON7qe7Zuge51P7Fp2MD1c--mZChWLumq4s4X8Y
+2025-05-20 22:22:45 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-20 22:22:46 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjozNywicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3NzcyNTU2LCJleHAiOjE3NDc3NzYxNTZ9.r9rTeON7qe7Zuge51P7Fp2MD1c--mZChWLumq4s4X8Y
+2025-05-20 22:22:46 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-20 22:22:46 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjozNywicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3NzcyNTU2LCJleHAiOjE3NDc3NzYxNTZ9.r9rTeON7qe7Zuge51P7Fp2MD1c--mZChWLumq4s4X8Y
+2025-05-20 22:22:46 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-20 22:22:46 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjozNywicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3NzcyNTU2LCJleHAiOjE3NDc3NzYxNTZ9.r9rTeON7qe7Zuge51P7Fp2MD1c--mZChWLumq4s4X8Y
+2025-05-20 22:22:46 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-20 22:22:48 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjozNywicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3NzcyNTU2LCJleHAiOjE3NDc3NzYxNTZ9.r9rTeON7qe7Zuge51P7Fp2MD1c--mZChWLumq4s4X8Y
+2025-05-20 22:22:48 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-20 22:22:49 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjozNywicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3NzcyNTU2LCJleHAiOjE3NDc3NzYxNTZ9.r9rTeON7qe7Zuge51P7Fp2MD1c--mZChWLumq4s4X8Y
+2025-05-20 22:22:49 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-20 22:23:21 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbkBleGFtcGxlLmNvbSIsInVzZXJfaWQiOjE5LCJyb2xlcyI6W3siYXV0aG9yaXR5IjoiUk9MRV9BRE1JTiJ9XSwiaWF0IjoxNzQ3NzcyMzU1LCJleHAiOjE3NDc3NzU5NTV9.j3qvxuv8ft4sjGOEY3KzW3Fds3prBMBNWcMIiwH15cQ
+2025-05-20 22:23:21 DEBUG JwtRequestFilter - Extracted email: admin@example.com
+2025-05-20 22:23:25 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjozNiwicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3NzcyMzU1LCJleHAiOjE3NDc3NzU5NTV9.2FUWnB8gKzEXnV1zyZf9uYlsOn-o06DsNbNylbw113Q
+2025-05-20 22:23:25 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-20 22:23:25 DEBUG HotelService - Fetching all visible hotels.
+2025-05-20 22:23:34 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbkBleGFtcGxlLmNvbSIsInVzZXJfaWQiOjE5LCJyb2xlcyI6W3siYXV0aG9yaXR5IjoiUk9MRV9BRE1JTiJ9XSwiaWF0IjoxNzQ3NzcyMzU1LCJleHAiOjE3NDc3NzU5NTV9.j3qvxuv8ft4sjGOEY3KzW3Fds3prBMBNWcMIiwH15cQ
+2025-05-20 22:23:34 DEBUG JwtRequestFilter - Extracted email: admin@example.com
+2025-05-20 22:23:40 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbkBleGFtcGxlLmNvbSIsInVzZXJfaWQiOjE5LCJyb2xlcyI6W3siYXV0aG9yaXR5IjoiUk9MRV9BRE1JTiJ9XSwiaWF0IjoxNzQ3NzcyMzU1LCJleHAiOjE3NDc3NzU5NTV9.j3qvxuv8ft4sjGOEY3KzW3Fds3prBMBNWcMIiwH15cQ
+2025-05-20 22:23:40 DEBUG JwtRequestFilter - Extracted email: admin@example.com
+2025-05-20 22:23:49 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbkBleGFtcGxlLmNvbSIsInVzZXJfaWQiOjE5LCJyb2xlcyI6W3siYXV0aG9yaXR5IjoiUk9MRV9BRE1JTiJ9XSwiaWF0IjoxNzQ3NzcyMzU1LCJleHAiOjE3NDc3NzU5NTV9.j3qvxuv8ft4sjGOEY3KzW3Fds3prBMBNWcMIiwH15cQ
+2025-05-20 22:23:49 DEBUG JwtRequestFilter - Extracted email: admin@example.com
+2025-05-20 22:23:54 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbkBleGFtcGxlLmNvbSIsInVzZXJfaWQiOjE5LCJyb2xlcyI6W3siYXV0aG9yaXR5IjoiUk9MRV9BRE1JTiJ9XSwiaWF0IjoxNzQ3NzcyMzU1LCJleHAiOjE3NDc3NzU5NTV9.j3qvxuv8ft4sjGOEY3KzW3Fds3prBMBNWcMIiwH15cQ
+2025-05-20 22:23:54 DEBUG JwtRequestFilter - Extracted email: admin@example.com
+2025-05-20 22:23:58 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjozNiwicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3NzcyMzU1LCJleHAiOjE3NDc3NzU5NTV9.2FUWnB8gKzEXnV1zyZf9uYlsOn-o06DsNbNylbw113Q
+2025-05-20 22:23:58 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-20 22:23:58 DEBUG HotelService - Fetching all visible hotels.
+2025-05-20 22:24:08 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbkBleGFtcGxlLmNvbSIsInVzZXJfaWQiOjE5LCJyb2xlcyI6W3siYXV0aG9yaXR5IjoiUk9MRV9BRE1JTiJ9XSwiaWF0IjoxNzQ3NzcyMzU1LCJleHAiOjE3NDc3NzU5NTV9.j3qvxuv8ft4sjGOEY3KzW3Fds3prBMBNWcMIiwH15cQ
+2025-05-20 22:24:08 DEBUG JwtRequestFilter - Extracted email: admin@example.com
+2025-05-20 22:24:20 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbkBleGFtcGxlLmNvbSIsInVzZXJfaWQiOjE5LCJyb2xlcyI6W3siYXV0aG9yaXR5IjoiUk9MRV9BRE1JTiJ9XSwiaWF0IjoxNzQ3NzcyMzU1LCJleHAiOjE3NDc3NzU5NTV9.j3qvxuv8ft4sjGOEY3KzW3Fds3prBMBNWcMIiwH15cQ
+2025-05-20 22:24:20 DEBUG JwtRequestFilter - Extracted email: admin@example.com
+2025-05-20 22:24:29 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbkBleGFtcGxlLmNvbSIsInVzZXJfaWQiOjE5LCJyb2xlcyI6W3siYXV0aG9yaXR5IjoiUk9MRV9BRE1JTiJ9XSwiaWF0IjoxNzQ3NzcyNjY5LCJleHAiOjE3NDc3NzYyNjl9.VCMy5TrwTbw-J9-h1JCHfm3EHkwoQoMyVHcuD8Vl0sg
+2025-05-20 22:24:29 DEBUG JwtRequestFilter - Extracted email: admin@example.com
+2025-05-20 22:24:30 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjozNywicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3NzcyNjY5LCJleHAiOjE3NDc3NzYyNjl9.F8kc_IbDYTU8_iKidCWkF6mh7ovxOOLGPsKEm9ap6WA
+2025-05-20 22:24:30 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-20 22:24:30 DEBUG HotelService - Fetching all visible hotels.
+2025-05-20 22:24:31 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbkBleGFtcGxlLmNvbSIsInVzZXJfaWQiOjE5LCJyb2xlcyI6W3siYXV0aG9yaXR5IjoiUk9MRV9BRE1JTiJ9XSwiaWF0IjoxNzQ3NzcyNjY5LCJleHAiOjE3NDc3NzYyNjl9.VCMy5TrwTbw-J9-h1JCHfm3EHkwoQoMyVHcuD8Vl0sg
+2025-05-20 22:24:31 DEBUG JwtRequestFilter - Extracted email: admin@example.com
+2025-05-20 22:24:31 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjozNywicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3NzcyNjY5LCJleHAiOjE3NDc3NzYyNjl9.F8kc_IbDYTU8_iKidCWkF6mh7ovxOOLGPsKEm9ap6WA
+2025-05-20 22:24:31 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-20 22:24:31 DEBUG HotelService - Fetching all visible hotels.
+2025-05-20 22:24:32 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbkBleGFtcGxlLmNvbSIsInVzZXJfaWQiOjE5LCJyb2xlcyI6W3siYXV0aG9yaXR5IjoiUk9MRV9BRE1JTiJ9XSwiaWF0IjoxNzQ3NzcyNjY5LCJleHAiOjE3NDc3NzYyNjl9.VCMy5TrwTbw-J9-h1JCHfm3EHkwoQoMyVHcuD8Vl0sg
+2025-05-20 22:24:32 DEBUG JwtRequestFilter - Extracted email: admin@example.com
+2025-05-20 22:24:32 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbkBleGFtcGxlLmNvbSIsInVzZXJfaWQiOjE5LCJyb2xlcyI6W3siYXV0aG9yaXR5IjoiUk9MRV9BRE1JTiJ9XSwiaWF0IjoxNzQ3NzcyNjY5LCJleHAiOjE3NDc3NzYyNjl9.VCMy5TrwTbw-J9-h1JCHfm3EHkwoQoMyVHcuD8Vl0sg
+2025-05-20 22:24:32 DEBUG JwtRequestFilter - Extracted email: admin@example.com
+2025-05-20 22:24:32 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbkBleGFtcGxlLmNvbSIsInVzZXJfaWQiOjE5LCJyb2xlcyI6W3siYXV0aG9yaXR5IjoiUk9MRV9BRE1JTiJ9XSwiaWF0IjoxNzQ3NzcyNjY5LCJleHAiOjE3NDc3NzYyNjl9.VCMy5TrwTbw-J9-h1JCHfm3EHkwoQoMyVHcuD8Vl0sg
+2025-05-20 22:24:32 DEBUG JwtRequestFilter - Extracted email: admin@example.com
+2025-05-20 22:24:34 DEBUG HotelService - Fetching amenities for hotel ID 2
+2025-05-20 22:24:34 DEBUG HotelService - Debugging log test
+2025-05-20 22:24:34 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbkBleGFtcGxlLmNvbSIsInVzZXJfaWQiOjE5LCJyb2xlcyI6W3siYXV0aG9yaXR5IjoiUk9MRV9BRE1JTiJ9XSwiaWF0IjoxNzQ3NzcyNjY5LCJleHAiOjE3NDc3NzYyNjl9.VCMy5TrwTbw-J9-h1JCHfm3EHkwoQoMyVHcuD8Vl0sg
+2025-05-20 22:24:34 DEBUG JwtRequestFilter - Extracted email: admin@example.com
+2025-05-20 22:24:35 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjozNywicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3NzcyNjY5LCJleHAiOjE3NDc3NzYyNjl9.F8kc_IbDYTU8_iKidCWkF6mh7ovxOOLGPsKEm9ap6WA
+2025-05-20 22:24:35 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-20 22:24:35 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjozNywicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3NzcyNjY5LCJleHAiOjE3NDc3NzYyNjl9.F8kc_IbDYTU8_iKidCWkF6mh7ovxOOLGPsKEm9ap6WA
+2025-05-20 22:24:35 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-20 22:24:35 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjozNywicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3NzcyNjY5LCJleHAiOjE3NDc3NzYyNjl9.F8kc_IbDYTU8_iKidCWkF6mh7ovxOOLGPsKEm9ap6WA
+2025-05-20 22:24:35 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-20 22:24:35 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjozNywicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3NzcyNjY5LCJleHAiOjE3NDc3NzYyNjl9.F8kc_IbDYTU8_iKidCWkF6mh7ovxOOLGPsKEm9ap6WA
+2025-05-20 22:24:35 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-20 22:24:35 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjozNywicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3NzcyNjY5LCJleHAiOjE3NDc3NzYyNjl9.F8kc_IbDYTU8_iKidCWkF6mh7ovxOOLGPsKEm9ap6WA
+2025-05-20 22:24:35 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-20 22:24:35 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjozNywicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3NzcyNjY5LCJleHAiOjE3NDc3NzYyNjl9.F8kc_IbDYTU8_iKidCWkF6mh7ovxOOLGPsKEm9ap6WA
+2025-05-20 22:24:35 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-20 22:24:35 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjozNywicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3NzcyNjY5LCJleHAiOjE3NDc3NzYyNjl9.F8kc_IbDYTU8_iKidCWkF6mh7ovxOOLGPsKEm9ap6WA
+2025-05-20 22:24:35 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-20 22:24:35 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjozNywicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3NzcyNjY5LCJleHAiOjE3NDc3NzYyNjl9.F8kc_IbDYTU8_iKidCWkF6mh7ovxOOLGPsKEm9ap6WA
+2025-05-20 22:24:35 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-20 22:24:35 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjozNywicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3NzcyNjY5LCJleHAiOjE3NDc3NzYyNjl9.F8kc_IbDYTU8_iKidCWkF6mh7ovxOOLGPsKEm9ap6WA
+2025-05-20 22:24:35 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-20 22:24:36 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjozNywicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3NzcyNjY5LCJleHAiOjE3NDc3NzYyNjl9.F8kc_IbDYTU8_iKidCWkF6mh7ovxOOLGPsKEm9ap6WA
+2025-05-20 22:24:36 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-20 22:24:36 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjozNywicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3NzcyNjY5LCJleHAiOjE3NDc3NzYyNjl9.F8kc_IbDYTU8_iKidCWkF6mh7ovxOOLGPsKEm9ap6WA
+2025-05-20 22:24:36 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-20 22:24:36 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbkBleGFtcGxlLmNvbSIsInVzZXJfaWQiOjE5LCJyb2xlcyI6W3siYXV0aG9yaXR5IjoiUk9MRV9BRE1JTiJ9XSwiaWF0IjoxNzQ3NzcyNjY5LCJleHAiOjE3NDc3NzYyNjl9.VCMy5TrwTbw-J9-h1JCHfm3EHkwoQoMyVHcuD8Vl0sg
+2025-05-20 22:24:36 DEBUG JwtRequestFilter - Extracted email: admin@example.com
+2025-05-20 22:24:36 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbkBleGFtcGxlLmNvbSIsInVzZXJfaWQiOjE5LCJyb2xlcyI6W3siYXV0aG9yaXR5IjoiUk9MRV9BRE1JTiJ9XSwiaWF0IjoxNzQ3NzcyNjY5LCJleHAiOjE3NDc3NzYyNjl9.VCMy5TrwTbw-J9-h1JCHfm3EHkwoQoMyVHcuD8Vl0sg
+2025-05-20 22:24:36 DEBUG JwtRequestFilter - Extracted email: admin@example.com
+2025-05-20 22:24:37 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbkBleGFtcGxlLmNvbSIsInVzZXJfaWQiOjE5LCJyb2xlcyI6W3siYXV0aG9yaXR5IjoiUk9MRV9BRE1JTiJ9XSwiaWF0IjoxNzQ3NzcyNjY5LCJleHAiOjE3NDc3NzYyNjl9.VCMy5TrwTbw-J9-h1JCHfm3EHkwoQoMyVHcuD8Vl0sg
+2025-05-20 22:24:37 DEBUG JwtRequestFilter - Extracted email: admin@example.com
+2025-05-20 22:24:39 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbkBleGFtcGxlLmNvbSIsInVzZXJfaWQiOjE5LCJyb2xlcyI6W3siYXV0aG9yaXR5IjoiUk9MRV9BRE1JTiJ9XSwiaWF0IjoxNzQ3NzcyNjY5LCJleHAiOjE3NDc3NzYyNjl9.VCMy5TrwTbw-J9-h1JCHfm3EHkwoQoMyVHcuD8Vl0sg
+2025-05-20 22:24:39 DEBUG JwtRequestFilter - Extracted email: admin@example.com
+2025-05-20 22:24:39 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbkBleGFtcGxlLmNvbSIsInVzZXJfaWQiOjE5LCJyb2xlcyI6W3siYXV0aG9yaXR5IjoiUk9MRV9BRE1JTiJ9XSwiaWF0IjoxNzQ3NzcyNjY5LCJleHAiOjE3NDc3NzYyNjl9.VCMy5TrwTbw-J9-h1JCHfm3EHkwoQoMyVHcuD8Vl0sg
+2025-05-20 22:24:39 DEBUG JwtRequestFilter - Extracted email: admin@example.com
+2025-05-20 22:24:40 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjozNywicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3NzcyNjY5LCJleHAiOjE3NDc3NzYyNjl9.F8kc_IbDYTU8_iKidCWkF6mh7ovxOOLGPsKEm9ap6WA
+2025-05-20 22:24:40 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-20 22:24:40 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjozNywicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3NzcyNjY5LCJleHAiOjE3NDc3NzYyNjl9.F8kc_IbDYTU8_iKidCWkF6mh7ovxOOLGPsKEm9ap6WA
+2025-05-20 22:24:40 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-20 22:24:40 DEBUG HotelService - Filtering hotels with request: HotelFilterRequest{destination='Norway', fromDate=2025-09-01, toDate=2025-09-10, numberOfRooms=2, guests=4, requiredAmenities=[Wi-Fi, Business Center], minAveragePrice=100.0, maxAveragePrice=3000.0, sortBy='price', sortDirection='asc'}
+2025-05-20 22:24:40 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbkBleGFtcGxlLmNvbSIsInVzZXJfaWQiOjE5LCJyb2xlcyI6W3siYXV0aG9yaXR5IjoiUk9MRV9BRE1JTiJ9XSwiaWF0IjoxNzQ3NzcyNjY5LCJleHAiOjE3NDc3NzYyNjl9.VCMy5TrwTbw-J9-h1JCHfm3EHkwoQoMyVHcuD8Vl0sg
+2025-05-20 22:24:40 DEBUG JwtRequestFilter - Extracted email: admin@example.com
+2025-05-20 22:24:40 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjozNywicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3NzcyNjY5LCJleHAiOjE3NDc3NzYyNjl9.F8kc_IbDYTU8_iKidCWkF6mh7ovxOOLGPsKEm9ap6WA
+2025-05-20 22:24:40 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-20 22:24:53 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbkBleGFtcGxlLmNvbSIsInVzZXJfaWQiOjE5LCJyb2xlcyI6W3siYXV0aG9yaXR5IjoiUk9MRV9BRE1JTiJ9XSwiaWF0IjoxNzQ3NzcyNjY5LCJleHAiOjE3NDc3NzYyNjl9.VCMy5TrwTbw-J9-h1JCHfm3EHkwoQoMyVHcuD8Vl0sg
+2025-05-20 22:24:53 DEBUG JwtRequestFilter - Extracted email: admin@example.com
+2025-05-20 22:26:09 DEBUG StayFinderApplication - Running with Spring Boot v3.4.2, Spring v6.2.2
+2025-05-20 22:26:12 DEBUG JwtRequestFilter - Filter 'jwtRequestFilter' configured for use
+2025-05-20 22:26:18 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbkBleGFtcGxlLmNvbSIsInVzZXJfaWQiOjE5LCJyb2xlcyI6W3siYXV0aG9yaXR5IjoiUk9MRV9BRE1JTiJ9XSwiaWF0IjoxNzQ3NzcyNzc0LCJleHAiOjE3NDc3NzYzNzR9.JQjzoXQ24DOh2EKxRIpcsCiQWv6RcjrBHcgtl14zseo
+2025-05-20 22:26:18 DEBUG JwtRequestFilter - Extracted email: admin@example.com
+2025-05-20 22:27:38 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbkBleGFtcGxlLmNvbSIsInVzZXJfaWQiOjE5LCJyb2xlcyI6W3siYXV0aG9yaXR5IjoiUk9MRV9BRE1JTiJ9XSwiaWF0IjoxNzQ3NzcyNzc0LCJleHAiOjE3NDc3NzYzNzR9.JQjzoXQ24DOh2EKxRIpcsCiQWv6RcjrBHcgtl14zseo
+2025-05-20 22:27:38 DEBUG JwtRequestFilter - Extracted email: admin@example.com
+2025-05-20 22:27:42 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjozNywicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3NzcyNjY5LCJleHAiOjE3NDc3NzYyNjl9.F8kc_IbDYTU8_iKidCWkF6mh7ovxOOLGPsKEm9ap6WA
+2025-05-20 22:27:42 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-20 22:27:42 DEBUG HotelService - Fetching all visible hotels.
+2025-05-20 22:27:51 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbkBleGFtcGxlLmNvbSIsInVzZXJfaWQiOjE5LCJyb2xlcyI6W3siYXV0aG9yaXR5IjoiUk9MRV9BRE1JTiJ9XSwiaWF0IjoxNzQ3NzcyNzc0LCJleHAiOjE3NDc3NzYzNzR9.JQjzoXQ24DOh2EKxRIpcsCiQWv6RcjrBHcgtl14zseo
+2025-05-20 22:27:51 DEBUG JwtRequestFilter - Extracted email: admin@example.com
+2025-05-20 22:27:54 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjozNywicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3NzcyNjY5LCJleHAiOjE3NDc3NzYyNjl9.F8kc_IbDYTU8_iKidCWkF6mh7ovxOOLGPsKEm9ap6WA
+2025-05-20 22:27:54 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-20 22:27:54 DEBUG HotelService - Fetching all visible hotels.
+2025-05-20 22:27:59 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbkBleGFtcGxlLmNvbSIsInVzZXJfaWQiOjE5LCJyb2xlcyI6W3siYXV0aG9yaXR5IjoiUk9MRV9BRE1JTiJ9XSwiaWF0IjoxNzQ3NzcyNzc0LCJleHAiOjE3NDc3NzYzNzR9.JQjzoXQ24DOh2EKxRIpcsCiQWv6RcjrBHcgtl14zseo
+2025-05-20 22:27:59 DEBUG JwtRequestFilter - Extracted email: admin@example.com
+2025-05-20 22:28:04 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjozNywicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3NzcyNjY5LCJleHAiOjE3NDc3NzYyNjl9.F8kc_IbDYTU8_iKidCWkF6mh7ovxOOLGPsKEm9ap6WA
+2025-05-20 22:28:04 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-20 22:28:04 DEBUG HotelService - Fetching all visible hotels.
+2025-05-20 22:28:11 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjozNywicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3NzcyNjY5LCJleHAiOjE3NDc3NzYyNjl9.F8kc_IbDYTU8_iKidCWkF6mh7ovxOOLGPsKEm9ap6WA
+2025-05-20 22:28:11 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-20 22:28:11 DEBUG HotelService - Fetching all visible hotels.
+2025-05-20 22:28:15 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbkBleGFtcGxlLmNvbSIsInVzZXJfaWQiOjE5LCJyb2xlcyI6W3siYXV0aG9yaXR5IjoiUk9MRV9BRE1JTiJ9XSwiaWF0IjoxNzQ3NzcyNzc0LCJleHAiOjE3NDc3NzYzNzR9.JQjzoXQ24DOh2EKxRIpcsCiQWv6RcjrBHcgtl14zseo
+2025-05-20 22:28:15 DEBUG JwtRequestFilter - Extracted email: admin@example.com
+2025-05-20 22:28:21 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbkBleGFtcGxlLmNvbSIsInVzZXJfaWQiOjE5LCJyb2xlcyI6W3siYXV0aG9yaXR5IjoiUk9MRV9BRE1JTiJ9XSwiaWF0IjoxNzQ3NzcyNzc0LCJleHAiOjE3NDc3NzYzNzR9.JQjzoXQ24DOh2EKxRIpcsCiQWv6RcjrBHcgtl14zseo
+2025-05-20 22:28:21 DEBUG JwtRequestFilter - Extracted email: admin@example.com
+2025-05-20 22:28:33 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbkBleGFtcGxlLmNvbSIsInVzZXJfaWQiOjE5LCJyb2xlcyI6W3siYXV0aG9yaXR5IjoiUk9MRV9BRE1JTiJ9XSwiaWF0IjoxNzQ3NzcyOTEzLCJleHAiOjE3NDc3NzY1MTN9.5YW42n0CcAIeYS0vEtuPNRiF1qtZBGFh_8HisGcEugU
+2025-05-20 22:28:33 DEBUG JwtRequestFilter - Extracted email: admin@example.com
+2025-05-20 22:28:33 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjozNywicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3NzcyOTEyLCJleHAiOjE3NDc3NzY1MTJ9.ZxL5OoxQXluFW21e1zgijKr4HMrRKoF0HZx9tjOpV4k
+2025-05-20 22:28:33 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-20 22:28:33 DEBUG HotelService - Fetching all visible hotels.
+2025-05-20 22:28:34 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbkBleGFtcGxlLmNvbSIsInVzZXJfaWQiOjE5LCJyb2xlcyI6W3siYXV0aG9yaXR5IjoiUk9MRV9BRE1JTiJ9XSwiaWF0IjoxNzQ3NzcyOTEzLCJleHAiOjE3NDc3NzY1MTN9.5YW42n0CcAIeYS0vEtuPNRiF1qtZBGFh_8HisGcEugU
+2025-05-20 22:28:34 DEBUG JwtRequestFilter - Extracted email: admin@example.com
+2025-05-20 22:28:34 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjozNywicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3NzcyOTEyLCJleHAiOjE3NDc3NzY1MTJ9.ZxL5OoxQXluFW21e1zgijKr4HMrRKoF0HZx9tjOpV4k
+2025-05-20 22:28:34 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-20 22:28:34 DEBUG HotelService - Fetching all visible hotels.
+2025-05-20 22:28:35 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbkBleGFtcGxlLmNvbSIsInVzZXJfaWQiOjE5LCJyb2xlcyI6W3siYXV0aG9yaXR5IjoiUk9MRV9BRE1JTiJ9XSwiaWF0IjoxNzQ3NzcyOTEzLCJleHAiOjE3NDc3NzY1MTN9.5YW42n0CcAIeYS0vEtuPNRiF1qtZBGFh_8HisGcEugU
+2025-05-20 22:28:35 DEBUG JwtRequestFilter - Extracted email: admin@example.com
+2025-05-20 22:28:36 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbkBleGFtcGxlLmNvbSIsInVzZXJfaWQiOjE5LCJyb2xlcyI6W3siYXV0aG9yaXR5IjoiUk9MRV9BRE1JTiJ9XSwiaWF0IjoxNzQ3NzcyOTEzLCJleHAiOjE3NDc3NzY1MTN9.5YW42n0CcAIeYS0vEtuPNRiF1qtZBGFh_8HisGcEugU
+2025-05-20 22:28:36 DEBUG JwtRequestFilter - Extracted email: admin@example.com
+2025-05-20 22:28:36 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbkBleGFtcGxlLmNvbSIsInVzZXJfaWQiOjE5LCJyb2xlcyI6W3siYXV0aG9yaXR5IjoiUk9MRV9BRE1JTiJ9XSwiaWF0IjoxNzQ3NzcyOTEzLCJleHAiOjE3NDc3NzY1MTN9.5YW42n0CcAIeYS0vEtuPNRiF1qtZBGFh_8HisGcEugU
+2025-05-20 22:28:36 DEBUG JwtRequestFilter - Extracted email: admin@example.com
+2025-05-20 22:28:37 DEBUG HotelService - Fetching amenities for hotel ID 2
+2025-05-20 22:28:37 DEBUG HotelService - Debugging log test
+2025-05-20 22:28:38 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbkBleGFtcGxlLmNvbSIsInVzZXJfaWQiOjE5LCJyb2xlcyI6W3siYXV0aG9yaXR5IjoiUk9MRV9BRE1JTiJ9XSwiaWF0IjoxNzQ3NzcyOTEzLCJleHAiOjE3NDc3NzY1MTN9.5YW42n0CcAIeYS0vEtuPNRiF1qtZBGFh_8HisGcEugU
+2025-05-20 22:28:38 DEBUG JwtRequestFilter - Extracted email: admin@example.com
+2025-05-20 22:28:39 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjozNywicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3NzcyOTEyLCJleHAiOjE3NDc3NzY1MTJ9.ZxL5OoxQXluFW21e1zgijKr4HMrRKoF0HZx9tjOpV4k
+2025-05-20 22:28:39 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-20 22:28:39 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjozNywicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3NzcyOTEyLCJleHAiOjE3NDc3NzY1MTJ9.ZxL5OoxQXluFW21e1zgijKr4HMrRKoF0HZx9tjOpV4k
+2025-05-20 22:28:39 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-20 22:28:39 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjozNywicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3NzcyOTEyLCJleHAiOjE3NDc3NzY1MTJ9.ZxL5OoxQXluFW21e1zgijKr4HMrRKoF0HZx9tjOpV4k
+2025-05-20 22:28:39 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-20 22:28:39 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjozNywicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3NzcyOTEyLCJleHAiOjE3NDc3NzY1MTJ9.ZxL5OoxQXluFW21e1zgijKr4HMrRKoF0HZx9tjOpV4k
+2025-05-20 22:28:39 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-20 22:28:39 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjozNywicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3NzcyOTEyLCJleHAiOjE3NDc3NzY1MTJ9.ZxL5OoxQXluFW21e1zgijKr4HMrRKoF0HZx9tjOpV4k
+2025-05-20 22:28:39 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-20 22:28:39 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjozNywicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3NzcyOTEyLCJleHAiOjE3NDc3NzY1MTJ9.ZxL5OoxQXluFW21e1zgijKr4HMrRKoF0HZx9tjOpV4k
+2025-05-20 22:28:39 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-20 22:28:39 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjozNywicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3NzcyOTEyLCJleHAiOjE3NDc3NzY1MTJ9.ZxL5OoxQXluFW21e1zgijKr4HMrRKoF0HZx9tjOpV4k
+2025-05-20 22:28:39 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-20 22:28:39 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjozNywicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3NzcyOTEyLCJleHAiOjE3NDc3NzY1MTJ9.ZxL5OoxQXluFW21e1zgijKr4HMrRKoF0HZx9tjOpV4k
+2025-05-20 22:28:39 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-20 22:28:39 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjozNywicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3NzcyOTEyLCJleHAiOjE3NDc3NzY1MTJ9.ZxL5OoxQXluFW21e1zgijKr4HMrRKoF0HZx9tjOpV4k
+2025-05-20 22:28:39 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-20 22:28:40 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjozNywicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3NzcyOTEyLCJleHAiOjE3NDc3NzY1MTJ9.ZxL5OoxQXluFW21e1zgijKr4HMrRKoF0HZx9tjOpV4k
+2025-05-20 22:28:40 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-20 22:28:40 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjozNywicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3NzcyOTEyLCJleHAiOjE3NDc3NzY1MTJ9.ZxL5OoxQXluFW21e1zgijKr4HMrRKoF0HZx9tjOpV4k
+2025-05-20 22:28:40 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-20 22:28:40 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbkBleGFtcGxlLmNvbSIsInVzZXJfaWQiOjE5LCJyb2xlcyI6W3siYXV0aG9yaXR5IjoiUk9MRV9BRE1JTiJ9XSwiaWF0IjoxNzQ3NzcyOTEzLCJleHAiOjE3NDc3NzY1MTN9.5YW42n0CcAIeYS0vEtuPNRiF1qtZBGFh_8HisGcEugU
+2025-05-20 22:28:40 DEBUG JwtRequestFilter - Extracted email: admin@example.com
+2025-05-20 22:28:41 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbkBleGFtcGxlLmNvbSIsInVzZXJfaWQiOjE5LCJyb2xlcyI6W3siYXV0aG9yaXR5IjoiUk9MRV9BRE1JTiJ9XSwiaWF0IjoxNzQ3NzcyOTEzLCJleHAiOjE3NDc3NzY1MTN9.5YW42n0CcAIeYS0vEtuPNRiF1qtZBGFh_8HisGcEugU
+2025-05-20 22:28:41 DEBUG JwtRequestFilter - Extracted email: admin@example.com
+2025-05-20 22:28:42 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbkBleGFtcGxlLmNvbSIsInVzZXJfaWQiOjE5LCJyb2xlcyI6W3siYXV0aG9yaXR5IjoiUk9MRV9BRE1JTiJ9XSwiaWF0IjoxNzQ3NzcyOTEzLCJleHAiOjE3NDc3NzY1MTN9.5YW42n0CcAIeYS0vEtuPNRiF1qtZBGFh_8HisGcEugU
+2025-05-20 22:28:42 DEBUG JwtRequestFilter - Extracted email: admin@example.com
+2025-05-20 22:28:44 DEBUG RoomController - Received request to fetch rooms for hotelId: 66 and capacity: 2
+2025-05-20 22:28:44 DEBUG RoomService - Checking if hotel with ID 66 exists
+2025-05-20 22:28:44 DEBUG RoomService - Fetching rooms for hotelId: 66 and capacity: 2
+2025-05-20 22:28:44 DEBUG RoomService - Rooms fetched: [edu.ntnu.group8.stayfinder.entity.Room@ac9b206]
+2025-05-20 22:28:47 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbkBleGFtcGxlLmNvbSIsInVzZXJfaWQiOjE5LCJyb2xlcyI6W3siYXV0aG9yaXR5IjoiUk9MRV9BRE1JTiJ9XSwiaWF0IjoxNzQ3NzcyOTEzLCJleHAiOjE3NDc3NzY1MTN9.5YW42n0CcAIeYS0vEtuPNRiF1qtZBGFh_8HisGcEugU
+2025-05-20 22:28:47 DEBUG JwtRequestFilter - Extracted email: admin@example.com
+2025-05-20 22:28:48 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbkBleGFtcGxlLmNvbSIsInVzZXJfaWQiOjE5LCJyb2xlcyI6W3siYXV0aG9yaXR5IjoiUk9MRV9BRE1JTiJ9XSwiaWF0IjoxNzQ3NzcyOTEzLCJleHAiOjE3NDc3NzY1MTN9.5YW42n0CcAIeYS0vEtuPNRiF1qtZBGFh_8HisGcEugU
+2025-05-20 22:28:48 DEBUG JwtRequestFilter - Extracted email: admin@example.com
+2025-05-20 22:28:48 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjozNywicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3NzcyOTEyLCJleHAiOjE3NDc3NzY1MTJ9.ZxL5OoxQXluFW21e1zgijKr4HMrRKoF0HZx9tjOpV4k
+2025-05-20 22:28:48 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-20 22:28:49 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjozNywicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3NzcyOTEyLCJleHAiOjE3NDc3NzY1MTJ9.ZxL5OoxQXluFW21e1zgijKr4HMrRKoF0HZx9tjOpV4k
+2025-05-20 22:28:49 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-20 22:28:50 DEBUG HotelService - Filtering hotels with request: HotelFilterRequest{destination='Norway', fromDate=2025-09-01, toDate=2025-09-10, numberOfRooms=2, guests=4, requiredAmenities=[Wi-Fi, Business Center], minAveragePrice=100.0, maxAveragePrice=3000.0, sortBy='price', sortDirection='asc'}
+2025-05-20 22:28:50 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbkBleGFtcGxlLmNvbSIsInVzZXJfaWQiOjE5LCJyb2xlcyI6W3siYXV0aG9yaXR5IjoiUk9MRV9BRE1JTiJ9XSwiaWF0IjoxNzQ3NzcyOTEzLCJleHAiOjE3NDc3NzY1MTN9.5YW42n0CcAIeYS0vEtuPNRiF1qtZBGFh_8HisGcEugU
+2025-05-20 22:28:50 DEBUG JwtRequestFilter - Extracted email: admin@example.com
+2025-05-20 22:28:50 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjozNywicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3NzcyOTEyLCJleHAiOjE3NDc3NzY1MTJ9.ZxL5OoxQXluFW21e1zgijKr4HMrRKoF0HZx9tjOpV4k
+2025-05-20 22:28:50 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-20 22:30:42 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbkBleGFtcGxlLmNvbSIsInVzZXJfaWQiOjE5LCJyb2xlcyI6W3siYXV0aG9yaXR5IjoiUk9MRV9BRE1JTiJ9XSwiaWF0IjoxNzQ3NzcyOTEzLCJleHAiOjE3NDc3NzY1MTN9.5YW42n0CcAIeYS0vEtuPNRiF1qtZBGFh_8HisGcEugU
+2025-05-20 22:30:42 DEBUG JwtRequestFilter - Extracted email: admin@example.com
+2025-05-20 22:30:49 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbkBleGFtcGxlLmNvbSIsInVzZXJfaWQiOjE5LCJyb2xlcyI6W3siYXV0aG9yaXR5IjoiUk9MRV9BRE1JTiJ9XSwiaWF0IjoxNzQ3NzcyOTEzLCJleHAiOjE3NDc3NzY1MTN9.5YW42n0CcAIeYS0vEtuPNRiF1qtZBGFh_8HisGcEugU
+2025-05-20 22:30:49 DEBUG JwtRequestFilter - Extracted email: admin@example.com
+2025-05-20 22:30:55 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjozNywicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3NzcyOTEyLCJleHAiOjE3NDc3NzY1MTJ9.ZxL5OoxQXluFW21e1zgijKr4HMrRKoF0HZx9tjOpV4k
+2025-05-20 22:30:55 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-20 22:30:55 DEBUG HotelService - Fetching all visible hotels.
+2025-05-20 22:30:59 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbkBleGFtcGxlLmNvbSIsInVzZXJfaWQiOjE5LCJyb2xlcyI6W3siYXV0aG9yaXR5IjoiUk9MRV9BRE1JTiJ9XSwiaWF0IjoxNzQ3NzcyOTEzLCJleHAiOjE3NDc3NzY1MTN9.5YW42n0CcAIeYS0vEtuPNRiF1qtZBGFh_8HisGcEugU
+2025-05-20 22:30:59 DEBUG JwtRequestFilter - Extracted email: admin@example.com
+2025-05-20 22:31:04 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjozNywicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3NzcyOTEyLCJleHAiOjE3NDc3NzY1MTJ9.ZxL5OoxQXluFW21e1zgijKr4HMrRKoF0HZx9tjOpV4k
+2025-05-20 22:31:04 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-20 22:31:04 DEBUG HotelService - Fetching all visible hotels.
+2025-05-20 22:31:10 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjozNywicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3NzcyOTEyLCJleHAiOjE3NDc3NzY1MTJ9.ZxL5OoxQXluFW21e1zgijKr4HMrRKoF0HZx9tjOpV4k
+2025-05-20 22:31:10 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-20 22:31:11 DEBUG HotelService - Fetching all visible hotels.
+2025-05-20 22:31:17 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbkBleGFtcGxlLmNvbSIsInVzZXJfaWQiOjE5LCJyb2xlcyI6W3siYXV0aG9yaXR5IjoiUk9MRV9BRE1JTiJ9XSwiaWF0IjoxNzQ3NzcyOTEzLCJleHAiOjE3NDc3NzY1MTN9.5YW42n0CcAIeYS0vEtuPNRiF1qtZBGFh_8HisGcEugU
+2025-05-20 22:31:17 DEBUG JwtRequestFilter - Extracted email: admin@example.com
+2025-05-20 22:31:22 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbkBleGFtcGxlLmNvbSIsInVzZXJfaWQiOjE5LCJyb2xlcyI6W3siYXV0aG9yaXR5IjoiUk9MRV9BRE1JTiJ9XSwiaWF0IjoxNzQ3NzcyOTEzLCJleHAiOjE3NDc3NzY1MTN9.5YW42n0CcAIeYS0vEtuPNRiF1qtZBGFh_8HisGcEugU
+2025-05-20 22:31:22 DEBUG JwtRequestFilter - Extracted email: admin@example.com
+2025-05-20 22:31:28 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbkBleGFtcGxlLmNvbSIsInVzZXJfaWQiOjE5LCJyb2xlcyI6W3siYXV0aG9yaXR5IjoiUk9MRV9BRE1JTiJ9XSwiaWF0IjoxNzQ3NzcyOTEzLCJleHAiOjE3NDc3NzY1MTN9.5YW42n0CcAIeYS0vEtuPNRiF1qtZBGFh_8HisGcEugU
+2025-05-20 22:31:28 DEBUG JwtRequestFilter - Extracted email: admin@example.com
+2025-05-20 22:31:39 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbkBleGFtcGxlLmNvbSIsInVzZXJfaWQiOjE5LCJyb2xlcyI6W3siYXV0aG9yaXR5IjoiUk9MRV9BRE1JTiJ9XSwiaWF0IjoxNzQ3NzczMDk5LCJleHAiOjE3NDc3NzY2OTl9.NtMAO-CeInlBSl89b1EWmJWCkApwn96SC73owGy-KEg
+2025-05-20 22:31:39 DEBUG JwtRequestFilter - Extracted email: admin@example.com
+2025-05-20 22:31:39 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjozNywicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3NzczMDk4LCJleHAiOjE3NDc3NzY2OTh9.tfiPmTn7FNXn73gRiOfqgT0-IC_kvCcElMptUHN1W64
+2025-05-20 22:31:39 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-20 22:31:39 DEBUG HotelService - Fetching all visible hotels.
+2025-05-20 22:31:40 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbkBleGFtcGxlLmNvbSIsInVzZXJfaWQiOjE5LCJyb2xlcyI6W3siYXV0aG9yaXR5IjoiUk9MRV9BRE1JTiJ9XSwiaWF0IjoxNzQ3NzczMDk5LCJleHAiOjE3NDc3NzY2OTl9.NtMAO-CeInlBSl89b1EWmJWCkApwn96SC73owGy-KEg
+2025-05-20 22:31:40 DEBUG JwtRequestFilter - Extracted email: admin@example.com
+2025-05-20 22:31:41 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjozNywicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3NzczMDk4LCJleHAiOjE3NDc3NzY2OTh9.tfiPmTn7FNXn73gRiOfqgT0-IC_kvCcElMptUHN1W64
+2025-05-20 22:31:41 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-20 22:31:41 DEBUG HotelService - Fetching all visible hotels.
+2025-05-20 22:31:42 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbkBleGFtcGxlLmNvbSIsInVzZXJfaWQiOjE5LCJyb2xlcyI6W3siYXV0aG9yaXR5IjoiUk9MRV9BRE1JTiJ9XSwiaWF0IjoxNzQ3NzczMDk5LCJleHAiOjE3NDc3NzY2OTl9.NtMAO-CeInlBSl89b1EWmJWCkApwn96SC73owGy-KEg
+2025-05-20 22:31:42 DEBUG JwtRequestFilter - Extracted email: admin@example.com
+2025-05-20 22:31:42 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbkBleGFtcGxlLmNvbSIsInVzZXJfaWQiOjE5LCJyb2xlcyI6W3siYXV0aG9yaXR5IjoiUk9MRV9BRE1JTiJ9XSwiaWF0IjoxNzQ3NzczMDk5LCJleHAiOjE3NDc3NzY2OTl9.NtMAO-CeInlBSl89b1EWmJWCkApwn96SC73owGy-KEg
+2025-05-20 22:31:42 DEBUG JwtRequestFilter - Extracted email: admin@example.com
+2025-05-20 22:31:43 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbkBleGFtcGxlLmNvbSIsInVzZXJfaWQiOjE5LCJyb2xlcyI6W3siYXV0aG9yaXR5IjoiUk9MRV9BRE1JTiJ9XSwiaWF0IjoxNzQ3NzczMDk5LCJleHAiOjE3NDc3NzY2OTl9.NtMAO-CeInlBSl89b1EWmJWCkApwn96SC73owGy-KEg
+2025-05-20 22:31:43 DEBUG JwtRequestFilter - Extracted email: admin@example.com
+2025-05-20 22:31:44 DEBUG HotelService - Fetching amenities for hotel ID 2
+2025-05-20 22:31:44 DEBUG HotelService - Debugging log test
+2025-05-20 22:31:44 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbkBleGFtcGxlLmNvbSIsInVzZXJfaWQiOjE5LCJyb2xlcyI6W3siYXV0aG9yaXR5IjoiUk9MRV9BRE1JTiJ9XSwiaWF0IjoxNzQ3NzczMDk5LCJleHAiOjE3NDc3NzY2OTl9.NtMAO-CeInlBSl89b1EWmJWCkApwn96SC73owGy-KEg
+2025-05-20 22:31:44 DEBUG JwtRequestFilter - Extracted email: admin@example.com
+2025-05-20 22:31:45 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjozNywicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3NzczMDk4LCJleHAiOjE3NDc3NzY2OTh9.tfiPmTn7FNXn73gRiOfqgT0-IC_kvCcElMptUHN1W64
+2025-05-20 22:31:45 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-20 22:31:45 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjozNywicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3NzczMDk4LCJleHAiOjE3NDc3NzY2OTh9.tfiPmTn7FNXn73gRiOfqgT0-IC_kvCcElMptUHN1W64
+2025-05-20 22:31:45 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-20 22:31:45 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjozNywicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3NzczMDk4LCJleHAiOjE3NDc3NzY2OTh9.tfiPmTn7FNXn73gRiOfqgT0-IC_kvCcElMptUHN1W64
+2025-05-20 22:31:45 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-20 22:31:46 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjozNywicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3NzczMDk4LCJleHAiOjE3NDc3NzY2OTh9.tfiPmTn7FNXn73gRiOfqgT0-IC_kvCcElMptUHN1W64
+2025-05-20 22:31:46 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-20 22:31:46 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjozNywicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3NzczMDk4LCJleHAiOjE3NDc3NzY2OTh9.tfiPmTn7FNXn73gRiOfqgT0-IC_kvCcElMptUHN1W64
+2025-05-20 22:31:46 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-20 22:31:46 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjozNywicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3NzczMDk4LCJleHAiOjE3NDc3NzY2OTh9.tfiPmTn7FNXn73gRiOfqgT0-IC_kvCcElMptUHN1W64
+2025-05-20 22:31:46 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-20 22:31:46 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjozNywicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3NzczMDk4LCJleHAiOjE3NDc3NzY2OTh9.tfiPmTn7FNXn73gRiOfqgT0-IC_kvCcElMptUHN1W64
+2025-05-20 22:31:46 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-20 22:31:46 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjozNywicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3NzczMDk4LCJleHAiOjE3NDc3NzY2OTh9.tfiPmTn7FNXn73gRiOfqgT0-IC_kvCcElMptUHN1W64
+2025-05-20 22:31:46 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-20 22:31:46 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjozNywicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3NzczMDk4LCJleHAiOjE3NDc3NzY2OTh9.tfiPmTn7FNXn73gRiOfqgT0-IC_kvCcElMptUHN1W64
+2025-05-20 22:31:46 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-20 22:31:46 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjozNywicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3NzczMDk4LCJleHAiOjE3NDc3NzY2OTh9.tfiPmTn7FNXn73gRiOfqgT0-IC_kvCcElMptUHN1W64
+2025-05-20 22:31:46 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-20 22:31:46 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjozNywicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3NzczMDk4LCJleHAiOjE3NDc3NzY2OTh9.tfiPmTn7FNXn73gRiOfqgT0-IC_kvCcElMptUHN1W64
+2025-05-20 22:31:46 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-20 22:31:47 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbkBleGFtcGxlLmNvbSIsInVzZXJfaWQiOjE5LCJyb2xlcyI6W3siYXV0aG9yaXR5IjoiUk9MRV9BRE1JTiJ9XSwiaWF0IjoxNzQ3NzczMDk5LCJleHAiOjE3NDc3NzY2OTl9.NtMAO-CeInlBSl89b1EWmJWCkApwn96SC73owGy-KEg
+2025-05-20 22:31:47 DEBUG JwtRequestFilter - Extracted email: admin@example.com
+2025-05-20 22:31:48 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbkBleGFtcGxlLmNvbSIsInVzZXJfaWQiOjE5LCJyb2xlcyI6W3siYXV0aG9yaXR5IjoiUk9MRV9BRE1JTiJ9XSwiaWF0IjoxNzQ3NzczMDk5LCJleHAiOjE3NDc3NzY2OTl9.NtMAO-CeInlBSl89b1EWmJWCkApwn96SC73owGy-KEg
+2025-05-20 22:31:48 DEBUG JwtRequestFilter - Extracted email: admin@example.com
+2025-05-20 22:31:49 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbkBleGFtcGxlLmNvbSIsInVzZXJfaWQiOjE5LCJyb2xlcyI6W3siYXV0aG9yaXR5IjoiUk9MRV9BRE1JTiJ9XSwiaWF0IjoxNzQ3NzczMDk5LCJleHAiOjE3NDc3NzY2OTl9.NtMAO-CeInlBSl89b1EWmJWCkApwn96SC73owGy-KEg
+2025-05-20 22:31:49 DEBUG JwtRequestFilter - Extracted email: admin@example.com
+2025-05-20 22:31:50 DEBUG RoomController - Received request to fetch rooms for hotelId: 68 and capacity: 2
+2025-05-20 22:31:50 DEBUG RoomService - Checking if hotel with ID 68 exists
+2025-05-20 22:31:51 DEBUG RoomService - Fetching rooms for hotelId: 68 and capacity: 2
+2025-05-20 22:31:51 DEBUG RoomService - Rooms fetched: [edu.ntnu.group8.stayfinder.entity.Room@f8c7b45]
+2025-05-20 22:31:53 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbkBleGFtcGxlLmNvbSIsInVzZXJfaWQiOjE5LCJyb2xlcyI6W3siYXV0aG9yaXR5IjoiUk9MRV9BRE1JTiJ9XSwiaWF0IjoxNzQ3NzczMDk5LCJleHAiOjE3NDc3NzY2OTl9.NtMAO-CeInlBSl89b1EWmJWCkApwn96SC73owGy-KEg
+2025-05-20 22:31:53 DEBUG JwtRequestFilter - Extracted email: admin@example.com
+2025-05-20 22:31:54 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbkBleGFtcGxlLmNvbSIsInVzZXJfaWQiOjE5LCJyb2xlcyI6W3siYXV0aG9yaXR5IjoiUk9MRV9BRE1JTiJ9XSwiaWF0IjoxNzQ3NzczMDk5LCJleHAiOjE3NDc3NzY2OTl9.NtMAO-CeInlBSl89b1EWmJWCkApwn96SC73owGy-KEg
+2025-05-20 22:31:54 DEBUG JwtRequestFilter - Extracted email: admin@example.com
+2025-05-20 22:31:54 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjozNywicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3NzczMDk4LCJleHAiOjE3NDc3NzY2OTh9.tfiPmTn7FNXn73gRiOfqgT0-IC_kvCcElMptUHN1W64
+2025-05-20 22:31:54 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-20 22:31:55 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjozNywicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3NzczMDk4LCJleHAiOjE3NDc3NzY2OTh9.tfiPmTn7FNXn73gRiOfqgT0-IC_kvCcElMptUHN1W64
+2025-05-20 22:31:55 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-20 22:31:55 DEBUG HotelService - Filtering hotels with request: HotelFilterRequest{destination='Norway', fromDate=2025-09-01, toDate=2025-09-10, numberOfRooms=2, guests=4, requiredAmenities=[Wi-Fi, Business Center], minAveragePrice=100.0, maxAveragePrice=3000.0, sortBy='price', sortDirection='asc'}
+2025-05-20 22:31:55 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbkBleGFtcGxlLmNvbSIsInVzZXJfaWQiOjE5LCJyb2xlcyI6W3siYXV0aG9yaXR5IjoiUk9MRV9BRE1JTiJ9XSwiaWF0IjoxNzQ3NzczMDk5LCJleHAiOjE3NDc3NzY2OTl9.NtMAO-CeInlBSl89b1EWmJWCkApwn96SC73owGy-KEg
+2025-05-20 22:31:55 DEBUG JwtRequestFilter - Extracted email: admin@example.com
+2025-05-20 22:31:56 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjozNywicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3NzczMDk4LCJleHAiOjE3NDc3NzY2OTh9.tfiPmTn7FNXn73gRiOfqgT0-IC_kvCcElMptUHN1W64
+2025-05-20 22:31:56 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-20 22:33:00 DEBUG StayFinderApplication - Running with Spring Boot v3.4.2, Spring v6.2.2
+2025-05-20 22:33:03 DEBUG JwtRequestFilter - Filter 'jwtRequestFilter' configured for use
+2025-05-20 22:34:20 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbkBleGFtcGxlLmNvbSIsInVzZXJfaWQiOjE5LCJyb2xlcyI6W3siYXV0aG9yaXR5IjoiUk9MRV9BRE1JTiJ9XSwiaWF0IjoxNzQ3NzczMjYwLCJleHAiOjE3NDc3NzY4NjB9.zrGIuCPOvrqsFZkXxQUoZZCX6HBDhWFxR9cZUNh7Byk
+2025-05-20 22:34:20 DEBUG JwtRequestFilter - Extracted email: admin@example.com
+2025-05-20 22:34:21 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjozOCwicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3NzczMjYwLCJleHAiOjE3NDc3NzY4NjB9.YvjWlRi5xXRl2qRYB7WaAOoFmszwVyXbcoTBEMly4Lw
+2025-05-20 22:34:21 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-20 22:34:21 DEBUG HotelService - Fetching all visible hotels.
+2025-05-20 22:34:22 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbkBleGFtcGxlLmNvbSIsInVzZXJfaWQiOjE5LCJyb2xlcyI6W3siYXV0aG9yaXR5IjoiUk9MRV9BRE1JTiJ9XSwiaWF0IjoxNzQ3NzczMjYwLCJleHAiOjE3NDc3NzY4NjB9.zrGIuCPOvrqsFZkXxQUoZZCX6HBDhWFxR9cZUNh7Byk
+2025-05-20 22:34:22 DEBUG JwtRequestFilter - Extracted email: admin@example.com
+2025-05-20 22:34:22 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjozOCwicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3NzczMjYwLCJleHAiOjE3NDc3NzY4NjB9.YvjWlRi5xXRl2qRYB7WaAOoFmszwVyXbcoTBEMly4Lw
+2025-05-20 22:34:22 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-20 22:34:22 DEBUG HotelService - Fetching all visible hotels.
+2025-05-20 22:34:23 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbkBleGFtcGxlLmNvbSIsInVzZXJfaWQiOjE5LCJyb2xlcyI6W3siYXV0aG9yaXR5IjoiUk9MRV9BRE1JTiJ9XSwiaWF0IjoxNzQ3NzczMjYwLCJleHAiOjE3NDc3NzY4NjB9.zrGIuCPOvrqsFZkXxQUoZZCX6HBDhWFxR9cZUNh7Byk
+2025-05-20 22:34:23 DEBUG JwtRequestFilter - Extracted email: admin@example.com
+2025-05-20 22:34:24 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbkBleGFtcGxlLmNvbSIsInVzZXJfaWQiOjE5LCJyb2xlcyI6W3siYXV0aG9yaXR5IjoiUk9MRV9BRE1JTiJ9XSwiaWF0IjoxNzQ3NzczMjYwLCJleHAiOjE3NDc3NzY4NjB9.zrGIuCPOvrqsFZkXxQUoZZCX6HBDhWFxR9cZUNh7Byk
+2025-05-20 22:34:24 DEBUG JwtRequestFilter - Extracted email: admin@example.com
+2025-05-20 22:34:24 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbkBleGFtcGxlLmNvbSIsInVzZXJfaWQiOjE5LCJyb2xlcyI6W3siYXV0aG9yaXR5IjoiUk9MRV9BRE1JTiJ9XSwiaWF0IjoxNzQ3NzczMjYwLCJleHAiOjE3NDc3NzY4NjB9.zrGIuCPOvrqsFZkXxQUoZZCX6HBDhWFxR9cZUNh7Byk
+2025-05-20 22:34:24 DEBUG JwtRequestFilter - Extracted email: admin@example.com
+2025-05-20 22:34:25 DEBUG HotelService - Fetching amenities for hotel ID 2
+2025-05-20 22:34:25 DEBUG HotelService - Debugging log test
+2025-05-20 22:34:26 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbkBleGFtcGxlLmNvbSIsInVzZXJfaWQiOjE5LCJyb2xlcyI6W3siYXV0aG9yaXR5IjoiUk9MRV9BRE1JTiJ9XSwiaWF0IjoxNzQ3NzczMjYwLCJleHAiOjE3NDc3NzY4NjB9.zrGIuCPOvrqsFZkXxQUoZZCX6HBDhWFxR9cZUNh7Byk
+2025-05-20 22:34:26 DEBUG JwtRequestFilter - Extracted email: admin@example.com
+2025-05-20 22:34:26 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjozOCwicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3NzczMjYwLCJleHAiOjE3NDc3NzY4NjB9.YvjWlRi5xXRl2qRYB7WaAOoFmszwVyXbcoTBEMly4Lw
+2025-05-20 22:34:26 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-20 22:34:28 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjozOCwicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3NzczMjYwLCJleHAiOjE3NDc3NzY4NjB9.YvjWlRi5xXRl2qRYB7WaAOoFmszwVyXbcoTBEMly4Lw
+2025-05-20 22:34:28 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-20 22:34:29 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjozOCwicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3NzczMjYwLCJleHAiOjE3NDc3NzY4NjB9.YvjWlRi5xXRl2qRYB7WaAOoFmszwVyXbcoTBEMly4Lw
+2025-05-20 22:34:29 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-20 22:34:29 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjozOCwicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3NzczMjYwLCJleHAiOjE3NDc3NzY4NjB9.YvjWlRi5xXRl2qRYB7WaAOoFmszwVyXbcoTBEMly4Lw
+2025-05-20 22:34:29 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-20 22:34:30 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjozOCwicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3NzczMjYwLCJleHAiOjE3NDc3NzY4NjB9.YvjWlRi5xXRl2qRYB7WaAOoFmszwVyXbcoTBEMly4Lw
+2025-05-20 22:34:30 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-20 22:34:30 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjozOCwicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3NzczMjYwLCJleHAiOjE3NDc3NzY4NjB9.YvjWlRi5xXRl2qRYB7WaAOoFmszwVyXbcoTBEMly4Lw
+2025-05-20 22:34:30 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-20 22:34:30 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjozOCwicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3NzczMjYwLCJleHAiOjE3NDc3NzY4NjB9.YvjWlRi5xXRl2qRYB7WaAOoFmszwVyXbcoTBEMly4Lw
+2025-05-20 22:34:30 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-20 22:34:31 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjozOCwicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3NzczMjYwLCJleHAiOjE3NDc3NzY4NjB9.YvjWlRi5xXRl2qRYB7WaAOoFmszwVyXbcoTBEMly4Lw
+2025-05-20 22:34:31 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-20 22:34:32 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjozOCwicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3NzczMjYwLCJleHAiOjE3NDc3NzY4NjB9.YvjWlRi5xXRl2qRYB7WaAOoFmszwVyXbcoTBEMly4Lw
+2025-05-20 22:34:32 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-20 22:34:33 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjozOCwicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3NzczMjYwLCJleHAiOjE3NDc3NzY4NjB9.YvjWlRi5xXRl2qRYB7WaAOoFmszwVyXbcoTBEMly4Lw
+2025-05-20 22:34:33 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-20 22:34:34 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjozOCwicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3NzczMjYwLCJleHAiOjE3NDc3NzY4NjB9.YvjWlRi5xXRl2qRYB7WaAOoFmszwVyXbcoTBEMly4Lw
+2025-05-20 22:34:34 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-20 22:34:35 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbkBleGFtcGxlLmNvbSIsInVzZXJfaWQiOjE5LCJyb2xlcyI6W3siYXV0aG9yaXR5IjoiUk9MRV9BRE1JTiJ9XSwiaWF0IjoxNzQ3NzczMjYwLCJleHAiOjE3NDc3NzY4NjB9.zrGIuCPOvrqsFZkXxQUoZZCX6HBDhWFxR9cZUNh7Byk
+2025-05-20 22:34:35 DEBUG JwtRequestFilter - Extracted email: admin@example.com
+2025-05-20 22:34:36 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbkBleGFtcGxlLmNvbSIsInVzZXJfaWQiOjE5LCJyb2xlcyI6W3siYXV0aG9yaXR5IjoiUk9MRV9BRE1JTiJ9XSwiaWF0IjoxNzQ3NzczMjYwLCJleHAiOjE3NDc3NzY4NjB9.zrGIuCPOvrqsFZkXxQUoZZCX6HBDhWFxR9cZUNh7Byk
+2025-05-20 22:34:36 DEBUG JwtRequestFilter - Extracted email: admin@example.com
+2025-05-20 22:34:37 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbkBleGFtcGxlLmNvbSIsInVzZXJfaWQiOjE5LCJyb2xlcyI6W3siYXV0aG9yaXR5IjoiUk9MRV9BRE1JTiJ9XSwiaWF0IjoxNzQ3NzczMjYwLCJleHAiOjE3NDc3NzY4NjB9.zrGIuCPOvrqsFZkXxQUoZZCX6HBDhWFxR9cZUNh7Byk
+2025-05-20 22:34:37 DEBUG JwtRequestFilter - Extracted email: admin@example.com
+2025-05-20 22:34:39 DEBUG RoomController - Received request to fetch rooms for hotelId: 69 and capacity: 2
+2025-05-20 22:34:39 DEBUG RoomService - Checking if hotel with ID 69 exists
+2025-05-20 22:34:39 DEBUG RoomService - Fetching rooms for hotelId: 69 and capacity: 2
+2025-05-20 22:34:40 DEBUG RoomService - Rooms fetched: [edu.ntnu.group8.stayfinder.entity.Room@7db42ed5]
+2025-05-20 22:34:43 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbkBleGFtcGxlLmNvbSIsInVzZXJfaWQiOjE5LCJyb2xlcyI6W3siYXV0aG9yaXR5IjoiUk9MRV9BRE1JTiJ9XSwiaWF0IjoxNzQ3NzczMjYwLCJleHAiOjE3NDc3NzY4NjB9.zrGIuCPOvrqsFZkXxQUoZZCX6HBDhWFxR9cZUNh7Byk
+2025-05-20 22:34:43 DEBUG JwtRequestFilter - Extracted email: admin@example.com
+2025-05-20 22:34:43 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbkBleGFtcGxlLmNvbSIsInVzZXJfaWQiOjE5LCJyb2xlcyI6W3siYXV0aG9yaXR5IjoiUk9MRV9BRE1JTiJ9XSwiaWF0IjoxNzQ3NzczMjYwLCJleHAiOjE3NDc3NzY4NjB9.zrGIuCPOvrqsFZkXxQUoZZCX6HBDhWFxR9cZUNh7Byk
+2025-05-20 22:34:43 DEBUG JwtRequestFilter - Extracted email: admin@example.com
+2025-05-20 22:34:44 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjozOCwicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3NzczMjYwLCJleHAiOjE3NDc3NzY4NjB9.YvjWlRi5xXRl2qRYB7WaAOoFmszwVyXbcoTBEMly4Lw
+2025-05-20 22:34:44 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-20 22:34:46 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjozOCwicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3NzczMjYwLCJleHAiOjE3NDc3NzY4NjB9.YvjWlRi5xXRl2qRYB7WaAOoFmszwVyXbcoTBEMly4Lw
+2025-05-20 22:34:46 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-20 22:34:46 DEBUG HotelService - Filtering hotels with request: HotelFilterRequest{destination='Norway', fromDate=2025-09-01, toDate=2025-09-10, numberOfRooms=2, guests=4, requiredAmenities=[Wi-Fi, Business Center], minAveragePrice=100.0, maxAveragePrice=3000.0, sortBy='price', sortDirection='asc'}
+2025-05-20 22:34:46 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbkBleGFtcGxlLmNvbSIsInVzZXJfaWQiOjE5LCJyb2xlcyI6W3siYXV0aG9yaXR5IjoiUk9MRV9BRE1JTiJ9XSwiaWF0IjoxNzQ3NzczMjYwLCJleHAiOjE3NDc3NzY4NjB9.zrGIuCPOvrqsFZkXxQUoZZCX6HBDhWFxR9cZUNh7Byk
+2025-05-20 22:34:46 DEBUG JwtRequestFilter - Extracted email: admin@example.com
+2025-05-20 22:34:47 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjozOCwicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3NzczMjYwLCJleHAiOjE3NDc3NzY4NjB9.YvjWlRi5xXRl2qRYB7WaAOoFmszwVyXbcoTBEMly4Lw
+2025-05-20 22:34:47 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-20 22:35:36 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbkBleGFtcGxlLmNvbSIsInVzZXJfaWQiOjE5LCJyb2xlcyI6W3siYXV0aG9yaXR5IjoiUk9MRV9BRE1JTiJ9XSwiaWF0IjoxNzQ3NzczMzM2LCJleHAiOjE3NDc3NzY5MzZ9.hAzqs1_HzLNELxVH1xZs2tHFWQ4OTs7JnecOaFWgJvQ
+2025-05-20 22:35:36 DEBUG JwtRequestFilter - Extracted email: admin@example.com
+2025-05-20 22:35:36 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjozOSwicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3NzczMzM2LCJleHAiOjE3NDc3NzY5MzZ9.LT_drGX9D8f935rc1bppc9JMBZGJV2ucscNb4v6CrWo
+2025-05-20 22:35:36 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-20 22:35:36 DEBUG HotelService - Fetching all visible hotels.
+2025-05-20 22:35:37 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbkBleGFtcGxlLmNvbSIsInVzZXJfaWQiOjE5LCJyb2xlcyI6W3siYXV0aG9yaXR5IjoiUk9MRV9BRE1JTiJ9XSwiaWF0IjoxNzQ3NzczMzM2LCJleHAiOjE3NDc3NzY5MzZ9.hAzqs1_HzLNELxVH1xZs2tHFWQ4OTs7JnecOaFWgJvQ
+2025-05-20 22:35:37 DEBUG JwtRequestFilter - Extracted email: admin@example.com
+2025-05-20 22:35:38 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjozOSwicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3NzczMzM2LCJleHAiOjE3NDc3NzY5MzZ9.LT_drGX9D8f935rc1bppc9JMBZGJV2ucscNb4v6CrWo
+2025-05-20 22:35:38 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-20 22:35:38 DEBUG HotelService - Fetching all visible hotels.
+2025-05-20 22:35:39 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbkBleGFtcGxlLmNvbSIsInVzZXJfaWQiOjE5LCJyb2xlcyI6W3siYXV0aG9yaXR5IjoiUk9MRV9BRE1JTiJ9XSwiaWF0IjoxNzQ3NzczMzM2LCJleHAiOjE3NDc3NzY5MzZ9.hAzqs1_HzLNELxVH1xZs2tHFWQ4OTs7JnecOaFWgJvQ
+2025-05-20 22:35:39 DEBUG JwtRequestFilter - Extracted email: admin@example.com
+2025-05-20 22:35:39 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbkBleGFtcGxlLmNvbSIsInVzZXJfaWQiOjE5LCJyb2xlcyI6W3siYXV0aG9yaXR5IjoiUk9MRV9BRE1JTiJ9XSwiaWF0IjoxNzQ3NzczMzM2LCJleHAiOjE3NDc3NzY5MzZ9.hAzqs1_HzLNELxVH1xZs2tHFWQ4OTs7JnecOaFWgJvQ
+2025-05-20 22:35:39 DEBUG JwtRequestFilter - Extracted email: admin@example.com
+2025-05-20 22:35:39 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbkBleGFtcGxlLmNvbSIsInVzZXJfaWQiOjE5LCJyb2xlcyI6W3siYXV0aG9yaXR5IjoiUk9MRV9BRE1JTiJ9XSwiaWF0IjoxNzQ3NzczMzM2LCJleHAiOjE3NDc3NzY5MzZ9.hAzqs1_HzLNELxVH1xZs2tHFWQ4OTs7JnecOaFWgJvQ
+2025-05-20 22:35:39 DEBUG JwtRequestFilter - Extracted email: admin@example.com
+2025-05-20 22:36:54 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbkBleGFtcGxlLmNvbSIsInVzZXJfaWQiOjE5LCJyb2xlcyI6W3siYXV0aG9yaXR5IjoiUk9MRV9BRE1JTiJ9XSwiaWF0IjoxNzQ3NzczNDE0LCJleHAiOjE3NDc3NzcwMTR9.QXp223GWprUdi5xHP6R3_VqvWYQxo1PsvF8LPL8hvqk
+2025-05-20 22:36:54 DEBUG JwtRequestFilter - Extracted email: admin@example.com
+2025-05-20 22:36:55 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjozOSwicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3NzczNDE0LCJleHAiOjE3NDc3NzcwMTR9.Lcj2GvllEmF-ZaWq77PbUjSGCOTN_nJ_oyolm0BzxBU
+2025-05-20 22:36:55 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-20 22:36:55 DEBUG HotelService - Fetching all visible hotels.
+2025-05-20 22:36:56 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbkBleGFtcGxlLmNvbSIsInVzZXJfaWQiOjE5LCJyb2xlcyI6W3siYXV0aG9yaXR5IjoiUk9MRV9BRE1JTiJ9XSwiaWF0IjoxNzQ3NzczNDE0LCJleHAiOjE3NDc3NzcwMTR9.QXp223GWprUdi5xHP6R3_VqvWYQxo1PsvF8LPL8hvqk
+2025-05-20 22:36:56 DEBUG JwtRequestFilter - Extracted email: admin@example.com
+2025-05-20 22:36:56 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjozOSwicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3NzczNDE0LCJleHAiOjE3NDc3NzcwMTR9.Lcj2GvllEmF-ZaWq77PbUjSGCOTN_nJ_oyolm0BzxBU
+2025-05-20 22:36:56 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-20 22:36:56 DEBUG HotelService - Fetching all visible hotels.
+2025-05-20 22:36:57 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbkBleGFtcGxlLmNvbSIsInVzZXJfaWQiOjE5LCJyb2xlcyI6W3siYXV0aG9yaXR5IjoiUk9MRV9BRE1JTiJ9XSwiaWF0IjoxNzQ3NzczNDE0LCJleHAiOjE3NDc3NzcwMTR9.QXp223GWprUdi5xHP6R3_VqvWYQxo1PsvF8LPL8hvqk
+2025-05-20 22:36:57 DEBUG JwtRequestFilter - Extracted email: admin@example.com
+2025-05-20 22:36:57 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbkBleGFtcGxlLmNvbSIsInVzZXJfaWQiOjE5LCJyb2xlcyI6W3siYXV0aG9yaXR5IjoiUk9MRV9BRE1JTiJ9XSwiaWF0IjoxNzQ3NzczNDE0LCJleHAiOjE3NDc3NzcwMTR9.QXp223GWprUdi5xHP6R3_VqvWYQxo1PsvF8LPL8hvqk
+2025-05-20 22:36:57 DEBUG JwtRequestFilter - Extracted email: admin@example.com
+2025-05-20 22:36:57 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbkBleGFtcGxlLmNvbSIsInVzZXJfaWQiOjE5LCJyb2xlcyI6W3siYXV0aG9yaXR5IjoiUk9MRV9BRE1JTiJ9XSwiaWF0IjoxNzQ3NzczNDE0LCJleHAiOjE3NDc3NzcwMTR9.QXp223GWprUdi5xHP6R3_VqvWYQxo1PsvF8LPL8hvqk
+2025-05-20 22:36:57 DEBUG JwtRequestFilter - Extracted email: admin@example.com
+2025-05-20 22:36:59 DEBUG HotelService - Fetching amenities for hotel ID 2
+2025-05-20 22:36:59 DEBUG HotelService - Debugging log test
+2025-05-20 22:36:59 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbkBleGFtcGxlLmNvbSIsInVzZXJfaWQiOjE5LCJyb2xlcyI6W3siYXV0aG9yaXR5IjoiUk9MRV9BRE1JTiJ9XSwiaWF0IjoxNzQ3NzczNDE0LCJleHAiOjE3NDc3NzcwMTR9.QXp223GWprUdi5xHP6R3_VqvWYQxo1PsvF8LPL8hvqk
+2025-05-20 22:36:59 DEBUG JwtRequestFilter - Extracted email: admin@example.com
+2025-05-20 22:37:00 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjozOSwicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3NzczNDE0LCJleHAiOjE3NDc3NzcwMTR9.Lcj2GvllEmF-ZaWq77PbUjSGCOTN_nJ_oyolm0BzxBU
+2025-05-20 22:37:00 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-20 22:37:00 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjozOSwicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3NzczNDE0LCJleHAiOjE3NDc3NzcwMTR9.Lcj2GvllEmF-ZaWq77PbUjSGCOTN_nJ_oyolm0BzxBU
+2025-05-20 22:37:00 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-20 22:37:00 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjozOSwicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3NzczNDE0LCJleHAiOjE3NDc3NzcwMTR9.Lcj2GvllEmF-ZaWq77PbUjSGCOTN_nJ_oyolm0BzxBU
+2025-05-20 22:37:00 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-20 22:37:00 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjozOSwicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3NzczNDE0LCJleHAiOjE3NDc3NzcwMTR9.Lcj2GvllEmF-ZaWq77PbUjSGCOTN_nJ_oyolm0BzxBU
+2025-05-20 22:37:00 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-20 22:37:00 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjozOSwicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3NzczNDE0LCJleHAiOjE3NDc3NzcwMTR9.Lcj2GvllEmF-ZaWq77PbUjSGCOTN_nJ_oyolm0BzxBU
+2025-05-20 22:37:00 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-20 22:37:01 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjozOSwicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3NzczNDE0LCJleHAiOjE3NDc3NzcwMTR9.Lcj2GvllEmF-ZaWq77PbUjSGCOTN_nJ_oyolm0BzxBU
+2025-05-20 22:37:01 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-20 22:37:01 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjozOSwicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3NzczNDE0LCJleHAiOjE3NDc3NzcwMTR9.Lcj2GvllEmF-ZaWq77PbUjSGCOTN_nJ_oyolm0BzxBU
+2025-05-20 22:37:01 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-20 22:37:01 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjozOSwicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3NzczNDE0LCJleHAiOjE3NDc3NzcwMTR9.Lcj2GvllEmF-ZaWq77PbUjSGCOTN_nJ_oyolm0BzxBU
+2025-05-20 22:37:01 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-20 22:37:02 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjozOSwicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3NzczNDE0LCJleHAiOjE3NDc3NzcwMTR9.Lcj2GvllEmF-ZaWq77PbUjSGCOTN_nJ_oyolm0BzxBU
+2025-05-20 22:37:02 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-20 22:37:02 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjozOSwicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3NzczNDE0LCJleHAiOjE3NDc3NzcwMTR9.Lcj2GvllEmF-ZaWq77PbUjSGCOTN_nJ_oyolm0BzxBU
+2025-05-20 22:37:02 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-20 22:37:02 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjozOSwicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3NzczNDE0LCJleHAiOjE3NDc3NzcwMTR9.Lcj2GvllEmF-ZaWq77PbUjSGCOTN_nJ_oyolm0BzxBU
+2025-05-20 22:37:02 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-20 22:37:02 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbkBleGFtcGxlLmNvbSIsInVzZXJfaWQiOjE5LCJyb2xlcyI6W3siYXV0aG9yaXR5IjoiUk9MRV9BRE1JTiJ9XSwiaWF0IjoxNzQ3NzczNDE0LCJleHAiOjE3NDc3NzcwMTR9.QXp223GWprUdi5xHP6R3_VqvWYQxo1PsvF8LPL8hvqk
+2025-05-20 22:37:02 DEBUG JwtRequestFilter - Extracted email: admin@example.com
+2025-05-20 22:37:03 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbkBleGFtcGxlLmNvbSIsInVzZXJfaWQiOjE5LCJyb2xlcyI6W3siYXV0aG9yaXR5IjoiUk9MRV9BRE1JTiJ9XSwiaWF0IjoxNzQ3NzczNDE0LCJleHAiOjE3NDc3NzcwMTR9.QXp223GWprUdi5xHP6R3_VqvWYQxo1PsvF8LPL8hvqk
+2025-05-20 22:37:03 DEBUG JwtRequestFilter - Extracted email: admin@example.com
+2025-05-20 22:37:03 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbkBleGFtcGxlLmNvbSIsInVzZXJfaWQiOjE5LCJyb2xlcyI6W3siYXV0aG9yaXR5IjoiUk9MRV9BRE1JTiJ9XSwiaWF0IjoxNzQ3NzczNDE0LCJleHAiOjE3NDc3NzcwMTR9.QXp223GWprUdi5xHP6R3_VqvWYQxo1PsvF8LPL8hvqk
+2025-05-20 22:37:03 DEBUG JwtRequestFilter - Extracted email: admin@example.com
+2025-05-20 22:37:05 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbkBleGFtcGxlLmNvbSIsInVzZXJfaWQiOjE5LCJyb2xlcyI6W3siYXV0aG9yaXR5IjoiUk9MRV9BRE1JTiJ9XSwiaWF0IjoxNzQ3NzczNDE0LCJleHAiOjE3NDc3NzcwMTR9.QXp223GWprUdi5xHP6R3_VqvWYQxo1PsvF8LPL8hvqk
+2025-05-20 22:37:05 DEBUG JwtRequestFilter - Extracted email: admin@example.com
+2025-05-20 22:37:05 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbkBleGFtcGxlLmNvbSIsInVzZXJfaWQiOjE5LCJyb2xlcyI6W3siYXV0aG9yaXR5IjoiUk9MRV9BRE1JTiJ9XSwiaWF0IjoxNzQ3NzczNDE0LCJleHAiOjE3NDc3NzcwMTR9.QXp223GWprUdi5xHP6R3_VqvWYQxo1PsvF8LPL8hvqk
+2025-05-20 22:37:05 DEBUG JwtRequestFilter - Extracted email: admin@example.com
+2025-05-20 22:37:06 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjozOSwicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3NzczNDE0LCJleHAiOjE3NDc3NzcwMTR9.Lcj2GvllEmF-ZaWq77PbUjSGCOTN_nJ_oyolm0BzxBU
+2025-05-20 22:37:06 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-20 22:37:06 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjozOSwicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3NzczNDE0LCJleHAiOjE3NDc3NzcwMTR9.Lcj2GvllEmF-ZaWq77PbUjSGCOTN_nJ_oyolm0BzxBU
+2025-05-20 22:37:06 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-20 22:37:06 DEBUG HotelService - Filtering hotels with request: HotelFilterRequest{destination='Norway', fromDate=2025-09-01, toDate=2025-09-10, numberOfRooms=2, guests=4, requiredAmenities=[Wi-Fi, Business Center], minAveragePrice=100.0, maxAveragePrice=3000.0, sortBy='price', sortDirection='asc'}
+2025-05-20 22:37:06 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbkBleGFtcGxlLmNvbSIsInVzZXJfaWQiOjE5LCJyb2xlcyI6W3siYXV0aG9yaXR5IjoiUk9MRV9BRE1JTiJ9XSwiaWF0IjoxNzQ3NzczNDE0LCJleHAiOjE3NDc3NzcwMTR9.QXp223GWprUdi5xHP6R3_VqvWYQxo1PsvF8LPL8hvqk
+2025-05-20 22:37:06 DEBUG JwtRequestFilter - Extracted email: admin@example.com
+2025-05-20 22:37:06 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjozOSwicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3NzczNDE0LCJleHAiOjE3NDc3NzcwMTR9.Lcj2GvllEmF-ZaWq77PbUjSGCOTN_nJ_oyolm0BzxBU
+2025-05-20 22:37:06 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-20 22:37:09 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbkBleGFtcGxlLmNvbSIsInVzZXJfaWQiOjE5LCJyb2xlcyI6W3siYXV0aG9yaXR5IjoiUk9MRV9BRE1JTiJ9XSwiaWF0IjoxNzQ3NzczNDI5LCJleHAiOjE3NDc3NzcwMjl9.5YOpUiwEiViUM5iLhxAGLdRfFg9ImolnTBxew_iQ0Qg
+2025-05-20 22:37:09 DEBUG JwtRequestFilter - Extracted email: admin@example.com
+2025-05-20 22:37:10 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjozOSwicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3NzczNDI5LCJleHAiOjE3NDc3NzcwMjl9.6lvrRUB3sn2opQIEIFNXwrfEMMlQAvq_TSgIy39-qqY
+2025-05-20 22:37:10 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-20 22:37:10 DEBUG HotelService - Fetching all visible hotels.
+2025-05-20 22:38:46 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbkBleGFtcGxlLmNvbSIsInVzZXJfaWQiOjE5LCJyb2xlcyI6W3siYXV0aG9yaXR5IjoiUk9MRV9BRE1JTiJ9XSwiaWF0IjoxNzQ3NzczNTI2LCJleHAiOjE3NDc3NzcxMjZ9.WQkZTgG-Zr1MtQM_lPpIYZvsloxchxM38BQxt6zMOW8
+2025-05-20 22:38:46 DEBUG JwtRequestFilter - Extracted email: admin@example.com
+2025-05-20 22:38:47 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjozOSwicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3NzczNTI1LCJleHAiOjE3NDc3NzcxMjV9.eSr7mveQNTFIyjjiyQJ434OUF32HrzzCp4McpRtHDsw
+2025-05-20 22:38:47 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-20 22:38:47 DEBUG HotelService - Fetching all visible hotels.
+2025-05-20 22:38:48 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbkBleGFtcGxlLmNvbSIsInVzZXJfaWQiOjE5LCJyb2xlcyI6W3siYXV0aG9yaXR5IjoiUk9MRV9BRE1JTiJ9XSwiaWF0IjoxNzQ3NzczNTI2LCJleHAiOjE3NDc3NzcxMjZ9.WQkZTgG-Zr1MtQM_lPpIYZvsloxchxM38BQxt6zMOW8
+2025-05-20 22:38:48 DEBUG JwtRequestFilter - Extracted email: admin@example.com
+2025-05-20 22:38:48 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjozOSwicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3NzczNTI1LCJleHAiOjE3NDc3NzcxMjV9.eSr7mveQNTFIyjjiyQJ434OUF32HrzzCp4McpRtHDsw
+2025-05-20 22:38:48 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-20 22:38:48 DEBUG HotelService - Fetching all visible hotels.
+2025-05-20 22:38:49 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbkBleGFtcGxlLmNvbSIsInVzZXJfaWQiOjE5LCJyb2xlcyI6W3siYXV0aG9yaXR5IjoiUk9MRV9BRE1JTiJ9XSwiaWF0IjoxNzQ3NzczNTI2LCJleHAiOjE3NDc3NzcxMjZ9.WQkZTgG-Zr1MtQM_lPpIYZvsloxchxM38BQxt6zMOW8
+2025-05-20 22:38:49 DEBUG JwtRequestFilter - Extracted email: admin@example.com
+2025-05-20 22:38:49 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbkBleGFtcGxlLmNvbSIsInVzZXJfaWQiOjE5LCJyb2xlcyI6W3siYXV0aG9yaXR5IjoiUk9MRV9BRE1JTiJ9XSwiaWF0IjoxNzQ3NzczNTI2LCJleHAiOjE3NDc3NzcxMjZ9.WQkZTgG-Zr1MtQM_lPpIYZvsloxchxM38BQxt6zMOW8
+2025-05-20 22:38:49 DEBUG JwtRequestFilter - Extracted email: admin@example.com
+2025-05-20 22:38:50 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbkBleGFtcGxlLmNvbSIsInVzZXJfaWQiOjE5LCJyb2xlcyI6W3siYXV0aG9yaXR5IjoiUk9MRV9BRE1JTiJ9XSwiaWF0IjoxNzQ3NzczNTI2LCJleHAiOjE3NDc3NzcxMjZ9.WQkZTgG-Zr1MtQM_lPpIYZvsloxchxM38BQxt6zMOW8
+2025-05-20 22:38:50 DEBUG JwtRequestFilter - Extracted email: admin@example.com
+2025-05-20 22:38:51 DEBUG HotelService - Fetching amenities for hotel ID 2
+2025-05-20 22:38:51 DEBUG HotelService - Debugging log test
+2025-05-20 22:38:52 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbkBleGFtcGxlLmNvbSIsInVzZXJfaWQiOjE5LCJyb2xlcyI6W3siYXV0aG9yaXR5IjoiUk9MRV9BRE1JTiJ9XSwiaWF0IjoxNzQ3NzczNTI2LCJleHAiOjE3NDc3NzcxMjZ9.WQkZTgG-Zr1MtQM_lPpIYZvsloxchxM38BQxt6zMOW8
+2025-05-20 22:38:52 DEBUG JwtRequestFilter - Extracted email: admin@example.com
+2025-05-20 22:38:52 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjozOSwicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3NzczNTI1LCJleHAiOjE3NDc3NzcxMjV9.eSr7mveQNTFIyjjiyQJ434OUF32HrzzCp4McpRtHDsw
+2025-05-20 22:38:52 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-20 22:38:53 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjozOSwicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3NzczNTI1LCJleHAiOjE3NDc3NzcxMjV9.eSr7mveQNTFIyjjiyQJ434OUF32HrzzCp4McpRtHDsw
+2025-05-20 22:38:53 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-20 22:38:53 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjozOSwicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3NzczNTI1LCJleHAiOjE3NDc3NzcxMjV9.eSr7mveQNTFIyjjiyQJ434OUF32HrzzCp4McpRtHDsw
+2025-05-20 22:38:53 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-20 22:38:53 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjozOSwicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3NzczNTI1LCJleHAiOjE3NDc3NzcxMjV9.eSr7mveQNTFIyjjiyQJ434OUF32HrzzCp4McpRtHDsw
+2025-05-20 22:38:53 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-20 22:38:53 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjozOSwicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3NzczNTI1LCJleHAiOjE3NDc3NzcxMjV9.eSr7mveQNTFIyjjiyQJ434OUF32HrzzCp4McpRtHDsw
+2025-05-20 22:38:53 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-20 22:38:53 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjozOSwicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3NzczNTI1LCJleHAiOjE3NDc3NzcxMjV9.eSr7mveQNTFIyjjiyQJ434OUF32HrzzCp4McpRtHDsw
+2025-05-20 22:38:53 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-20 22:38:53 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjozOSwicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3NzczNTI1LCJleHAiOjE3NDc3NzcxMjV9.eSr7mveQNTFIyjjiyQJ434OUF32HrzzCp4McpRtHDsw
+2025-05-20 22:38:53 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-20 22:38:53 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjozOSwicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3NzczNTI1LCJleHAiOjE3NDc3NzcxMjV9.eSr7mveQNTFIyjjiyQJ434OUF32HrzzCp4McpRtHDsw
+2025-05-20 22:38:53 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-20 22:38:53 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjozOSwicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3NzczNTI1LCJleHAiOjE3NDc3NzcxMjV9.eSr7mveQNTFIyjjiyQJ434OUF32HrzzCp4McpRtHDsw
+2025-05-20 22:38:53 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-20 22:38:54 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjozOSwicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3NzczNTI1LCJleHAiOjE3NDc3NzcxMjV9.eSr7mveQNTFIyjjiyQJ434OUF32HrzzCp4McpRtHDsw
+2025-05-20 22:38:54 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-20 22:38:54 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjozOSwicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3NzczNTI1LCJleHAiOjE3NDc3NzcxMjV9.eSr7mveQNTFIyjjiyQJ434OUF32HrzzCp4McpRtHDsw
+2025-05-20 22:38:54 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-20 22:38:54 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbkBleGFtcGxlLmNvbSIsInVzZXJfaWQiOjE5LCJyb2xlcyI6W3siYXV0aG9yaXR5IjoiUk9MRV9BRE1JTiJ9XSwiaWF0IjoxNzQ3NzczNTI2LCJleHAiOjE3NDc3NzcxMjZ9.WQkZTgG-Zr1MtQM_lPpIYZvsloxchxM38BQxt6zMOW8
+2025-05-20 22:38:54 DEBUG JwtRequestFilter - Extracted email: admin@example.com
+2025-05-20 22:38:55 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbkBleGFtcGxlLmNvbSIsInVzZXJfaWQiOjE5LCJyb2xlcyI6W3siYXV0aG9yaXR5IjoiUk9MRV9BRE1JTiJ9XSwiaWF0IjoxNzQ3NzczNTI2LCJleHAiOjE3NDc3NzcxMjZ9.WQkZTgG-Zr1MtQM_lPpIYZvsloxchxM38BQxt6zMOW8
+2025-05-20 22:38:55 DEBUG JwtRequestFilter - Extracted email: admin@example.com
+2025-05-20 22:38:56 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbkBleGFtcGxlLmNvbSIsInVzZXJfaWQiOjE5LCJyb2xlcyI6W3siYXV0aG9yaXR5IjoiUk9MRV9BRE1JTiJ9XSwiaWF0IjoxNzQ3NzczNTI2LCJleHAiOjE3NDc3NzcxMjZ9.WQkZTgG-Zr1MtQM_lPpIYZvsloxchxM38BQxt6zMOW8
+2025-05-20 22:38:56 DEBUG JwtRequestFilter - Extracted email: admin@example.com
+2025-05-20 22:38:58 DEBUG RoomController - Received request to fetch rooms for hotelId: 73 and capacity: 2
+2025-05-20 22:38:58 DEBUG RoomService - Checking if hotel with ID 73 exists
+2025-05-20 22:38:58 DEBUG RoomService - Fetching rooms for hotelId: 73 and capacity: 2
+2025-05-20 22:38:58 DEBUG RoomService - Rooms fetched: [edu.ntnu.group8.stayfinder.entity.Room@5cd7645c]
+2025-05-20 22:39:00 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbkBleGFtcGxlLmNvbSIsInVzZXJfaWQiOjE5LCJyb2xlcyI6W3siYXV0aG9yaXR5IjoiUk9MRV9BRE1JTiJ9XSwiaWF0IjoxNzQ3NzczNTI2LCJleHAiOjE3NDc3NzcxMjZ9.WQkZTgG-Zr1MtQM_lPpIYZvsloxchxM38BQxt6zMOW8
+2025-05-20 22:39:00 DEBUG JwtRequestFilter - Extracted email: admin@example.com
+2025-05-20 22:40:50 DEBUG StayFinderApplication - Running with Spring Boot v3.4.2, Spring v6.2.2
+2025-05-20 22:40:53 DEBUG JwtRequestFilter - Filter 'jwtRequestFilter' configured for use
+2025-05-20 22:41:12 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbkBleGFtcGxlLmNvbSIsInVzZXJfaWQiOjE5LCJyb2xlcyI6W3siYXV0aG9yaXR5IjoiUk9MRV9BRE1JTiJ9XSwiaWF0IjoxNzQ3NzczNjcyLCJleHAiOjE3NDc3NzcyNzJ9.poDtfjSRieDGFpDCLUBfWOqnGmt6i9If_CXF-sP_PNE
+2025-05-20 22:41:12 DEBUG JwtRequestFilter - Extracted email: admin@example.com
+2025-05-20 22:41:12 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjo0MCwicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3NzczNjcyLCJleHAiOjE3NDc3NzcyNzJ9.L54BMhC0tUbxxUWdX0U3QJ9Kp04fqGjQi6IPQ0bs_94
+2025-05-20 22:41:12 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-20 22:41:12 DEBUG HotelService - Fetching all visible hotels.
+2025-05-20 22:41:13 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbkBleGFtcGxlLmNvbSIsInVzZXJfaWQiOjE5LCJyb2xlcyI6W3siYXV0aG9yaXR5IjoiUk9MRV9BRE1JTiJ9XSwiaWF0IjoxNzQ3NzczNjcyLCJleHAiOjE3NDc3NzcyNzJ9.poDtfjSRieDGFpDCLUBfWOqnGmt6i9If_CXF-sP_PNE
+2025-05-20 22:41:13 DEBUG JwtRequestFilter - Extracted email: admin@example.com
+2025-05-20 22:41:14 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjo0MCwicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3NzczNjcyLCJleHAiOjE3NDc3NzcyNzJ9.L54BMhC0tUbxxUWdX0U3QJ9Kp04fqGjQi6IPQ0bs_94
+2025-05-20 22:41:14 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-20 22:41:14 DEBUG HotelService - Fetching all visible hotels.
+2025-05-20 22:41:15 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbkBleGFtcGxlLmNvbSIsInVzZXJfaWQiOjE5LCJyb2xlcyI6W3siYXV0aG9yaXR5IjoiUk9MRV9BRE1JTiJ9XSwiaWF0IjoxNzQ3NzczNjcyLCJleHAiOjE3NDc3NzcyNzJ9.poDtfjSRieDGFpDCLUBfWOqnGmt6i9If_CXF-sP_PNE
+2025-05-20 22:41:15 DEBUG JwtRequestFilter - Extracted email: admin@example.com
+2025-05-20 22:41:15 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbkBleGFtcGxlLmNvbSIsInVzZXJfaWQiOjE5LCJyb2xlcyI6W3siYXV0aG9yaXR5IjoiUk9MRV9BRE1JTiJ9XSwiaWF0IjoxNzQ3NzczNjcyLCJleHAiOjE3NDc3NzcyNzJ9.poDtfjSRieDGFpDCLUBfWOqnGmt6i9If_CXF-sP_PNE
+2025-05-20 22:41:15 DEBUG JwtRequestFilter - Extracted email: admin@example.com
+2025-05-20 22:41:16 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbkBleGFtcGxlLmNvbSIsInVzZXJfaWQiOjE5LCJyb2xlcyI6W3siYXV0aG9yaXR5IjoiUk9MRV9BRE1JTiJ9XSwiaWF0IjoxNzQ3NzczNjcyLCJleHAiOjE3NDc3NzcyNzJ9.poDtfjSRieDGFpDCLUBfWOqnGmt6i9If_CXF-sP_PNE
+2025-05-20 22:41:16 DEBUG JwtRequestFilter - Extracted email: admin@example.com
+2025-05-20 22:41:17 DEBUG HotelService - Fetching amenities for hotel ID 2
+2025-05-20 22:41:17 DEBUG HotelService - Debugging log test
+2025-05-20 22:41:18 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbkBleGFtcGxlLmNvbSIsInVzZXJfaWQiOjE5LCJyb2xlcyI6W3siYXV0aG9yaXR5IjoiUk9MRV9BRE1JTiJ9XSwiaWF0IjoxNzQ3NzczNjcyLCJleHAiOjE3NDc3NzcyNzJ9.poDtfjSRieDGFpDCLUBfWOqnGmt6i9If_CXF-sP_PNE
+2025-05-20 22:41:18 DEBUG JwtRequestFilter - Extracted email: admin@example.com
+2025-05-20 22:41:18 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjo0MCwicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3NzczNjcyLCJleHAiOjE3NDc3NzcyNzJ9.L54BMhC0tUbxxUWdX0U3QJ9Kp04fqGjQi6IPQ0bs_94
+2025-05-20 22:41:18 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-20 22:41:21 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjo0MCwicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3NzczNjcyLCJleHAiOjE3NDc3NzcyNzJ9.L54BMhC0tUbxxUWdX0U3QJ9Kp04fqGjQi6IPQ0bs_94
+2025-05-20 22:41:21 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-20 22:41:21 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjo0MCwicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3NzczNjcyLCJleHAiOjE3NDc3NzcyNzJ9.L54BMhC0tUbxxUWdX0U3QJ9Kp04fqGjQi6IPQ0bs_94
+2025-05-20 22:41:21 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-20 22:41:21 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjo0MCwicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3NzczNjcyLCJleHAiOjE3NDc3NzcyNzJ9.L54BMhC0tUbxxUWdX0U3QJ9Kp04fqGjQi6IPQ0bs_94
+2025-05-20 22:41:21 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-20 22:41:22 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjo0MCwicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3NzczNjcyLCJleHAiOjE3NDc3NzcyNzJ9.L54BMhC0tUbxxUWdX0U3QJ9Kp04fqGjQi6IPQ0bs_94
+2025-05-20 22:41:22 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-20 22:41:22 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjo0MCwicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3NzczNjcyLCJleHAiOjE3NDc3NzcyNzJ9.L54BMhC0tUbxxUWdX0U3QJ9Kp04fqGjQi6IPQ0bs_94
+2025-05-20 22:41:22 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-20 22:41:23 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjo0MCwicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3NzczNjcyLCJleHAiOjE3NDc3NzcyNzJ9.L54BMhC0tUbxxUWdX0U3QJ9Kp04fqGjQi6IPQ0bs_94
+2025-05-20 22:41:23 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-20 22:41:24 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjo0MCwicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3NzczNjcyLCJleHAiOjE3NDc3NzcyNzJ9.L54BMhC0tUbxxUWdX0U3QJ9Kp04fqGjQi6IPQ0bs_94
+2025-05-20 22:41:24 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-20 22:41:25 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjo0MCwicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3NzczNjcyLCJleHAiOjE3NDc3NzcyNzJ9.L54BMhC0tUbxxUWdX0U3QJ9Kp04fqGjQi6IPQ0bs_94
+2025-05-20 22:41:25 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-20 22:41:26 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjo0MCwicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3NzczNjcyLCJleHAiOjE3NDc3NzcyNzJ9.L54BMhC0tUbxxUWdX0U3QJ9Kp04fqGjQi6IPQ0bs_94
+2025-05-20 22:41:26 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-20 22:41:27 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjo0MCwicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3NzczNjcyLCJleHAiOjE3NDc3NzcyNzJ9.L54BMhC0tUbxxUWdX0U3QJ9Kp04fqGjQi6IPQ0bs_94
+2025-05-20 22:41:27 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-20 22:41:28 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbkBleGFtcGxlLmNvbSIsInVzZXJfaWQiOjE5LCJyb2xlcyI6W3siYXV0aG9yaXR5IjoiUk9MRV9BRE1JTiJ9XSwiaWF0IjoxNzQ3NzczNjcyLCJleHAiOjE3NDc3NzcyNzJ9.poDtfjSRieDGFpDCLUBfWOqnGmt6i9If_CXF-sP_PNE
+2025-05-20 22:41:28 DEBUG JwtRequestFilter - Extracted email: admin@example.com
+2025-05-20 22:41:30 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbkBleGFtcGxlLmNvbSIsInVzZXJfaWQiOjE5LCJyb2xlcyI6W3siYXV0aG9yaXR5IjoiUk9MRV9BRE1JTiJ9XSwiaWF0IjoxNzQ3NzczNjcyLCJleHAiOjE3NDc3NzcyNzJ9.poDtfjSRieDGFpDCLUBfWOqnGmt6i9If_CXF-sP_PNE
+2025-05-20 22:41:30 DEBUG JwtRequestFilter - Extracted email: admin@example.com
+2025-05-20 22:41:31 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbkBleGFtcGxlLmNvbSIsInVzZXJfaWQiOjE5LCJyb2xlcyI6W3siYXV0aG9yaXR5IjoiUk9MRV9BRE1JTiJ9XSwiaWF0IjoxNzQ3NzczNjcyLCJleHAiOjE3NDc3NzcyNzJ9.poDtfjSRieDGFpDCLUBfWOqnGmt6i9If_CXF-sP_PNE
+2025-05-20 22:41:31 DEBUG JwtRequestFilter - Extracted email: admin@example.com
+2025-05-20 22:41:32 DEBUG RoomController - Received request to fetch rooms for hotelId: 74 and capacity: 2
+2025-05-20 22:41:32 DEBUG RoomService - Checking if hotel with ID 74 exists
+2025-05-20 22:41:33 DEBUG RoomService - Fetching rooms for hotelId: 74 and capacity: 2
+2025-05-20 22:41:33 DEBUG RoomService - Rooms fetched: [edu.ntnu.group8.stayfinder.entity.Room@1ca8a699]
+2025-05-20 22:41:36 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbkBleGFtcGxlLmNvbSIsInVzZXJfaWQiOjE5LCJyb2xlcyI6W3siYXV0aG9yaXR5IjoiUk9MRV9BRE1JTiJ9XSwiaWF0IjoxNzQ3NzczNjcyLCJleHAiOjE3NDc3NzcyNzJ9.poDtfjSRieDGFpDCLUBfWOqnGmt6i9If_CXF-sP_PNE
+2025-05-20 22:41:36 DEBUG JwtRequestFilter - Extracted email: admin@example.com
+2025-05-20 22:41:37 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbkBleGFtcGxlLmNvbSIsInVzZXJfaWQiOjE5LCJyb2xlcyI6W3siYXV0aG9yaXR5IjoiUk9MRV9BRE1JTiJ9XSwiaWF0IjoxNzQ3NzczNjcyLCJleHAiOjE3NDc3NzcyNzJ9.poDtfjSRieDGFpDCLUBfWOqnGmt6i9If_CXF-sP_PNE
+2025-05-20 22:41:37 DEBUG JwtRequestFilter - Extracted email: admin@example.com
+2025-05-20 22:41:38 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjo0MCwicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3NzczNjcyLCJleHAiOjE3NDc3NzcyNzJ9.L54BMhC0tUbxxUWdX0U3QJ9Kp04fqGjQi6IPQ0bs_94
+2025-05-20 22:41:38 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-20 22:41:39 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjo0MCwicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3NzczNjcyLCJleHAiOjE3NDc3NzcyNzJ9.L54BMhC0tUbxxUWdX0U3QJ9Kp04fqGjQi6IPQ0bs_94
+2025-05-20 22:41:39 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-20 22:41:40 DEBUG HotelService - Filtering hotels with request: HotelFilterRequest{destination='Norway', fromDate=2025-09-01, toDate=2025-09-10, numberOfRooms=2, guests=4, requiredAmenities=[Wi-Fi, Business Center], minAveragePrice=100.0, maxAveragePrice=3000.0, sortBy='price', sortDirection='asc'}
+2025-05-20 22:41:40 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbkBleGFtcGxlLmNvbSIsInVzZXJfaWQiOjE5LCJyb2xlcyI6W3siYXV0aG9yaXR5IjoiUk9MRV9BRE1JTiJ9XSwiaWF0IjoxNzQ3NzczNjcyLCJleHAiOjE3NDc3NzcyNzJ9.poDtfjSRieDGFpDCLUBfWOqnGmt6i9If_CXF-sP_PNE
+2025-05-20 22:41:40 DEBUG JwtRequestFilter - Extracted email: admin@example.com
+2025-05-20 22:41:41 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjo0MCwicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3NzczNjcyLCJleHAiOjE3NDc3NzcyNzJ9.L54BMhC0tUbxxUWdX0U3QJ9Kp04fqGjQi6IPQ0bs_94
+2025-05-20 22:41:41 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-20 22:41:51 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjo0MCwicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3NzczNjcyLCJleHAiOjE3NDc3NzcyNzJ9.L54BMhC0tUbxxUWdX0U3QJ9Kp04fqGjQi6IPQ0bs_94
+2025-05-20 22:41:51 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-20 22:41:52 DEBUG HotelService - Fetching all visible hotels.
+2025-05-20 22:43:11 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbkBleGFtcGxlLmNvbSIsInVzZXJfaWQiOjE5LCJyb2xlcyI6W3siYXV0aG9yaXR5IjoiUk9MRV9BRE1JTiJ9XSwiaWF0IjoxNzQ3NzczNzkxLCJleHAiOjE3NDc3NzczOTF9.FJMuG1IGPe2vlA9XjGPK0u-2rNqjTn8rfwoOilCOoK4
+2025-05-20 22:43:11 DEBUG JwtRequestFilter - Extracted email: admin@example.com
+2025-05-20 22:43:11 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjo0MSwicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3NzczNzkwLCJleHAiOjE3NDc3NzczOTB9.j45XjvaXyMUtjWY9TJrpEfikQD_RcjoWLpntljprsb8
+2025-05-20 22:43:11 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-20 22:43:11 DEBUG HotelService - Fetching all visible hotels.
+2025-05-20 22:43:12 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbkBleGFtcGxlLmNvbSIsInVzZXJfaWQiOjE5LCJyb2xlcyI6W3siYXV0aG9yaXR5IjoiUk9MRV9BRE1JTiJ9XSwiaWF0IjoxNzQ3NzczNzkxLCJleHAiOjE3NDc3NzczOTF9.FJMuG1IGPe2vlA9XjGPK0u-2rNqjTn8rfwoOilCOoK4
+2025-05-20 22:43:12 DEBUG JwtRequestFilter - Extracted email: admin@example.com
+2025-05-20 22:43:12 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjo0MSwicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3NzczNzkwLCJleHAiOjE3NDc3NzczOTB9.j45XjvaXyMUtjWY9TJrpEfikQD_RcjoWLpntljprsb8
+2025-05-20 22:43:12 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-20 22:43:13 DEBUG HotelService - Fetching all visible hotels.
+2025-05-20 22:43:14 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbkBleGFtcGxlLmNvbSIsInVzZXJfaWQiOjE5LCJyb2xlcyI6W3siYXV0aG9yaXR5IjoiUk9MRV9BRE1JTiJ9XSwiaWF0IjoxNzQ3NzczNzkxLCJleHAiOjE3NDc3NzczOTF9.FJMuG1IGPe2vlA9XjGPK0u-2rNqjTn8rfwoOilCOoK4
+2025-05-20 22:43:14 DEBUG JwtRequestFilter - Extracted email: admin@example.com
+2025-05-20 22:43:14 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbkBleGFtcGxlLmNvbSIsInVzZXJfaWQiOjE5LCJyb2xlcyI6W3siYXV0aG9yaXR5IjoiUk9MRV9BRE1JTiJ9XSwiaWF0IjoxNzQ3NzczNzkxLCJleHAiOjE3NDc3NzczOTF9.FJMuG1IGPe2vlA9XjGPK0u-2rNqjTn8rfwoOilCOoK4
+2025-05-20 22:43:14 DEBUG JwtRequestFilter - Extracted email: admin@example.com
+2025-05-20 22:43:14 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbkBleGFtcGxlLmNvbSIsInVzZXJfaWQiOjE5LCJyb2xlcyI6W3siYXV0aG9yaXR5IjoiUk9MRV9BRE1JTiJ9XSwiaWF0IjoxNzQ3NzczNzkxLCJleHAiOjE3NDc3NzczOTF9.FJMuG1IGPe2vlA9XjGPK0u-2rNqjTn8rfwoOilCOoK4
+2025-05-20 22:43:14 DEBUG JwtRequestFilter - Extracted email: admin@example.com
+2025-05-20 22:43:16 DEBUG HotelService - Fetching amenities for hotel ID 2
+2025-05-20 22:43:16 DEBUG HotelService - Debugging log test
+2025-05-20 22:43:16 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbkBleGFtcGxlLmNvbSIsInVzZXJfaWQiOjE5LCJyb2xlcyI6W3siYXV0aG9yaXR5IjoiUk9MRV9BRE1JTiJ9XSwiaWF0IjoxNzQ3NzczNzkxLCJleHAiOjE3NDc3NzczOTF9.FJMuG1IGPe2vlA9XjGPK0u-2rNqjTn8rfwoOilCOoK4
+2025-05-20 22:43:16 DEBUG JwtRequestFilter - Extracted email: admin@example.com
+2025-05-20 22:43:17 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjo0MSwicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3NzczNzkwLCJleHAiOjE3NDc3NzczOTB9.j45XjvaXyMUtjWY9TJrpEfikQD_RcjoWLpntljprsb8
+2025-05-20 22:43:17 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-20 22:43:19 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjo0MSwicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3NzczNzkwLCJleHAiOjE3NDc3NzczOTB9.j45XjvaXyMUtjWY9TJrpEfikQD_RcjoWLpntljprsb8
+2025-05-20 22:43:19 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-20 22:43:19 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjo0MSwicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3NzczNzkwLCJleHAiOjE3NDc3NzczOTB9.j45XjvaXyMUtjWY9TJrpEfikQD_RcjoWLpntljprsb8
+2025-05-20 22:43:19 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-20 22:43:19 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjo0MSwicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3NzczNzkwLCJleHAiOjE3NDc3NzczOTB9.j45XjvaXyMUtjWY9TJrpEfikQD_RcjoWLpntljprsb8
+2025-05-20 22:43:19 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-20 22:43:20 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjo0MSwicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3NzczNzkwLCJleHAiOjE3NDc3NzczOTB9.j45XjvaXyMUtjWY9TJrpEfikQD_RcjoWLpntljprsb8
+2025-05-20 22:43:20 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-20 22:43:20 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjo0MSwicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3NzczNzkwLCJleHAiOjE3NDc3NzczOTB9.j45XjvaXyMUtjWY9TJrpEfikQD_RcjoWLpntljprsb8
+2025-05-20 22:43:20 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-20 22:43:20 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjo0MSwicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3NzczNzkwLCJleHAiOjE3NDc3NzczOTB9.j45XjvaXyMUtjWY9TJrpEfikQD_RcjoWLpntljprsb8
+2025-05-20 22:43:20 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-20 22:43:22 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjo0MSwicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3NzczNzkwLCJleHAiOjE3NDc3NzczOTB9.j45XjvaXyMUtjWY9TJrpEfikQD_RcjoWLpntljprsb8
+2025-05-20 22:43:22 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-20 22:43:23 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjo0MSwicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3NzczNzkwLCJleHAiOjE3NDc3NzczOTB9.j45XjvaXyMUtjWY9TJrpEfikQD_RcjoWLpntljprsb8
+2025-05-20 22:43:23 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-20 22:43:24 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjo0MSwicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3NzczNzkwLCJleHAiOjE3NDc3NzczOTB9.j45XjvaXyMUtjWY9TJrpEfikQD_RcjoWLpntljprsb8
+2025-05-20 22:43:24 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-20 22:43:25 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjo0MSwicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3NzczNzkwLCJleHAiOjE3NDc3NzczOTB9.j45XjvaXyMUtjWY9TJrpEfikQD_RcjoWLpntljprsb8
+2025-05-20 22:43:25 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-20 22:43:26 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbkBleGFtcGxlLmNvbSIsInVzZXJfaWQiOjE5LCJyb2xlcyI6W3siYXV0aG9yaXR5IjoiUk9MRV9BRE1JTiJ9XSwiaWF0IjoxNzQ3NzczNzkxLCJleHAiOjE3NDc3NzczOTF9.FJMuG1IGPe2vlA9XjGPK0u-2rNqjTn8rfwoOilCOoK4
+2025-05-20 22:43:26 DEBUG JwtRequestFilter - Extracted email: admin@example.com
+2025-05-20 22:43:27 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbkBleGFtcGxlLmNvbSIsInVzZXJfaWQiOjE5LCJyb2xlcyI6W3siYXV0aG9yaXR5IjoiUk9MRV9BRE1JTiJ9XSwiaWF0IjoxNzQ3NzczNzkxLCJleHAiOjE3NDc3NzczOTF9.FJMuG1IGPe2vlA9XjGPK0u-2rNqjTn8rfwoOilCOoK4
+2025-05-20 22:43:27 DEBUG JwtRequestFilter - Extracted email: admin@example.com
+2025-05-20 22:43:28 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbkBleGFtcGxlLmNvbSIsInVzZXJfaWQiOjE5LCJyb2xlcyI6W3siYXV0aG9yaXR5IjoiUk9MRV9BRE1JTiJ9XSwiaWF0IjoxNzQ3NzczNzkxLCJleHAiOjE3NDc3NzczOTF9.FJMuG1IGPe2vlA9XjGPK0u-2rNqjTn8rfwoOilCOoK4
+2025-05-20 22:43:28 DEBUG JwtRequestFilter - Extracted email: admin@example.com
+2025-05-20 22:43:30 DEBUG RoomController - Received request to fetch rooms for hotelId: 75 and capacity: 2
+2025-05-20 22:43:30 DEBUG RoomService - Checking if hotel with ID 75 exists
+2025-05-20 22:43:30 DEBUG RoomService - Fetching rooms for hotelId: 75 and capacity: 2
+2025-05-20 22:43:31 DEBUG RoomService - Rooms fetched: [edu.ntnu.group8.stayfinder.entity.Room@cb5e52e]
+2025-05-20 22:43:33 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbkBleGFtcGxlLmNvbSIsInVzZXJfaWQiOjE5LCJyb2xlcyI6W3siYXV0aG9yaXR5IjoiUk9MRV9BRE1JTiJ9XSwiaWF0IjoxNzQ3NzczNzkxLCJleHAiOjE3NDc3NzczOTF9.FJMuG1IGPe2vlA9XjGPK0u-2rNqjTn8rfwoOilCOoK4
+2025-05-20 22:43:33 DEBUG JwtRequestFilter - Extracted email: admin@example.com
+2025-05-20 22:43:33 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbkBleGFtcGxlLmNvbSIsInVzZXJfaWQiOjE5LCJyb2xlcyI6W3siYXV0aG9yaXR5IjoiUk9MRV9BRE1JTiJ9XSwiaWF0IjoxNzQ3NzczNzkxLCJleHAiOjE3NDc3NzczOTF9.FJMuG1IGPe2vlA9XjGPK0u-2rNqjTn8rfwoOilCOoK4
+2025-05-20 22:43:33 DEBUG JwtRequestFilter - Extracted email: admin@example.com
+2025-05-20 22:43:34 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjo0MSwicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3NzczNzkwLCJleHAiOjE3NDc3NzczOTB9.j45XjvaXyMUtjWY9TJrpEfikQD_RcjoWLpntljprsb8
+2025-05-20 22:43:34 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-20 22:43:35 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbkBleGFtcGxlLmNvbSIsInVzZXJfaWQiOjE5LCJyb2xlcyI6W3siYXV0aG9yaXR5IjoiUk9MRV9BRE1JTiJ9XSwiaWF0IjoxNzQ3NzczODE1LCJleHAiOjE3NDc3Nzc0MTV9.LAxNEovt2W84pTkKzPPekaPrYO4A_-cn963OON_pyPU
+2025-05-20 22:43:35 DEBUG JwtRequestFilter - Extracted email: admin@example.com
+2025-05-20 22:43:35 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjo0MSwicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3NzczODE0LCJleHAiOjE3NDc3Nzc0MTR9.7vJH8MrWSwZ8gls6hoztX4QfiixoGKW8hwlxlWSuLQ4
+2025-05-20 22:43:35 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-20 22:43:36 DEBUG HotelService - Fetching all visible hotels.
+2025-05-20 22:43:36 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjo0MSwicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3NzczNzkwLCJleHAiOjE3NDc3NzczOTB9.j45XjvaXyMUtjWY9TJrpEfikQD_RcjoWLpntljprsb8
+2025-05-20 22:43:36 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-20 22:43:36 DEBUG HotelService - Filtering hotels with request: HotelFilterRequest{destination='Norway', fromDate=2025-09-01, toDate=2025-09-10, numberOfRooms=2, guests=4, requiredAmenities=[Wi-Fi, Business Center], minAveragePrice=100.0, maxAveragePrice=3000.0, sortBy='price', sortDirection='asc'}
+2025-05-20 22:43:36 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbkBleGFtcGxlLmNvbSIsInVzZXJfaWQiOjE5LCJyb2xlcyI6W3siYXV0aG9yaXR5IjoiUk9MRV9BRE1JTiJ9XSwiaWF0IjoxNzQ3NzczNzkxLCJleHAiOjE3NDc3NzczOTF9.FJMuG1IGPe2vlA9XjGPK0u-2rNqjTn8rfwoOilCOoK4
+2025-05-20 22:43:36 DEBUG JwtRequestFilter - Extracted email: admin@example.com
+2025-05-20 22:43:36 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbkBleGFtcGxlLmNvbSIsInVzZXJfaWQiOjE5LCJyb2xlcyI6W3siYXV0aG9yaXR5IjoiUk9MRV9BRE1JTiJ9XSwiaWF0IjoxNzQ3NzczODE1LCJleHAiOjE3NDc3Nzc0MTV9.LAxNEovt2W84pTkKzPPekaPrYO4A_-cn963OON_pyPU
+2025-05-20 22:43:36 DEBUG JwtRequestFilter - Extracted email: admin@example.com
+2025-05-20 22:43:37 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjo0MSwicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3NzczODE0LCJleHAiOjE3NDc3Nzc0MTR9.7vJH8MrWSwZ8gls6hoztX4QfiixoGKW8hwlxlWSuLQ4
+2025-05-20 22:43:37 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-20 22:43:37 DEBUG HotelService - Fetching all visible hotels.
+2025-05-20 22:43:37 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjo0MSwicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3NzczNzkwLCJleHAiOjE3NDc3NzczOTB9.j45XjvaXyMUtjWY9TJrpEfikQD_RcjoWLpntljprsb8
+2025-05-20 22:43:37 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-20 22:43:38 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbkBleGFtcGxlLmNvbSIsInVzZXJfaWQiOjE5LCJyb2xlcyI6W3siYXV0aG9yaXR5IjoiUk9MRV9BRE1JTiJ9XSwiaWF0IjoxNzQ3NzczODE1LCJleHAiOjE3NDc3Nzc0MTV9.LAxNEovt2W84pTkKzPPekaPrYO4A_-cn963OON_pyPU
+2025-05-20 22:43:38 DEBUG JwtRequestFilter - Extracted email: admin@example.com
+2025-05-20 22:43:38 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbkBleGFtcGxlLmNvbSIsInVzZXJfaWQiOjE5LCJyb2xlcyI6W3siYXV0aG9yaXR5IjoiUk9MRV9BRE1JTiJ9XSwiaWF0IjoxNzQ3NzczODE1LCJleHAiOjE3NDc3Nzc0MTV9.LAxNEovt2W84pTkKzPPekaPrYO4A_-cn963OON_pyPU
+2025-05-20 22:43:38 DEBUG JwtRequestFilter - Extracted email: admin@example.com
+2025-05-20 22:44:17 DEBUG StayFinderApplication - Running with Spring Boot v3.4.2, Spring v6.2.2
+2025-05-20 22:44:22 DEBUG JwtRequestFilter - Filter 'jwtRequestFilter' configured for use
+2025-05-20 22:44:37 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbkBleGFtcGxlLmNvbSIsInVzZXJfaWQiOjE5LCJyb2xlcyI6W3siYXV0aG9yaXR5IjoiUk9MRV9BRE1JTiJ9XSwiaWF0IjoxNzQ3NzczODc3LCJleHAiOjE3NDc3Nzc0Nzd9.Sy-YdGMBrRTPpoo-ziilTPRiLtji4t1Tc-Kp9j_iabc
+2025-05-20 22:44:37 DEBUG JwtRequestFilter - Extracted email: admin@example.com
+2025-05-20 22:44:38 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjo0Miwicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3NzczODc3LCJleHAiOjE3NDc3Nzc0Nzd9.yS_dGx4kHbQD_0iK7HkA1XRkQMl-zaWkvE91OPn_gi4
+2025-05-20 22:44:38 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-20 22:44:38 DEBUG HotelService - Fetching all visible hotels.
+2025-05-20 22:44:39 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbkBleGFtcGxlLmNvbSIsInVzZXJfaWQiOjE5LCJyb2xlcyI6W3siYXV0aG9yaXR5IjoiUk9MRV9BRE1JTiJ9XSwiaWF0IjoxNzQ3NzczODc3LCJleHAiOjE3NDc3Nzc0Nzd9.Sy-YdGMBrRTPpoo-ziilTPRiLtji4t1Tc-Kp9j_iabc
+2025-05-20 22:44:39 DEBUG JwtRequestFilter - Extracted email: admin@example.com
+2025-05-20 22:44:39 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjo0Miwicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3NzczODc3LCJleHAiOjE3NDc3Nzc0Nzd9.yS_dGx4kHbQD_0iK7HkA1XRkQMl-zaWkvE91OPn_gi4
+2025-05-20 22:44:39 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-20 22:44:39 DEBUG HotelService - Fetching all visible hotels.
+2025-05-20 22:44:40 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbkBleGFtcGxlLmNvbSIsInVzZXJfaWQiOjE5LCJyb2xlcyI6W3siYXV0aG9yaXR5IjoiUk9MRV9BRE1JTiJ9XSwiaWF0IjoxNzQ3NzczODc3LCJleHAiOjE3NDc3Nzc0Nzd9.Sy-YdGMBrRTPpoo-ziilTPRiLtji4t1Tc-Kp9j_iabc
+2025-05-20 22:44:40 DEBUG JwtRequestFilter - Extracted email: admin@example.com
+2025-05-20 22:44:41 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbkBleGFtcGxlLmNvbSIsInVzZXJfaWQiOjE5LCJyb2xlcyI6W3siYXV0aG9yaXR5IjoiUk9MRV9BRE1JTiJ9XSwiaWF0IjoxNzQ3NzczODc3LCJleHAiOjE3NDc3Nzc0Nzd9.Sy-YdGMBrRTPpoo-ziilTPRiLtji4t1Tc-Kp9j_iabc
+2025-05-20 22:44:41 DEBUG JwtRequestFilter - Extracted email: admin@example.com
+2025-05-20 22:44:41 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbkBleGFtcGxlLmNvbSIsInVzZXJfaWQiOjE5LCJyb2xlcyI6W3siYXV0aG9yaXR5IjoiUk9MRV9BRE1JTiJ9XSwiaWF0IjoxNzQ3NzczODc3LCJleHAiOjE3NDc3Nzc0Nzd9.Sy-YdGMBrRTPpoo-ziilTPRiLtji4t1Tc-Kp9j_iabc
+2025-05-20 22:44:41 DEBUG JwtRequestFilter - Extracted email: admin@example.com
+2025-05-20 22:44:43 DEBUG HotelService - Fetching amenities for hotel ID 2
+2025-05-20 22:44:43 DEBUG HotelService - Debugging log test
+2025-05-20 22:44:43 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbkBleGFtcGxlLmNvbSIsInVzZXJfaWQiOjE5LCJyb2xlcyI6W3siYXV0aG9yaXR5IjoiUk9MRV9BRE1JTiJ9XSwiaWF0IjoxNzQ3NzczODc3LCJleHAiOjE3NDc3Nzc0Nzd9.Sy-YdGMBrRTPpoo-ziilTPRiLtji4t1Tc-Kp9j_iabc
+2025-05-20 22:44:43 DEBUG JwtRequestFilter - Extracted email: admin@example.com
+2025-05-20 22:44:44 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjo0Miwicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3NzczODc3LCJleHAiOjE3NDc3Nzc0Nzd9.yS_dGx4kHbQD_0iK7HkA1XRkQMl-zaWkvE91OPn_gi4
+2025-05-20 22:44:44 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-20 22:44:46 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjo0Miwicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3NzczODc3LCJleHAiOjE3NDc3Nzc0Nzd9.yS_dGx4kHbQD_0iK7HkA1XRkQMl-zaWkvE91OPn_gi4
+2025-05-20 22:44:46 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-20 22:44:47 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjo0Miwicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3NzczODc3LCJleHAiOjE3NDc3Nzc0Nzd9.yS_dGx4kHbQD_0iK7HkA1XRkQMl-zaWkvE91OPn_gi4
+2025-05-20 22:44:47 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-20 22:44:47 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjo0Miwicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3NzczODc3LCJleHAiOjE3NDc3Nzc0Nzd9.yS_dGx4kHbQD_0iK7HkA1XRkQMl-zaWkvE91OPn_gi4
+2025-05-20 22:44:47 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-20 22:44:47 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjo0Miwicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3NzczODc3LCJleHAiOjE3NDc3Nzc0Nzd9.yS_dGx4kHbQD_0iK7HkA1XRkQMl-zaWkvE91OPn_gi4
+2025-05-20 22:44:47 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-20 22:44:48 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjo0Miwicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3NzczODc3LCJleHAiOjE3NDc3Nzc0Nzd9.yS_dGx4kHbQD_0iK7HkA1XRkQMl-zaWkvE91OPn_gi4
+2025-05-20 22:44:48 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-20 22:44:48 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjo0Miwicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3NzczODc3LCJleHAiOjE3NDc3Nzc0Nzd9.yS_dGx4kHbQD_0iK7HkA1XRkQMl-zaWkvE91OPn_gi4
+2025-05-20 22:44:48 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-20 22:44:49 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjo0Miwicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3NzczODc3LCJleHAiOjE3NDc3Nzc0Nzd9.yS_dGx4kHbQD_0iK7HkA1XRkQMl-zaWkvE91OPn_gi4
+2025-05-20 22:44:49 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-20 22:44:50 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjo0Miwicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3NzczODc3LCJleHAiOjE3NDc3Nzc0Nzd9.yS_dGx4kHbQD_0iK7HkA1XRkQMl-zaWkvE91OPn_gi4
+2025-05-20 22:44:50 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-20 22:44:51 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjo0Miwicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3NzczODc3LCJleHAiOjE3NDc3Nzc0Nzd9.yS_dGx4kHbQD_0iK7HkA1XRkQMl-zaWkvE91OPn_gi4
+2025-05-20 22:44:51 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-20 22:44:52 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjo0Miwicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3NzczODc3LCJleHAiOjE3NDc3Nzc0Nzd9.yS_dGx4kHbQD_0iK7HkA1XRkQMl-zaWkvE91OPn_gi4
+2025-05-20 22:44:52 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-20 22:44:53 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbkBleGFtcGxlLmNvbSIsInVzZXJfaWQiOjE5LCJyb2xlcyI6W3siYXV0aG9yaXR5IjoiUk9MRV9BRE1JTiJ9XSwiaWF0IjoxNzQ3NzczODc3LCJleHAiOjE3NDc3Nzc0Nzd9.Sy-YdGMBrRTPpoo-ziilTPRiLtji4t1Tc-Kp9j_iabc
+2025-05-20 22:44:53 DEBUG JwtRequestFilter - Extracted email: admin@example.com
+2025-05-20 22:44:54 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbkBleGFtcGxlLmNvbSIsInVzZXJfaWQiOjE5LCJyb2xlcyI6W3siYXV0aG9yaXR5IjoiUk9MRV9BRE1JTiJ9XSwiaWF0IjoxNzQ3NzczODc3LCJleHAiOjE3NDc3Nzc0Nzd9.Sy-YdGMBrRTPpoo-ziilTPRiLtji4t1Tc-Kp9j_iabc
+2025-05-20 22:44:54 DEBUG JwtRequestFilter - Extracted email: admin@example.com
+2025-05-20 22:44:55 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbkBleGFtcGxlLmNvbSIsInVzZXJfaWQiOjE5LCJyb2xlcyI6W3siYXV0aG9yaXR5IjoiUk9MRV9BRE1JTiJ9XSwiaWF0IjoxNzQ3NzczODc3LCJleHAiOjE3NDc3Nzc0Nzd9.Sy-YdGMBrRTPpoo-ziilTPRiLtji4t1Tc-Kp9j_iabc
+2025-05-20 22:44:55 DEBUG JwtRequestFilter - Extracted email: admin@example.com
+2025-05-20 22:44:57 DEBUG RoomController - Received request to fetch rooms for hotelId: 77 and capacity: 2
+2025-05-20 22:44:57 DEBUG RoomService - Checking if hotel with ID 77 exists
+2025-05-20 22:44:58 DEBUG RoomService - Fetching rooms for hotelId: 77 and capacity: 2
+2025-05-20 22:44:58 DEBUG RoomService - Rooms fetched: [edu.ntnu.group8.stayfinder.entity.Room@530cb50b]
+2025-05-20 22:45:02 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbkBleGFtcGxlLmNvbSIsInVzZXJfaWQiOjE5LCJyb2xlcyI6W3siYXV0aG9yaXR5IjoiUk9MRV9BRE1JTiJ9XSwiaWF0IjoxNzQ3NzczODc3LCJleHAiOjE3NDc3Nzc0Nzd9.Sy-YdGMBrRTPpoo-ziilTPRiLtji4t1Tc-Kp9j_iabc
+2025-05-20 22:45:02 DEBUG JwtRequestFilter - Extracted email: admin@example.com
+2025-05-20 22:45:03 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbkBleGFtcGxlLmNvbSIsInVzZXJfaWQiOjE5LCJyb2xlcyI6W3siYXV0aG9yaXR5IjoiUk9MRV9BRE1JTiJ9XSwiaWF0IjoxNzQ3NzczODc3LCJleHAiOjE3NDc3Nzc0Nzd9.Sy-YdGMBrRTPpoo-ziilTPRiLtji4t1Tc-Kp9j_iabc
+2025-05-20 22:45:03 DEBUG JwtRequestFilter - Extracted email: admin@example.com
+2025-05-20 22:45:03 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjo0Miwicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3NzczODc3LCJleHAiOjE3NDc3Nzc0Nzd9.yS_dGx4kHbQD_0iK7HkA1XRkQMl-zaWkvE91OPn_gi4
+2025-05-20 22:45:03 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-20 22:45:06 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjo0Miwicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3NzczODc3LCJleHAiOjE3NDc3Nzc0Nzd9.yS_dGx4kHbQD_0iK7HkA1XRkQMl-zaWkvE91OPn_gi4
+2025-05-20 22:45:06 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com
+2025-05-20 22:45:06 DEBUG HotelService - Filtering hotels with request: HotelFilterRequest{destination='Norway', fromDate=2025-09-01, toDate=2025-09-10, numberOfRooms=2, guests=4, requiredAmenities=[Wi-Fi, Business Center], minAveragePrice=100.0, maxAveragePrice=3000.0, sortBy='price', sortDirection='asc'}
+2025-05-20 22:45:06 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbkBleGFtcGxlLmNvbSIsInVzZXJfaWQiOjE5LCJyb2xlcyI6W3siYXV0aG9yaXR5IjoiUk9MRV9BRE1JTiJ9XSwiaWF0IjoxNzQ3NzczODc3LCJleHAiOjE3NDc3Nzc0Nzd9.Sy-YdGMBrRTPpoo-ziilTPRiLtji4t1Tc-Kp9j_iabc
+2025-05-20 22:45:06 DEBUG JwtRequestFilter - Extracted email: admin@example.com
+2025-05-20 22:45:07 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJDaWNpLmpvaG5AZXhhbXBsZS5jb20iLCJ1c2VyX2lkIjo0Miwicm9sZXMiOlt7ImF1dGhvcml0eSI6IlJPTEVfVVNFUiJ9XSwiaWF0IjoxNzQ3NzczODc3LCJleHAiOjE3NDc3Nzc0Nzd9.yS_dGx4kHbQD_0iK7HkA1XRkQMl-zaWkvE91OPn_gi4
+2025-05-20 22:45:07 DEBUG JwtRequestFilter - Extracted email: Cici.john@example.com

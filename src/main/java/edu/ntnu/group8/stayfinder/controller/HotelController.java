@@ -137,14 +137,17 @@ public class HotelController {
   @Operation(summary = "Get hotels by name", description = "Returns a list of hotels whose name contains any of the given search terms.")
   @ApiResponses(value = {
     @ApiResponse(responseCode = "200", description = "Successfully fetched hotels"),
+    @ApiResponse(responseCode = "404", description = "No hotels found with the given names"),
     @ApiResponse(responseCode = "500", description = "Internal server error")
   })
   @GetMapping("/search/by-names")
   public ResponseEntity<List<Hotel>> getHotelsByNames(@RequestParam List<String> hotelNames) {
     List<Hotel> hotels = hotelService.getHotelsByNames(hotelNames);
+    if (hotels.isEmpty()) {
+      return new ResponseEntity<>(HttpStatus.NOT_FOUND);
+    }
     return new ResponseEntity<>(hotels, HttpStatus.OK);
   }
-
   /**
    * Get a hotel by ID.
    *

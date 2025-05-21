@@ -1,0 +1,24 @@
+2025-05-21 09:36:46 DEBUG StayFinderApplication - Running with Spring Boot v3.4.2, Spring v6.2.2
+2025-05-21 09:36:48 DEBUG JwtRequestFilter - Filter 'jwtRequestFilter' configured for use
+2025-05-21 09:51:00 DEBUG StayFinderApplication - Running with Spring Boot v3.4.2, Spring v6.2.2
+2025-05-21 09:51:02 DEBUG JwtRequestFilter - Filter 'jwtRequestFilter' configured for use
+2025-05-21 09:53:17 DEBUG StayFinderApplication - Running with Spring Boot v3.4.2, Spring v6.2.2
+2025-05-21 09:53:19 DEBUG JwtRequestFilter - Filter 'jwtRequestFilter' configured for use
+2025-05-21 10:00:39 DEBUG StayFinderApplication - Running with Spring Boot v3.4.2, Spring v6.2.2
+2025-05-21 10:00:41 DEBUG JwtRequestFilter - Filter 'jwtRequestFilter' configured for use
+2025-05-21 10:11:53 DEBUG StayFinderApplication - Running with Spring Boot v3.4.2, Spring v6.2.2
+2025-05-21 10:11:56 DEBUG JwtRequestFilter - Filter 'jwtRequestFilter' configured for use
+2025-05-21 10:12:07 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbkBleGFtcGxlLmNvbSIsInVzZXJfaWQiOjE5LCJyb2xlcyI6W3siYXV0aG9yaXR5IjoiUk9MRV9BRE1JTiJ9XSwiaWF0IjoxNzQ3NzczODc3LCJleHAiOjE3NDc3Nzc0Nzd9.Sy-YdGMBrRTPpoo-ziilTPRiLtji4t1Tc-Kp9j_iabc
+2025-05-21 10:12:22 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiJhZG1pbkBleGFtcGxlLmNvbSIsInVzZXJfaWQiOjE5LCJyb2xlcyI6W3siYXV0aG9yaXR5IjoiUk9MRV9BRE1JTiJ9XSwiaWF0IjoxNzQ3ODE1MTM4LCJleHAiOjE3NDc4MTg3Mzh9.EFCoCsaIb3k887N40afyi-yEcMyawcheOrGXs36H3W15VIBmNP5WXFqQLlUTtgnQpJBK2D1qDFJLxmdq2dtr_w
+2025-05-21 10:12:22 DEBUG JwtRequestFilter - Extracted email: admin@example.com
+2025-05-21 10:12:46 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiJhZG1pbkBleGFtcGxlLmNvbSIsInVzZXJfaWQiOjE5LCJyb2xlcyI6W3siYXV0aG9yaXR5IjoiUk9MRV9BRE1JTiJ9XSwiaWF0IjoxNzQ3ODE1MTM4LCJleHAiOjE3NDc4MTg3Mzh9.EFCoCsaIb3k887N40afyi-yEcMyawcheOrGXs36H3W15VIBmNP5WXFqQLlUTtgnQpJBK2D1qDFJLxmdq2dtr_w
+2025-05-21 10:12:46 DEBUG JwtRequestFilter - Extracted email: admin@example.com
+2025-05-21 10:12:52 DEBUG JwtRequestFilter -  Authorization Header received: Bearer eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiJhZG1pbkBleGFtcGxlLmNvbSIsInVzZXJfaWQiOjE5LCJyb2xlcyI6W3siYXV0aG9yaXR5IjoiUk9MRV9BRE1JTiJ9XSwiaWF0IjoxNzQ3ODE1MTM4LCJleHAiOjE3NDc4MTg3Mzh9.EFCoCsaIb3k887N40afyi-yEcMyawcheOrGXs36H3W15VIBmNP5WXFqQLlUTtgnQpJBK2D1qDFJLxmdq2dtr_w
+2025-05-21 10:12:52 DEBUG JwtRequestFilter - Extracted email: admin@example.com
+2025-05-21 10:14:35 DEBUG RoomService - Checking if hotel with ID 78 exists
+2025-05-21 10:14:35 DEBUG RoomService - Fetching rooms for hotelId: 78 and capacity: 2
+2025-05-21 10:14:35 DEBUG RoomService - Rooms fetched: [edu.ntnu.group8.stayfinder.entity.Room@29ac1443]
+2025-05-21 10:16:41 DEBUG StayFinderApplication - Running with Spring Boot v3.4.2, Spring v6.2.2
+2025-05-21 10:16:44 DEBUG JwtRequestFilter - Filter 'jwtRequestFilter' configured for use
+2025-05-21 10:19:11 DEBUG StayFinderApplication - Running with Spring Boot v3.4.2, Spring v6.2.2
+2025-05-21 10:19:14 DEBUG JwtRequestFilter - Filter 'jwtRequestFilter' configured for use
