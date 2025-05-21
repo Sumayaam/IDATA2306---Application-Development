@@ -60,6 +60,7 @@ public class SecurityConfigurer {
       .cors(cors -> cors.configurationSource(request -> {
           CorsConfiguration config = new CorsConfiguration();
           config.setAllowCredentials(true);
+          config.addAllowedOrigin("https://stayfinder.gaasdal.net");
           config.addAllowedOrigin("http://localhost:63342");
           config.addAllowedOrigin("http://localhost:63343");
           config.addAllowedOrigin("http://localhost:63341");
