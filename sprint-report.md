@@ -32,6 +32,10 @@ and its integration with backend filtering logic.
 She also populated the database with data needed to simulate a realistic environment
 — including hotels, room information, websites, and more.
 
+In addition, Mona implemented the interactive map view, allowing users to visualize hotel locations geographically.
+She handled the integration of the map with search results, ensuring markers updated dynamically based on
+filters and user interactions.
+
 ## Project Plan Outline
 | Sprint | Start Date    | End Date      | Plan                                           |
 |:------:|---------------|---------------|------------------------------------------------|   
