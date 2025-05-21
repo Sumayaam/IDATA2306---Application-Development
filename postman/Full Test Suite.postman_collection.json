@@ -1,0 +1,2685 @@
+{
+	"info": {
+		"_postman_id": "41e4105f-4d27-4618-a2e6-9807d0fde432",
+		"name": "Full Test Suite",
+		"description": "Tests the full flow of our application. Click each folder for more information on the tests within them.",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "41326960",
+		"_collection_link": "https://the-engineers-1255.postman.co/workspace/StayFinder~3a7717c1-a63c-472a-8082-2e8e9dcc1817/collection/41326960-41e4105f-4d27-4618-a2e6-9807d0fde432?action=share&source=collection_link&creator=41326960"
+	},
+	"item": [
+		{
+			"name": "Authentication",
+			"item": [
+				{
+					"name": "[1] Sign up as User",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"// Check status code",
+									"pm.test(\"Status code is 201 Created\", function () {",
+									"    pm.response.to.have.status(201);",
+									"});",
+									"",
+									"// Check that user ID exists",
+									"pm.test(\"Response contains user ID\", function () {",
+									"    const jsonData = pm.response.json();",
+									"    pm.expect(jsonData.userId).to.be.a(\"number\");",
+									"});",
+									"",
+									"// Save user ID to environment",
+									"const jsonData = pm.response.json();",
+									"const userId = jsonData.userId;",
+									"if (userId) {",
+									"    pm.environment.set(\"createdUserId\", userId);",
+									"}",
+									"",
+									"// Save email and password used for signup so they can be reused for authentication",
+									"pm.environment.set(\"newUserEmail\", \"Cici.john@example.com\");",
+									"pm.environment.set(\"newUserPassword\", \"Cici!23\");",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"firstName\": \"Cici\",\n    \"lastName\": \"John\",\n    \"email\": \"Cici.john@example.com\",\n    \"password\": \"Cici!23\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{BASE_URL}}/api/signup",
+							"host": [
+								"{{BASE_URL}}"
+							],
+							"path": [
+								"api",
+								"signup"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "[2] Authenticate USER",
+					"event": [
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						},
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {\r",
+									"    pm.response.to.have.status(200);\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Response has a JWT token\", function () {\r",
+									"    const jsonData = pm.response.json();\r",
+									"    pm.expect(jsonData.jwt).to.be.a(\"string\").and.not.empty;\r",
+									"});\r",
+									"\r",
+									"// Save token to environment\r",
+									"const res = pm.response.json();\r",
+									"if (res.jwt) {\r",
+									"    pm.environment.set(\"userToken\", res.jwt);\r",
+									"    console.log(\"User token saved.\");\r",
+									"} else {\r",
+									"    console.log(\"No user token found.\");\r",
+									"}\r",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"email\": \"{{newUserEmail}}\",\n  \"password\": \"{{newUserPassword}}\"\n}\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{BASE_URL}}/api/authenticate",
+							"host": [
+								"{{BASE_URL}}"
+							],
+							"path": [
+								"api",
+								"authenticate"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "[3] Authenticate ADMIN",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"pm.test(\"Response has a JWT token\", function () {",
+									"    const jsonData = pm.response.json();",
+									"    pm.expect(jsonData.jwt).to.be.a(\"string\").and.not.empty;",
+									"});",
+									"",
+									"// Save token to environment",
+									"const res = pm.response.json();",
+									"if (res.jwt) {",
+									"    pm.environment.set(\"adminToken\", res.jwt);",
+									"    console.log(\"Admin token saved.\");",
+									"} else {",
+									"    console.log(\"No admin token found.\");",
+									"}",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						},
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"email\": \"{{ADMIN_EMAIL}}\",\n  \"password\": \"{{ADMIN_PASSWORD}}\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{BASE_URL}}/api/authenticate",
+							"host": [
+								"{{BASE_URL}}"
+							],
+							"path": [
+								"api",
+								"authenticate"
+							]
+						}
+					},
+					"response": []
+				}
+			],
+			"description": "**1\\. Create a new user:**\n\n- A user is registered, and their email and password are saved for later use.\n    \n\n**2\\. Authenticate the user:**\n\n- The user created in step 1 is logged in using their saved credentials. The returned token is stored and used in all tests requiring authenticated user access.\n    \n\n**3\\. Authenticate an admin:**\n\n- A predefined admin user is authenticated using a known email and password. The returned token is stored and used in tests requiring admin privileges."
+		},
+		{
+			"name": "Hotels",
+			"item": [
+				{
+					"name": "[1] Create a Hotel",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Hotel created successfully\", function () {\r",
+									"    pm.response.to.have.status(201);\r",
+									"\r",
+									"    const hotel = pm.response.json();\r",
+									"    pm.expect(hotel).to.have.property(\"id\");\r",
+									"    pm.expect(hotel.name).to.eql(\"Test Hotel\");\r",
+									"\r",
+									"    pm.environment.set(\"createdHotelId\", parseInt(hotel.id));\r",
+									"});\r",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{adminToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"name\": \"Test Hotel\",\r\n  \"establishedYear\": 1995,\r\n  \"city\": \"Oslo\",\r\n  \"country\": \"Norway\",\r\n  \"locationType\": \"Urban\",\r\n  \"description\": \"A test hotel for integration testing\",\r\n  \"introduction\":\"Hello\",\r\n  \"stars\": 4,\r\n  \"photoFolder\": \"test-hotel-photos\",\r\n  \"latitude\": 59.9139,\r\n  \"longitude\": 10.7522\r\n}\r\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{BASE_URL}}/api/hotels",
+							"host": [
+								"{{BASE_URL}}"
+							],
+							"path": [
+								"api",
+								"hotels"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "[2] Get All Hotels",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"// Basic validation tests",
+									"pm.test(\"Successfully fetched hotels\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"pm.test(\"Response is an array of hotels\", function () {",
+									"    pm.expect(pm.response.json()).to.be.an('array');",
+									"});",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{userToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": ""
+						},
+						"url": {
+							"raw": "{{BASE_URL}}/api/hotels",
+							"host": [
+								"{{BASE_URL}}"
+							],
+							"path": [
+								"api",
+								"hotels"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "[3] Hide Hotel",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"pm.test(\"Visibility is updated to false\", function () {",
+									"    const jsonData = pm.response.json();",
+									"    pm.expect(jsonData).to.have.property(\"visible\", false);",
+									"});",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{adminToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{BASE_URL}}/api/hotels/admin/{{createdHotelId}}/visibility?visible=false",
+							"host": [
+								"{{BASE_URL}}"
+							],
+							"path": [
+								"api",
+								"hotels",
+								"admin",
+								"{{createdHotelId}}",
+								"visibility"
+							],
+							"query": [
+								{
+									"key": "visible",
+									"value": "false"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "[4] Check Hidden Hotel",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Successfully fetched hotels\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"pm.test(\"Response is an array of hotels\", function () {",
+									"    pm.expect(pm.response.json()).to.be.an('array');",
+									"});",
+									"",
+									"// Check if the created hotel is NOT in the list",
+									"pm.test(\"Created hotel is not in the list (hidden)\", function () {",
+									"    const hotels = pm.response.json();",
+									"    const createdHotelId = pm.environment.get(\"createdHotelId\"); // Ensure this variable is set in the environment",
+									"    const hotelExists = hotels.some(hotel => hotel.id === parseInt(createdHotelId));",
+									"    pm.expect(hotelExists).to.be.false;",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{userToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"userId\": {{createdUserId}},\r\n  \"roomIds\": [3, 4],\r\n  \"from\": \"{{fromDate}}\",\r\n  \"to\": \"{{toDate}}\"\r\n}\r\n"
+						},
+						"url": {
+							"raw": "{{BASE_URL}}/api/hotels",
+							"host": [
+								"{{BASE_URL}}"
+							],
+							"path": [
+								"api",
+								"hotels"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "[5] Unhide Hotel",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"pm.test(\"Visibility is updated to true\", function () {",
+									"    const jsonData = pm.response.json();",
+									"    pm.expect(jsonData).to.have.property(\"visible\", true);",
+									"});",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{adminToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{BASE_URL}}/api/hotels/admin/{{createdHotelId}}/visibility?visible=true",
+							"host": [
+								"{{BASE_URL}}"
+							],
+							"path": [
+								"api",
+								"hotels",
+								"admin",
+								"{{createdHotelId}}",
+								"visibility"
+							],
+							"query": [
+								{
+									"key": "visible",
+									"value": "true"
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			],
+			"description": "**1\\. Create a Hotel:**\n\n- Expects a 201 Created.\n    \n- Saves the generated hotel id to the environment to be used in later tests.\n    \n\n**2\\. Get All Hotels:**\n\n- Expects a 200 OK.\n    \n\n**3\\. Hide Hotel:**\n\n- Hides the created hotel using the createdHotelId\n    \n- This is an admin only end-point, uses the adminToken.\n    \n- Expects a 200 OK.\n    \n\n**4\\. Check Hidden Hotel:**\n\n- Checks that the hotel previously hidden does not appear when fetching all hotels.\n    \n- Expects a 200 OK for getting all hotels, but expects to not see any hotel with createdHotelId as the hotel ID.\n    \n\n**5\\. Unhide Hotel:**\n\n- Unhides the previously hidden hotel.\n    \n- Expects a 200 OK."
+		},
+		{
+			"name": "Amenities",
+			"item": [
+				{
+					"name": "[1] Create New Amenity",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"// Parse the response body\r",
+									"const response = pm.response.json();\r",
+									"\r",
+									"// Check status code is 201 Created\r",
+									"pm.test(\"Status code is 201\", function () {\r",
+									"    pm.response.to.have.status(201);\r",
+									"});\r",
+									"\r",
+									"// Check that the amenity has the correct name\r",
+									"pm.test(\"Amenity name is correct\", function () {\r",
+									"    pm.expect(response.amenityName).to.eql(\"TEST\");\r",
+									"});\r",
+									"\r",
+									"// Save the returned amenity ID to the environment\r",
+									"if (response.id) {\r",
+									"    pm.environment.set(\"createdAmenityId\", response.id);\r",
+									"    console.log(\"Saved amenity ID:\", response.id);\r",
+									"} else {\r",
+									"    console.log(\"Amenity ID not found in response\");\r",
+									"}\r",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{adminToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"amenityName\": \"TEST\",\r\n    \"amenityDescription\": \"This is a test\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{BASE_URL}}/api/amenities",
+							"host": [
+								"{{BASE_URL}}"
+							],
+							"path": [
+								"api",
+								"amenities"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "[2] Update Amenity",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"const response = pm.response.json();\r",
+									"\r",
+									"// Status code check\r",
+									"pm.test(\"Status code is 200\", function () {\r",
+									"    pm.response.to.have.status(200);\r",
+									"});\r",
+									"\r",
+									"// Verify that the amenity was updated\r",
+									"pm.test(\"Amenity name updated correctly\", function () {\r",
+									"    pm.expect(response.amenityName).to.eql(\"Updated Test\");\r",
+									"});\r",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{adminToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"amenityName\": \"Updated Test\",\r\n  \"amenityDescription\": \"Updated description\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{BASE_URL}}/api/amenities/{{createdAmenityId}}",
+							"host": [
+								"{{BASE_URL}}"
+							],
+							"path": [
+								"api",
+								"amenities",
+								"{{createdAmenityId}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "[3] Get Amenity by ID",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"const response = pm.response.json();\r",
+									"\r",
+									"pm.test(\"Status code is 200\", function () {\r",
+									"    pm.response.to.have.status(200);\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Amenity name is correct\", function () {\r",
+									"    pm.expect(response.amenityName).to.eql(\"Updated Test\");\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Amenity description is correct\", function () {\r",
+									"    pm.expect(response.amenityDescription).to.eql(\"Updated description\");\r",
+									"});\r",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{BASE_URL}}/api/amenities/{{createdAmenityId}}",
+							"host": [
+								"{{BASE_URL}}"
+							],
+							"path": [
+								"api",
+								"amenities",
+								"{{createdAmenityId}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "[4] Get All Amenities",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"const amenities = pm.response.json();\r",
+									"\r",
+									"pm.test(\"Status code is 200\", function () {\r",
+									"    pm.response.to.have.status(200);\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Returned an array of amenities\", function () {\r",
+									"    pm.expect(amenities).to.be.an(\"array\");\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Recently created amenity is in the list\", function () {\r",
+									"    const found = amenities.some(a => a.id === parseInt(pm.environment.get(\"createdAmenityId\")));\r",
+									"    pm.expect(found).to.be.true;\r",
+									"});\r",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{BASE_URL}}/api/amenities",
+							"host": [
+								"{{BASE_URL}}"
+							],
+							"path": [
+								"api",
+								"amenities"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "[5] Search by Amenity Name",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"const amenities = pm.response.json();\r",
+									"\r",
+									"pm.test(\"Status code is 200\", function () {\r",
+									"    pm.response.to.have.status(200);\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Returned an array of amenities\", function () {\r",
+									"    pm.expect(amenities).to.be.an(\"array\");\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Amenity with name 'Updated Test' is included\", function () {\r",
+									"    const match = amenities.some(a => a.amenityName === \"Updated Test\");\r",
+									"    pm.expect(match).to.be.true;\r",
+									"});\r",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{BASE_URL}}/api/amenities/search?amenityNames=Test",
+							"host": [
+								"{{BASE_URL}}"
+							],
+							"path": [
+								"api",
+								"amenities",
+								"search"
+							],
+							"query": [
+								{
+									"key": "amenityNames",
+									"value": "Test"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "[6] Get Amenities by Hotel ID",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"// Check that status code is 200 OK\r",
+									"pm.test(\"Status code is 200\", function () {\r",
+									"    pm.response.to.have.status(200);\r",
+									"});\r",
+									"\r",
+									"// If status 200, validate the response is an array with expected fields\r",
+									"if (pm.response.code === 200) {\r",
+									"    pm.test(\"Response is an array\", function () {\r",
+									"        pm.expect(pm.response.json()).to.be.an(\"array\");\r",
+									"    });\r",
+									"\r",
+									"    pm.test(\"Amenities have required fields\", function () {\r",
+									"        let amenities = pm.response.json();\r",
+									"        amenities.forEach(a => {\r",
+									"            pm.expect(a).to.have.property(\"id\");\r",
+									"            pm.expect(a).to.have.property(\"amenityName\");\r",
+									"        });\r",
+									"    });\r",
+									"}\r",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{BASE_URL}}/api/hotels/{{HOTEL_ID}}/amenities",
+							"host": [
+								"{{BASE_URL}}"
+							],
+							"path": [
+								"api",
+								"hotels",
+								"{{HOTEL_ID}}",
+								"amenities"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "[7] Delete Amenity",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 204\", function () {\r",
+									"    pm.response.to.have.status(204);\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Amenity deleted successfully\", function () {\r",
+									"    pm.expect(pm.response.text()).to.be.empty;\r",
+									"});\r",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{adminToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{BASE_URL}}/api/amenities/{{createdAmenityId}}",
+							"host": [
+								"{{BASE_URL}}"
+							],
+							"path": [
+								"api",
+								"amenities",
+								"{{createdAmenityId}}"
+							]
+						}
+					},
+					"response": []
+				}
+			],
+			"description": "This folder contains tests related to the Amenity management functionality. The tests are executed in the following order:\n\n**1\\. Create a New Amenity:**\n\n- A new amenity with the name \"TEST\" is created.\n    \n- The generated ID is saved to the environment for use in subsequent tests.\n    \n- This endpoint is restricted to admins only and uses the admin token, which was obtained in the authentication process.\n    \n\n**2\\. Update an Amenity:**\n\n- The amenity created in the previous step is updated using the previously saved ID.\n    \n- The name of the amenity is changed from \"TEST\" to \"Updated Test\".\n    \n- This is an admin-only endpoint, and the admin token is used for authentication.\n    \n\n**3\\. Get an Amenity by ID:**\n\n- This test fetches the details of the amenity using its ID (saved in step 1).\n    \n- No authentication is required for this request.\n    \n\n**4\\. Get All Amenities:**\n\n- This test retrieves all amenities from the system.\n    \n- No authentication is required for this request.\n    \n- The response is asserted to be an array of amenities, and it is verified that the test amenity is included in the response.\n    \n\n**5\\. Search for Amenity by Name:**\n\n- This test searches for an amenity using the name of the test amenity (created in step 1).\n    \n- No authentication is required for this request.\n    \n\n**6\\. Get Amenities by Hotel ID:**\n\n- Gets all amenities at a specific hotel. Uses our predefined HOTEL_ID which is a hotel we know has amenities.\n    \n- Expects a 200 OK.\n    \n- Checks that the response is an array of amenitites.\n    \n\n**7\\. Delete an Amenity:**\n\n- The test amenity (created in step 1) is deleted.\n    \n- The response is asserted to return a 204 No Content status, indicating that the amenity was successfully deleted.\n    \n- This is an admin-only endpoint, and the admin token is used for authentication."
+		},
+		{
+			"name": "Bookings",
+			"item": [
+				{
+					"name": "[1] Create a Booking",
+					"event": [
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									"const currentDate = new Date();\r",
+									"const futureDate = new Date(currentDate);\r",
+									"futureDate.setDate(currentDate.getDate() + 1); // Sets the \"from\" date to tomorrow\r",
+									"\r",
+									"const endDate = new Date(futureDate);\r",
+									"endDate.setDate(futureDate.getDate() + 2); // Sets the \"to\" date to two days after the \"from\" date\r",
+									"\r",
+									"// Set dynamic values in the request body\r",
+									"pm.environment.set(\"fromDate\", futureDate.toISOString().split('T')[0]); // \"yyyy-MM-dd\" format\r",
+									"pm.environment.set(\"toDate\", endDate.toISOString().split('T')[0]);\r",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						},
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 201\", function () {\r",
+									"    pm.response.to.have.status(201);\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Response contains booking number\", function () {\r",
+									"    var jsonData = pm.response.json();\r",
+									"    pm.expect(jsonData).to.have.property(\"bookingNumber\");\r",
+									"    pm.expect(jsonData.bookingNumber).to.be.a(\"number\");\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Response contains success message\", function () {\r",
+									"    var jsonData = pm.response.json();\r",
+									"    pm.expect(jsonData.message).to.include(\"Booking successful\");\r",
+									"});\r",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{userToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"userId\": {{createdUserId}},\r\n  \"roomIds\": [3, 4],\r\n  \"from\": \"{{fromDate}}\",\r\n  \"to\": \"{{toDate}}\"\r\n}\r\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{BASE_URL}}/api/bookings",
+							"host": [
+								"{{BASE_URL}}"
+							],
+							"path": [
+								"api",
+								"bookings"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "[2] Get Bookings for a User",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"// Test if the response status code is 200 OK",
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"// Test if the response contains an array (list of bookings)",
+									"pm.test(\"Response contains an array of bookings\", function () {",
+									"    pm.response.to.have.jsonBody();",
+									"    pm.expect(pm.response.json()).to.be.an('array');",
+									"});",
+									"",
+									"// Test if the response contains at least one booking",
+									"pm.test(\"Response contains at least one booking\", function () {",
+									"    pm.expect(pm.response.json()).to.have.length.above(0);",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{userToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{BASE_URL}}/api/bookings/user/{{createdUserId}}",
+							"host": [
+								"{{BASE_URL}}"
+							],
+							"path": [
+								"api",
+								"bookings",
+								"user",
+								"{{createdUserId}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "[3] Get Bookings for Different User",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 403\", function () {\r",
+									"    pm.response.to.have.status(403);\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Response contains forbidden error\", function () {\r",
+									"    pm.response.to.have.jsonBody();\r",
+									"    pm.expect(pm.response.json()).to.have.property(\"error\").that.includes(\"Forbidden\");\r",
+									"});\r",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{userToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{BASE_URL}}/api/bookings/user/1",
+							"host": [
+								"{{BASE_URL}}"
+							],
+							"path": [
+								"api",
+								"bookings",
+								"user",
+								"1"
+							]
+						}
+					},
+					"response": []
+				}
+			],
+			"description": "This folder contains tests related to bookings.\n\nThe tests execute in the following order:\n\n**1\\. Create a Booking:**\n\n- A booking is created using the user ID and token of the user from the \"authentication\" section.\n    \n- A response code of 200 OK is expected.\n    \n- The response should contain a booking number.\n    \n\n**2\\. Get Bookings for a User:**\n\n- The bookings of the previously created user are fetched using their ID and token.\n    \n- The response should include the booking created in step 1.\n    \n\n**3\\. Get Bookings for a Different User:**\n\n- An attempt is made to fetch bookings for the user with ID 1 using the token of the previously created user.\n    \n- This should return a 403 Forbidden response, with a message containing \"forbidden.\""
+		},
+		{
+			"name": "Folders and Favorites",
+			"item": [
+				{
+					"name": "[1] Create New Folder",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Folder is successfully created\", function () {\r",
+									"    pm.response.to.have.status(201); \r",
+									"    pm.response.to.have.jsonBody('user');\r",
+									"    pm.response.to.have.jsonBody('name');  \r",
+									"});\r",
+									"\r",
+									"// Parse the response body\r",
+									"const response = pm.response.json();\r",
+									"\r",
+									"// Test if the folderId is present\r",
+									"pm.test(\"Folder ID is returned\", function () {\r",
+									"    pm.expect(response).to.have.property(\"folderId\");\r",
+									"});\r",
+									"\r",
+									"// Test if the user ID is correct (matching folderDTO userId)\r",
+									"pm.test(\"User ID matches\", function () {\r",
+									"    pm.expect(response.user.id).to.eql(pm.environment.get(\"createdUserId\"));\r",
+									"});\r",
+									"\r",
+									"// Save the folder ID to an environment variable\r",
+									"pm.environment.set(\"createdFolderId\", response.folderId);\r",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{userToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"userId\": {{createdUserId}},\r\n  \"folderName\": \"My New Trip\"\r\n}\r\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{BASE_URL}}/api/folders",
+							"host": [
+								"{{BASE_URL}}"
+							],
+							"path": [
+								"api",
+								"folders"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "[2] Create Folder for Different User",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Forbidden access returns 403\", function () {\r",
+									"    pm.response.to.have.status(403);\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Response contains forbidden error\", function () {\r",
+									"    const body = pm.response.json();\r",
+									"    pm.expect(body).to.have.property(\"error\").that.includes(\"Forbidden\");\r",
+									"});\r",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{userToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"userId\": 1,\r\n  \"folderName\": \"My New Trip\"\r\n}\r\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{BASE_URL}}/api/folders",
+							"host": [
+								"{{BASE_URL}}"
+							],
+							"path": [
+								"api",
+								"folders"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "[3] See folders of a user",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {\r",
+									"    pm.response.to.have.status(200);\r",
+									"});\r",
+									"\r",
+									"// Parse response\r",
+									"let jsonData = pm.response.json();\r",
+									"\r",
+									"// Check that a folder is returned\r",
+									"pm.test(\"Response is a non-empty array\", function () {\r",
+									"    pm.expect(jsonData).to.be.an(\"array\").that.is.not.empty;\r",
+									"});\r",
+									"\r",
+									"// Check that one of the folders has the expected folderId\r",
+									"pm.test(\"Created folder is present in the response\", function () {\r",
+									"    const folderId = parseInt(pm.environment.get(\"createdFolderId\"));\r",
+									"    const folderFound = jsonData.some(folder => folder.folderId === folderId);\r",
+									"    pm.expect(folderFound).to.be.true;\r",
+									"});\r",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{userToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{BASE_URL}}/api/folders/user/{{createdUserId}}",
+							"host": [
+								"{{BASE_URL}}"
+							],
+							"path": [
+								"api",
+								"folders",
+								"user",
+								"{{createdUserId}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "[4] Add hotel as favorite in existing folder",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {\r",
+									"    pm.response.to.have.status(200);\r",
+									"});\r",
+									"\r",
+									"// Parse and validate the response body\r",
+									"let jsonData = pm.response.json();\r",
+									"\r",
+									"pm.test(\"Response contains favoriteId\", function () {\r",
+									"    pm.expect(jsonData).to.have.property(\"favoriteId\");\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Response contains favoritedAt\", function () {\r",
+									"    pm.expect(jsonData).to.have.property(\"favoritedAt\");\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Response contains hotel object\", function () {\r",
+									"    pm.expect(jsonData).to.have.property(\"hotel\");\r",
+									"    pm.expect(jsonData.hotel).to.be.an(\"object\");\r",
+									"});\r",
+									"\r",
+									"// Save favoriteId in environment\r",
+									"pm.environment.set(\"createdFavoriteId\", jsonData.favoriteId);\r",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{userToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"hotelId\": {{createdHotelId}}\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{BASE_URL}}/api/folders/{{createdFolderId}}/favorites",
+							"host": [
+								"{{BASE_URL}}"
+							],
+							"path": [
+								"api",
+								"folders",
+								"{{createdFolderId}}",
+								"favorites"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "[5] See all favorites in a folder",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {\r",
+									"    pm.response.to.have.status(200);\r",
+									"});\r",
+									"\r",
+									"let jsonData = pm.response.json();\r",
+									"console.log(jsonData); // See what's actually returned\r",
+									"\r",
+									"let favorites = Array.isArray(jsonData) ? jsonData : [];\r",
+									"\r",
+									"pm.test(\"Response is an array\", function () {\r",
+									"    pm.expect(favorites).to.be.an(\"array\");\r",
+									"});\r",
+									"\r",
+									"let favoriteId = parseInt(pm.environment.get(\"createdFavoriteId\"));\r",
+									"let found = favorites.some(fav => fav.favoriteId === favoriteId);\r",
+									"\r",
+									"pm.test(\"Contains the previously created favoriteId\", function () {\r",
+									"    pm.expect(found).to.be.true;\r",
+									"});\r",
+									"\r",
+									"if (favorites.length > 0) {\r",
+									"    pm.test(\"Each favorite has required fields\", function () {\r",
+									"        let fav = favorites[0];\r",
+									"        pm.expect(fav).to.have.property(\"favoriteId\");\r",
+									"        pm.expect(fav).to.have.property(\"favoritedAt\");\r",
+									"        pm.expect(fav).to.have.property(\"hotel\");\r",
+									"        pm.expect(fav.hotel).to.be.an(\"object\");\r",
+									"    });\r",
+									"}\r",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{userToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{BASE_URL}}/api/folders/{{createdFolderId}}/favorites",
+							"host": [
+								"{{BASE_URL}}"
+							],
+							"path": [
+								"api",
+								"folders",
+								"{{createdFolderId}}",
+								"favorites"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "[6] Change the name of a folder",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {\r",
+									"    pm.response.to.have.status(200);\r",
+									"});\r",
+									"\r",
+									"// Parse response\r",
+									"let jsonData = pm.response.json();\r",
+									"\r",
+									"// Check response structure\r",
+									"pm.test(\"Response contains folderId and updated folderName\", function () {\r",
+									"    pm.expect(jsonData).to.have.property(\"folderId\");\r",
+									"    pm.expect(jsonData).to.have.property(\"name\");\r",
+									"});\r",
+									"\r",
+									"// Check updated name is correct\r",
+									"pm.test(\"Folder name is updated\", function () {\r",
+									"    pm.expect(jsonData.name).to.eql(\"My Updated Folder Name\");\r",
+									"});\r",
+									"\r",
+									"// Connfirm it's still the same folder\r",
+									"pm.test(\"Folder ID matches\", function () {\r",
+									"    pm.expect(jsonData.folderId).to.eql(parseInt(pm.environment.get(\"createdFolderId\")));\r",
+									"});\r",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{userToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"folderId\": {{createdFolderId}},\r\n  \"newName\": \"My Updated Folder Name\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{BASE_URL}}/api/folders",
+							"host": [
+								"{{BASE_URL}}"
+							],
+							"path": [
+								"api",
+								"folders"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "[7] Delete a favorite",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 204 (No Content)\", function () {\r",
+									"    pm.response.to.have.status(204);\r",
+									"});\r",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{userToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{BASE_URL}}/api/folders/favorites/{{createdFavoriteId}}",
+							"host": [
+								"{{BASE_URL}}"
+							],
+							"path": [
+								"api",
+								"folders",
+								"favorites",
+								"{{createdFavoriteId}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "[8] Delete a folder",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 204 (No Content)\", function () {\r",
+									"    pm.response.to.have.status(204);\r",
+									"});\r",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{userToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{BASE_URL}}/api/folders/{{createdFolderId}}",
+							"host": [
+								"{{BASE_URL}}"
+							],
+							"path": [
+								"api",
+								"folders",
+								"{{createdFolderId}}"
+							]
+						}
+					},
+					"response": []
+				}
+			],
+			"description": "This folder contains tests for testing Folders and Favorites functionality\n\n**1\\. Create a Folder:**\n\n- A new folder is created with a 201 Created response.\n    \n- The user ID and token from the authentication tests are used, and the folder ID is saved in the environment.\n    \n\n**2\\. Create Folder for Another User:**\n\n- An attempt is made to create a folder for user ID 1 using the credentials of the user from step 1 (who will not be user 1).\n    \n- A 403 Forbidden response is expected.\n    \n\n**3\\. View User's Folders:**\n\n- The folders of the authenticated user are retrieved, and we verify that the folder created in step 1 is present.\n    \n\n**4\\. Add Favorite to Folder:**\n\n- A favorite is added to the folder from step 1. The favorite ID is saved in the environment. The hotel saved as the favorite is the one previously created in the \"Hotels\" tests.\n    \n\n**5\\. View Favorites in Folder:**\n\n- We retrieve the favorites from the folder (using the saved folder ID) and confirm that the recently added favorite is included.\n    \n\n**6\\. Rename Folder:**\n\n- The name of the folder created in step 1 is updated using its saved folder ID.\n    \n\n**7\\. Delete a Favorite:**\n\n- The favorite created in step 4 is deleted using its ID.\n    \n- A 204 No Content response is expected.\n    \n- Afterward, an API call is made to retrieve the favorite, and a 404 Not Found response is expected, confirming the deletion.\n    \n\n**8\\. Delete Folder:**\n\n- The folder created in step 1 is deleted using its saved folder ID.\n    \n- A 204 No Content response is expected.\n    \n- Afterward, an API call is made to retrieve the folder, expecting a 404 Not Found response since it should be deleted."
+		},
+		{
+			"name": "Rooms",
+			"item": [
+				{
+					"name": "[1] Create Valid Room",
+					"event": [
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									"pm.environment.set(\"usedRoomType\", 2);\r",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						},
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Room created successfully\", function() {",
+									"    pm.response.to.have.status(201);",
+									"",
+									"    const responseData = pm.response.json();",
+									"    ",
+									"    // Save the room ID",
+									"    pm.environment.set(\"createdRoomId\", responseData.roomId);",
+									"",
+									"",
+									"    // Extra checks (optional)",
+									"    pm.test(\"Response contains valid room\", function () {",
+									"        pm.expect(responseData).to.have.property(\"roomId\");",
+									"        pm.expect(responseData).to.have.property(\"hotelId\");",
+									"    });",
+									"});",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{adminToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"hotel\": {\n    \"id\": {{createdHotelId}}\n  },\n  \"roomType\": {\n    \"id\": 2 // RoomType 2 has capacity 2\n  },\n  \"roomNumber\": 432\n}\n\n\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{BASE_URL}}/api/rooms",
+							"host": [
+								"{{BASE_URL}}"
+							],
+							"path": [
+								"api",
+								"rooms"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "[2] Create Invalid Room (Duplicate Room + Hotel Combination)",
+					"event": [
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						},
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Duplicate room returns 409 Conflict\", function () {\r",
+									"    pm.response.to.have.status(409);\r",
+									"\r",
+									"    const responseBody = pm.response.json();\r",
+									"\r",
+									"    pm.expect(responseBody.error).to.include(\"already exists\");\r",
+									"});\r",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{adminToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"hotel\": {\n    \"id\": {{createdHotelId}}\n  },\n  \"roomType\": {\n    \"id\": 2\n  },\n  \"roomNumber\": 432\n}\n\n\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{BASE_URL}}/api/rooms",
+							"host": [
+								"{{BASE_URL}}"
+							],
+							"path": [
+								"api",
+								"rooms"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "[3] Create Invalid Room (Invalid Hotel)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Invalid hotel ID returns 404 Not Found\", function() {",
+									"    pm.response.to.have.status(404);  // The status should be 404",
+									"    ",
+									"    pm.test(\"Response contains error message\", function() {",
+									"        const responseBody = pm.response.json();  // Parse the response as JSON",
+									"        pm.expect(responseBody.error).to.include(\"Hotel with ID\");",
+									"    });",
+									"});",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{adminToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"hotel\": {\n    \"id\": -1\n  },\n  \"roomType\": {\n    \"id\": 1\n  },\n  \"roomNumber\": 1\n}\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{BASE_URL}}/api/rooms",
+							"host": [
+								"{{BASE_URL}}"
+							],
+							"path": [
+								"api",
+								"rooms"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "[4] Get Room by ID",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Room fetched successfully\", function() {",
+									"    pm.response.to.have.status(200);",
+									"    const responseData = pm.response.json();",
+									"    ",
+									"    pm.expect(responseData).to.have.property(\"id\", pm.environment.get(\"createdRoomId\"));",
+									"    pm.expect(responseData).to.have.property(\"roomNumber\", 432);",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "GET",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{BASE_URL}}/api/rooms/{{createdRoomId}}",
+							"host": [
+								"{{BASE_URL}}"
+							],
+							"path": [
+								"api",
+								"rooms",
+								"{{createdRoomId}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "[5] Get Room by Hotel ID",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Rooms fetched successfully for hotel\", function() {",
+									"    pm.response.to.have.status(200);",
+									"",
+									"    const responseData = pm.response.json();",
+									"",
+									"    // Make sure it's an array (list of rooms)",
+									"    pm.expect(responseData).to.be.an('array');",
+									"",
+									"    const expectedHotelId = parseInt(pm.environment.get(\"createdHotelId\"), 10);",
+									"    const createdRoomId = parseInt(pm.environment.get(\"createdRoomId\"), 10);",
+									"",
+									"    // Check each room belongs to the correct hotel",
+									"    const returnedRoomIds = responseData.map(room => {",
+									"        pm.expect(room.hotel.id).to.eql(expectedHotelId);",
+									"        return room.id;",
+									"    });",
+									"",
+									"    // Ensure the created room is among the returned rooms",
+									"    pm.expect(returnedRoomIds).to.include(createdRoomId);",
+									"});",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{BASE_URL}}/api/rooms/hotel/{{createdHotelId}}",
+							"host": [
+								"{{BASE_URL}}"
+							],
+							"path": [
+								"api",
+								"rooms",
+								"hotel",
+								"{{createdHotelId}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "[6] Get Room by Capacity",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Room with correct ID and capacity fetched successfully\", function () {",
+									"    pm.response.to.have.status(200);",
+									"",
+									"    const rooms = pm.response.json();",
+									"",
+									"    // Check it's an array of rooms",
+									"    pm.expect(rooms).to.be.an(\"array\");",
+									"",
+									"    // Look for the room created previously",
+									"    const roomFound = rooms.some(room => room.id === parseInt(pm.environment.get(\"createdRoomId\"), 10));",
+									"",
+									"    // Assert that the room with the saved ID is present",
+									"    pm.expect(roomFound).to.be.true;",
+									"});",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{BASE_URL}}/api/rooms/hotel/{{createdHotelId}}/capacity/2",
+							"host": [
+								"{{BASE_URL}}"
+							],
+							"path": [
+								"api",
+								"rooms",
+								"hotel",
+								"{{createdHotelId}}",
+								"capacity",
+								"2"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "[7] Get Rooms by Hotel ID and Room Type",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Rooms fetched successfully by hotel and type\", function () {\r",
+									"    pm.response.to.have.status(200);\r",
+									"\r",
+									"    const rooms = pm.response.json();\r",
+									"\r",
+									"    // Check it's an array\r",
+									"    pm.expect(rooms).to.be.an(\"array\");\r",
+									"\r",
+									"    const expectedHotelId = parseInt(pm.environment.get(\"createdHotelId\"), 10);\r",
+									"    const expectedRoomTypeId = parseInt(pm.environment.get(\"usedRoomType\"),10);\r",
+									"\r",
+									"    rooms.forEach(room => {\r",
+									"        pm.expect(room.hotel.id).to.eql(expectedHotelId);\r",
+									"        pm.expect(room.roomType.id).to.eql(expectedRoomTypeId);\r",
+									"    });\r",
+									"});\r",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{BASE_URL}}/api/rooms/hotel/{{createdHotelId}}/type/{{usedRoomType}}",
+							"host": [
+								"{{BASE_URL}}"
+							],
+							"path": [
+								"api",
+								"rooms",
+								"hotel",
+								"{{createdHotelId}}",
+								"type",
+								"{{usedRoomType}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "[8] Find Most Expensive Room in Hotel",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Returns a single RoomPricing object\", function () {",
+									"    pm.response.to.have.status(200);",
+									"",
+									"    const data = pm.response.json();",
+									"",
+									"    // Must be a single object",
+									"    pm.expect(data).to.be.an(\"object\");",
+									"",
+									"    // Core fields that are actually present",
+									"    pm.expect(data).to.have.property(\"roomId\");",
+									"    pm.expect(data).to.have.property(\"roomNumber\");",
+									"    pm.expect(data).to.have.property(\"roomType\");",
+									"    pm.expect(data).to.have.property(\"websiteName\");",
+									"    pm.expect(data).to.have.property(\"price\");",
+									"    pm.expect(data).to.have.property(\"currency\");",
+									"});",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "",
+								"value": "",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{BASE_URL}}/api/pricing/hotel/{{HOTEL_ID}}/max",
+							"host": [
+								"{{BASE_URL}}"
+							],
+							"path": [
+								"api",
+								"pricing",
+								"hotel",
+								"{{HOTEL_ID}}",
+								"max"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "[9] Price Summary for Rooms within a Hotel (converted to target currency)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Response is OK and contains converted prices\", function () {\r",
+									"    pm.response.to.have.status(200);\r",
+									"\r",
+									"    const data = pm.response.json();\r",
+									"    const targetCurrency = pm.variables.get(\"TARGET_CURRENCY\").toUpperCase();\r",
+									"\r",
+									"    // Expect an array of prices\r",
+									"    pm.expect(data).to.be.an(\"array\");\r",
+									"    pm.expect(data.length).to.be.above(0);\r",
+									"\r",
+									"    data.forEach(item => {\r",
+									"        pm.expect(item).to.have.property(\"roomId\");\r",
+									"        pm.expect(item).to.have.property(\"roomNumber\");\r",
+									"        pm.expect(item).to.have.property(\"websiteName\"); \r",
+									"        pm.expect(item).to.have.property(\"price\");\r",
+									"        pm.expect(item).to.have.property(\"currency\");\r",
+									"\r",
+									"        // Check types and values\r",
+									"        pm.expect(item.price).to.be.a(\"number\");\r",
+									"        pm.expect(item.currency).to.eql(targetCurrency);\r",
+									"    });\r",
+									"});\r",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{BASE_URL}}/api/pricing/hotel/{{HOTEL_ID}}/summary?currency={{TARGET_CURRENCY}}",
+							"host": [
+								"{{BASE_URL}}"
+							],
+							"path": [
+								"api",
+								"pricing",
+								"hotel",
+								"{{HOTEL_ID}}",
+								"summary"
+							],
+							"query": [
+								{
+									"key": "currency",
+									"value": "{{TARGET_CURRENCY}}"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "[10] Find Average Price for All Rooms in Hotel",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {\r",
+									"    pm.response.to.have.status(200);\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{BASE_URL}}/api/pricing/hotel/{{HOTEL_ID}}/avg",
+							"host": [
+								"{{BASE_URL}}"
+							],
+							"path": [
+								"api",
+								"pricing",
+								"hotel",
+								"{{HOTEL_ID}}",
+								"avg"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "[11] Delete Room",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Room deleted successfully (204)\", function () {\r",
+									"  pm.response.to.have.status(204);\r",
+									"});\r",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{adminToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{BASE_URL}}/api/rooms/{{createdRoomId}}",
+							"host": [
+								"{{BASE_URL}}"
+							],
+							"path": [
+								"api",
+								"rooms",
+								"{{createdRoomId}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "[12] Delete Non-Existent Room",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Deleting non-existing room returns 404\", function () {\r",
+									"  pm.response.to.have.status(404);\r",
+									"});\r",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{adminToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{BASE_URL}}/api/rooms/{{createdRoomId}}",
+							"host": [
+								"{{BASE_URL}}"
+							],
+							"path": [
+								"api",
+								"rooms",
+								"{{createdRoomId}}"
+							]
+						}
+					},
+					"response": []
+				}
+			],
+			"description": "**1\\. Create a valid room:**\n\n- Expects 201 Created.\n    \n- Saves the room ID to the environment.\n    \n- This is an admin-only endpoint and uses the admin token from the authentication tests.\n    \n- It uses the hotel_id from the hotel created in the \"Hotel\" tests.\n    \n- The room is assigned a type with capacity 2, and the room type is saved to the environment for later use.\n    \n\n**2\\. Create Invalid Room (Duplicate Room + Hotel Combination):**\n\n- Attempts to create the same room again.\n    \n- Expects 409 Conflict because the room already exists in the specified hotel.\n    \n\n**3\\. Create an invalid room with a non-existent hotel ID:**\n\n- Uses -1 as the hotel ID, which should never exist. Expects 404 Not Found.\n    \n\n**4\\. Get a room by ID:**\n\n- Expects 200 OK.\n    \n- Uses the room ID saved during step 1.\n    \n\n**5\\. Get all rooms by hotel ID:**\n\n- Uses the same hotel_id from earlier.\n    \n- Verifies that all returned rooms belong to the correct hotel and that the room created in step 1 is included.\n    \n\n**6\\. Get rooms by capacity:**\n\n- Filters by capacity \"2\" using the same hotel ID as before.\n    \n- Verifies that the room created earlier is included in the result.\n    \n\n**7\\. Get a room by hotel and room type:**\n\n- Expects 200 OK.\n    \n- Uses the hotel_id and saved room type from earlier steps.\n    \n\n**8\\. Get the most expensive room in a hotel:**\n\n- Uses a predefined HOTEL_ID from the environment instead of the newly created hotel, as this test requires more extensive pricing data.\n    \n- Expects a single RoomPricing entity as the response.\n    \n\n**9\\. Get a summary of pricing for each room in a hotel converted to a specific currency:**\n\n- Uses the predefined HOTEL_ID and a currency code stored in TARGET_CURRENCY.\n    \n\n**10\\. Get Average Price for all Rooms in a Hotel:**\n\n- Uses the predefined HOTEL_ID stored in environment.\n    \n- Expects a 200 OK\n    \n\n**11\\. Delete a room:**\n\n- Expects 204 No Content.\n    \n- Deletes the room used in the previous tests.\n    \n\n**12\\. Delete a non-existent room:**\n\n- Attempts to delete the same room again.\n    \n- Expects 404 Not Found since the room has already been deleted."
+		},
+		{
+			"name": "Viewed Hotels",
+			"item": [
+				{
+					"name": "[1] Add Viewed Hotel",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Should return 200 OK\", function () {\r",
+									"  pm.response.to.have.status(200);\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{userToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"userId\": {{createdUserId}},\r\n  \"hotelId\": {{createdHotelId}}\r\n}\r\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{BASE_URL}}/api/viewed-hotels",
+							"host": [
+								"{{BASE_URL}}"
+							],
+							"path": [
+								"api",
+								"viewed-hotels"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "[2] Add Viewed Hotel for Anonymous",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Should return 200 OK\", function () {\r",
+									"  pm.response.to.have.status(200);\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"userId\": null,\r\n  \"hotelId\": {{createdHotelId}}\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{BASE_URL}}/api/viewed-hotels",
+							"host": [
+								"{{BASE_URL}}"
+							],
+							"path": [
+								"api",
+								"viewed-hotels"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "[3] Get Recently Viewed Hotels",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"const createdHotelId = pm.environment.get(\"createdHotelId\");\r",
+									"\r",
+									"pm.test(\"Status code is 200\", function () {\r",
+									"  pm.response.to.have.status(200);\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Response is an array\", function () {\r",
+									"  const json = pm.response.json();\r",
+									"  pm.expect(Array.isArray(json)).to.be.true;\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Does not exceed limit\", function () {\r",
+									"  const json = pm.response.json();\r",
+									"  pm.expect(json.length).to.be.at.most(10);\r",
+									"});\r",
+									"\r",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{userToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{BASE_URL}}/api/viewed-hotels/users/{{createdUserId}}/recent-views?limit=10",
+							"host": [
+								"{{BASE_URL}}"
+							],
+							"path": [
+								"api",
+								"viewed-hotels",
+								"users",
+								"{{createdUserId}}",
+								"recent-views"
+							],
+							"query": [
+								{
+									"key": "limit",
+									"value": "10"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "[4] Get Popular Hotels",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {\r",
+									"  pm.response.to.have.status(200);\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Response is an array\", function () {\r",
+									"  let json = pm.response.json();\r",
+									"  pm.expect(Array.isArray(json)).to.be.true;\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Returned hotel summaries have correct structure\", function () {\r",
+									"  let json = pm.response.json();\r",
+									"  json.forEach(hotel => {\r",
+									"    pm.expect(hotel).to.have.property(\"id\").that.is.a(\"number\");\r",
+									"    pm.expect(hotel).to.have.property(\"name\").that.is.a(\"string\");\r",
+									"    pm.expect(hotel).to.have.property(\"city\").that.is.a(\"string\");\r",
+									"    pm.expect(hotel).to.have.property(\"country\").that.is.a(\"string\");\r",
+									"    pm.expect(hotel).to.have.property(\"photoFolder\").that.is.a(\"string\");\r",
+									"  });\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Does not exceed limit\", function () {\r",
+									"  let json = pm.response.json();\r",
+									"  pm.expect(json.length).to.be.at.most(10);\r",
+									"});\r",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{BASE_URL}}/api/viewed-hotels/popular-hotels?limit=10",
+							"host": [
+								"{{BASE_URL}}"
+							],
+							"path": [
+								"api",
+								"viewed-hotels",
+								"popular-hotels"
+							],
+							"query": [
+								{
+									"key": "limit",
+									"value": "10"
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			],
+			"description": "**1\\. Add Vieved Hotel:**\n\n- Adds a viewed hotel for our test user.\n    \n- The hotel used is the one created earlier.\n    \n- Expects a 200 OK response.\n    \n\n**2\\. Add Viewed Hotel for Anonymous:**\n\n- Adds a viewed hotel for an anonymous user.\n    \n- The userId is set to null, which the backend should handle accept.\n    \n\n**3\\. Get Recently Viewed Hotels:**\n\n- Retrieves recently viewed hotels for our test user.\n    \n- The hotel added in the first step should be present in the results.\n    \n\n**4\\. Get Popular Hotels:**\n\n- Retrieves the most popular hotels.\n    \n- Expects a 200 OK response and validates the format of the returned objects."
+		},
+		{
+			"name": "Hotel Filtering",
+			"item": [
+				{
+					"name": "Search for Hotels w/ Criteria",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Response status is 200\", function () {\r",
+									"    pm.response.to.have.status(200);\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Response contains a list of hotels\", function () {\r",
+									"    const responseData = pm.response.json();\r",
+									"    pm.expect(responseData).to.be.an(\"array\");\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Each hotel has expected fields\", function () {\r",
+									"    const responseData = pm.response.json();\r",
+									"\r",
+									"    responseData.forEach(hotel => {\r",
+									"        pm.expect(hotel).to.have.property(\"name\");\r",
+									"        pm.expect(hotel).to.have.property(\"city\");\r",
+									"        pm.expect(hotel).to.have.property(\"country\");\r",
+									"        pm.expect(hotel).to.have.property(\"photoFolder\");\r",
+									"        pm.expect(hotel).to.have.property(\"latitude\");\r",
+									"        pm.expect(hotel).to.have.property(\"longitude\");\r",
+									"        pm.expect(hotel).to.have.property(\"id\");\r",
+									"    });\r",
+									"});\r",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"destination\": \"Norway\",\r\n  \"fromDate\": \"2025-09-01\",\r\n  \"toDate\": \"2025-09-10\",\r\n  \"numberOfRooms\": 2,\r\n  \"guests\": 4,\r\n  \"requiredAmenities\": [\"Wi-Fi\", \"Business Center\"],\r\n  \"minAveragePrice\": 100.0,\r\n  \"maxAveragePrice\": 3000.0,\r\n  \"sortBy\": \"price\",\r\n  \"sortDirection\": \"asc\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{BASE_URL}}/api/hotels/search/filter",
+							"host": [
+								"{{BASE_URL}}"
+							],
+							"path": [
+								"api",
+								"hotels",
+								"search",
+								"filter"
+							]
+						}
+					},
+					"response": []
+				}
+			],
+			"description": "**1\\. Search for a hotel by criteria:**\n\n- Adds a destination\n    \n- Adds a check in and check out date\n    \n- filters by amenities\n    \n- Filters by price"
+		},
+		{
+			"name": "Deletion (Clean-Up)",
+			"item": [
+				{
+					"name": "Delete Hotel",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 204\", function () {\r",
+									"    pm.response.to.have.status(204);\r",
+									"});\r",
+									"\r",
+									"// Clear saved Hotel ID\r",
+									"pm.environment.unset(\"createdHotelId\");\r",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{adminToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{BASE_URL}}/api/hotels/{{createdHotelId}}",
+							"host": [
+								"{{BASE_URL}}"
+							],
+							"path": [
+								"api",
+								"hotels",
+								"{{createdHotelId}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete User",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"// Test if the response status is 200 OK",
+									"pm.test(\"Status code is 204\", function () {",
+									"    pm.response.to.have.status(204);",
+									"});",
+									"",
+									"// Optionally clear the saved user ID",
+									"pm.environment.unset(\"createdUserId\");",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{userToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{BASE_URL}}/api/users/{{createdUserId}}",
+							"host": [
+								"{{BASE_URL}}"
+							],
+							"path": [
+								"api",
+								"users",
+								"{{createdUserId}}"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		}
+	]
+}
