@@ -186,7 +186,7 @@ If you have the backend set up, ensure:
 - All debug or lower logs will appear in `logs/debug.log`.
 - Hibernate logs will appear in `logs/hibernate.log`.
 
-## 8. Postman Tests
+## 8. Postman Tests and API Documentation
 This project has been tested using Postman.
 
 ### 8.1 Importing the Postman Collection & Environment
@@ -207,6 +207,16 @@ This project has been tested using Postman.
 ### 8.3 Notes
 - The tests are organized into folders based on the functionality they test. You can click on each folder for a description of each test within with expected results.
 - If you wish to test the backend running locally, you may change the environment variable `{{BASE_URL}}` to `http://localhost:8080` in the Postman environment settings.
+
+### 8.4 Swagger UI - API Documentation
+Our backend provides a Swagger UI interface for API documentation and testing.
+
+- Deployed Server Access: When deployed, Swagger UI can be accessed via:
+  https://stayfinder.gaasdal.net/api/swagger-ui.html
+- Local Access: When running the backend locally, Swagger UI is available at:
+  http://localhost:8080/swagger-ui/index.html
+
+
 
 ## 9. Highlighted Features (Extras)
 This section highlights some key features that we believe set our project apart (extras).
