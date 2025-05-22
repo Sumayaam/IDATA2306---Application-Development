@@ -1,0 +1,140 @@
+2025-05-21 21:56:28 DEBUG StayFinderApplication - Running with Spring Boot v3.4.2, Spring v6.2.2
+2025-05-21 21:57:33 DEBUG JwtRequestFilter - Filter 'jwtRequestFilter' configured for use
+2025-05-21 22:28:42 DEBUG StayFinderApplication - Running with Spring Boot v3.4.2, Spring v6.2.2
+2025-05-21 22:28:45 DEBUG JwtRequestFilter - Filter 'jwtRequestFilter' configured for use
+2025-05-21 22:29:19 DEBUG JwtRequestFilter - Request Path: /swagger-ui/index.html
+2025-05-21 22:29:19 DEBUG JwtRequestFilter - Header: host = localhost:8080
+2025-05-21 22:29:19 DEBUG JwtRequestFilter - Header: connection = keep-alive
+2025-05-21 22:29:19 DEBUG JwtRequestFilter - Header: sec-ch-ua = "Chromium";v="136", "Google Chrome";v="136", "Not.A/Brand";v="99"
+2025-05-21 22:29:19 DEBUG JwtRequestFilter - Header: sec-ch-ua-mobile = ?0
+2025-05-21 22:29:19 DEBUG JwtRequestFilter - Header: sec-ch-ua-platform = "macOS"
+2025-05-21 22:29:19 DEBUG JwtRequestFilter - Header: upgrade-insecure-requests = 1
+2025-05-21 22:29:19 DEBUG JwtRequestFilter - Header: user-agent = Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Safari/537.36
+2025-05-21 22:29:19 DEBUG JwtRequestFilter - Header: accept = text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7
+2025-05-21 22:29:19 DEBUG JwtRequestFilter - Header: sec-fetch-site = none
+2025-05-21 22:29:19 DEBUG JwtRequestFilter - Header: sec-fetch-mode = navigate
+2025-05-21 22:29:19 DEBUG JwtRequestFilter - Header: sec-fetch-user = ?1
+2025-05-21 22:29:19 DEBUG JwtRequestFilter - Header: sec-fetch-dest = document
+2025-05-21 22:29:19 DEBUG JwtRequestFilter - Header: accept-encoding = gzip, deflate, br, zstd
+2025-05-21 22:29:19 DEBUG JwtRequestFilter - Header: accept-language = nb-NO,nb;q=0.9,no;q=0.8,nn;q=0.7,en-US;q=0.6,en;q=0.5
+2025-05-21 22:29:19 DEBUG JwtRequestFilter - Header: cookie = Webstorm-5e8ccc68=9e98ad55-cce2-490f-ac02-577cec997cda
+2025-05-21 22:29:19 DEBUG JwtRequestFilter - Request Path: /swagger-ui/swagger-ui.css
+2025-05-21 22:29:19 DEBUG JwtRequestFilter - Header: host = localhost:8080
+2025-05-21 22:29:19 DEBUG JwtRequestFilter - Header: connection = keep-alive
+2025-05-21 22:29:19 DEBUG JwtRequestFilter - Header: sec-ch-ua-platform = "macOS"
+2025-05-21 22:29:19 DEBUG JwtRequestFilter - Header: user-agent = Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Safari/537.36
+2025-05-21 22:29:19 DEBUG JwtRequestFilter - Header: sec-ch-ua = "Chromium";v="136", "Google Chrome";v="136", "Not.A/Brand";v="99"
+2025-05-21 22:29:19 DEBUG JwtRequestFilter - Header: sec-ch-ua-mobile = ?0
+2025-05-21 22:29:19 DEBUG JwtRequestFilter - Header: accept = text/css,*/*;q=0.1
+2025-05-21 22:29:19 DEBUG JwtRequestFilter - Header: sec-fetch-site = same-origin
+2025-05-21 22:29:19 DEBUG JwtRequestFilter - Header: sec-fetch-mode = no-cors
+2025-05-21 22:29:19 DEBUG JwtRequestFilter - Header: sec-fetch-dest = style
+2025-05-21 22:29:19 DEBUG JwtRequestFilter - Header: referer = http://localhost:8080/swagger-ui/index.html
+2025-05-21 22:29:19 DEBUG JwtRequestFilter - Header: accept-encoding = gzip, deflate, br, zstd
+2025-05-21 22:29:19 DEBUG JwtRequestFilter - Header: accept-language = nb-NO,nb;q=0.9,no;q=0.8,nn;q=0.7,en-US;q=0.6,en;q=0.5
+2025-05-21 22:29:19 DEBUG JwtRequestFilter - Header: cookie = Webstorm-5e8ccc68=9e98ad55-cce2-490f-ac02-577cec997cda
+2025-05-21 22:29:19 DEBUG JwtRequestFilter - Request Path: /swagger-ui/swagger-ui-standalone-preset.js
+2025-05-21 22:29:19 DEBUG JwtRequestFilter - Header: host = localhost:8080
+2025-05-21 22:29:19 DEBUG JwtRequestFilter - Header: connection = keep-alive
+2025-05-21 22:29:19 DEBUG JwtRequestFilter - Header: sec-ch-ua-platform = "macOS"
+2025-05-21 22:29:19 DEBUG JwtRequestFilter - Header: user-agent = Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Safari/537.36
+2025-05-21 22:29:19 DEBUG JwtRequestFilter - Header: sec-ch-ua = "Chromium";v="136", "Google Chrome";v="136", "Not.A/Brand";v="99"
+2025-05-21 22:29:19 DEBUG JwtRequestFilter - Header: sec-ch-ua-mobile = ?0
+2025-05-21 22:29:19 DEBUG JwtRequestFilter - Header: accept = */*
+2025-05-21 22:29:19 DEBUG JwtRequestFilter - Header: sec-fetch-site = same-origin
+2025-05-21 22:29:19 DEBUG JwtRequestFilter - Header: sec-fetch-mode = no-cors
+2025-05-21 22:29:19 DEBUG JwtRequestFilter - Header: sec-fetch-dest = script
+2025-05-21 22:29:19 DEBUG JwtRequestFilter - Header: referer = http://localhost:8080/swagger-ui/index.html
+2025-05-21 22:29:19 DEBUG JwtRequestFilter - Header: accept-encoding = gzip, deflate, br, zstd
+2025-05-21 22:29:19 DEBUG JwtRequestFilter - Request Path: /swagger-ui/swagger-initializer.js
+2025-05-21 22:29:19 DEBUG JwtRequestFilter - Request Path: /swagger-ui/swagger-ui-bundle.js
+2025-05-21 22:29:19 DEBUG JwtRequestFilter - Header: accept-language = nb-NO,nb;q=0.9,no;q=0.8,nn;q=0.7,en-US;q=0.6,en;q=0.5
+2025-05-21 22:29:19 DEBUG JwtRequestFilter - Header: host = localhost:8080
+2025-05-21 22:29:19 DEBUG JwtRequestFilter - Header: cookie = Webstorm-5e8ccc68=9e98ad55-cce2-490f-ac02-577cec997cda
+2025-05-21 22:29:19 DEBUG JwtRequestFilter - Header: connection = keep-alive
+2025-05-21 22:29:19 DEBUG JwtRequestFilter - Header: host = localhost:8080
+2025-05-21 22:29:19 DEBUG JwtRequestFilter - Header: sec-ch-ua-platform = "macOS"
+2025-05-21 22:29:19 DEBUG JwtRequestFilter - Header: connection = keep-alive
+2025-05-21 22:29:19 DEBUG JwtRequestFilter - Header: user-agent = Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Safari/537.36
+2025-05-21 22:29:19 DEBUG JwtRequestFilter - Header: sec-ch-ua-platform = "macOS"
+2025-05-21 22:29:19 DEBUG JwtRequestFilter - Header: sec-ch-ua = "Chromium";v="136", "Google Chrome";v="136", "Not.A/Brand";v="99"
+2025-05-21 22:29:19 DEBUG JwtRequestFilter - Header: user-agent = Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Safari/537.36
+2025-05-21 22:29:19 DEBUG JwtRequestFilter - Header: sec-ch-ua-mobile = ?0
+2025-05-21 22:29:19 DEBUG JwtRequestFilter - Header: sec-ch-ua = "Chromium";v="136", "Google Chrome";v="136", "Not.A/Brand";v="99"
+2025-05-21 22:29:19 DEBUG JwtRequestFilter - Header: accept = */*
+2025-05-21 22:29:19 DEBUG JwtRequestFilter - Header: sec-ch-ua-mobile = ?0
+2025-05-21 22:29:19 DEBUG JwtRequestFilter - Header: sec-fetch-site = same-origin
+2025-05-21 22:29:19 DEBUG JwtRequestFilter - Header: accept = */*
+2025-05-21 22:29:19 DEBUG JwtRequestFilter - Header: sec-fetch-mode = no-cors
+2025-05-21 22:29:19 DEBUG JwtRequestFilter - Header: sec-fetch-site = same-origin
+2025-05-21 22:29:19 DEBUG JwtRequestFilter - Header: sec-fetch-dest = script
+2025-05-21 22:29:19 DEBUG JwtRequestFilter - Header: referer = http://localhost:8080/swagger-ui/index.html
+2025-05-21 22:29:19 DEBUG JwtRequestFilter - Header: sec-fetch-mode = no-cors
+2025-05-21 22:29:19 DEBUG JwtRequestFilter - Header: sec-fetch-dest = script
+2025-05-21 22:29:19 DEBUG JwtRequestFilter - Header: accept-encoding = gzip, deflate, br, zstd
+2025-05-21 22:29:19 DEBUG JwtRequestFilter - Header: referer = http://localhost:8080/swagger-ui/index.html
+2025-05-21 22:29:19 DEBUG JwtRequestFilter - Header: accept-language = nb-NO,nb;q=0.9,no;q=0.8,nn;q=0.7,en-US;q=0.6,en;q=0.5
+2025-05-21 22:29:19 DEBUG JwtRequestFilter - Header: accept-encoding = gzip, deflate, br, zstd
+2025-05-21 22:29:19 DEBUG JwtRequestFilter - Header: cookie = Webstorm-5e8ccc68=9e98ad55-cce2-490f-ac02-577cec997cda
+2025-05-21 22:29:19 DEBUG JwtRequestFilter - Header: accept-language = nb-NO,nb;q=0.9,no;q=0.8,nn;q=0.7,en-US;q=0.6,en;q=0.5
+2025-05-21 22:29:19 DEBUG JwtRequestFilter - Header: cookie = Webstorm-5e8ccc68=9e98ad55-cce2-490f-ac02-577cec997cda
+2025-05-21 22:29:19 DEBUG JwtRequestFilter - Request Path: /swagger-ui/index.css
+2025-05-21 22:29:19 DEBUG JwtRequestFilter - Header: host = localhost:8080
+2025-05-21 22:29:19 DEBUG JwtRequestFilter - Header: connection = keep-alive
+2025-05-21 22:29:19 DEBUG JwtRequestFilter - Header: sec-ch-ua-platform = "macOS"
+2025-05-21 22:29:19 DEBUG JwtRequestFilter - Header: user-agent = Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Safari/537.36
+2025-05-21 22:29:19 DEBUG JwtRequestFilter - Header: sec-ch-ua = "Chromium";v="136", "Google Chrome";v="136", "Not.A/Brand";v="99"
+2025-05-21 22:29:19 DEBUG JwtRequestFilter - Header: sec-ch-ua-mobile = ?0
+2025-05-21 22:29:19 DEBUG JwtRequestFilter - Header: accept = text/css,*/*;q=0.1
+2025-05-21 22:29:19 DEBUG JwtRequestFilter - Header: sec-fetch-site = same-origin
+2025-05-21 22:29:19 DEBUG JwtRequestFilter - Header: sec-fetch-mode = no-cors
+2025-05-21 22:29:19 DEBUG JwtRequestFilter - Header: sec-fetch-dest = style
+2025-05-21 22:29:19 DEBUG JwtRequestFilter - Header: referer = http://localhost:8080/swagger-ui/index.html
+2025-05-21 22:29:19 DEBUG JwtRequestFilter - Header: accept-encoding = gzip, deflate, br, zstd
+2025-05-21 22:29:19 DEBUG JwtRequestFilter - Header: accept-language = nb-NO,nb;q=0.9,no;q=0.8,nn;q=0.7,en-US;q=0.6,en;q=0.5
+2025-05-21 22:29:19 DEBUG JwtRequestFilter - Header: cookie = Webstorm-5e8ccc68=9e98ad55-cce2-490f-ac02-577cec997cda
+2025-05-21 22:29:19 DEBUG JwtRequestFilter - Request Path: /swagger-ui/favicon-32x32.png
+2025-05-21 22:29:19 DEBUG JwtRequestFilter - Header: host = localhost:8080
+2025-05-21 22:29:19 DEBUG JwtRequestFilter - Header: connection = keep-alive
+2025-05-21 22:29:19 DEBUG JwtRequestFilter - Header: sec-ch-ua-platform = "macOS"
+2025-05-21 22:29:19 DEBUG JwtRequestFilter - Header: user-agent = Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Safari/537.36
+2025-05-21 22:29:19 DEBUG JwtRequestFilter - Header: sec-ch-ua = "Chromium";v="136", "Google Chrome";v="136", "Not.A/Brand";v="99"
+2025-05-21 22:29:19 DEBUG JwtRequestFilter - Header: sec-ch-ua-mobile = ?0
+2025-05-21 22:29:19 DEBUG JwtRequestFilter - Header: accept = image/avif,image/webp,image/apng,image/svg+xml,image/*,*/*;q=0.8
+2025-05-21 22:29:19 DEBUG JwtRequestFilter - Header: sec-fetch-site = same-origin
+2025-05-21 22:29:19 DEBUG JwtRequestFilter - Header: sec-fetch-mode = no-cors
+2025-05-21 22:29:19 DEBUG JwtRequestFilter - Header: sec-fetch-dest = image
+2025-05-21 22:29:19 DEBUG JwtRequestFilter - Header: referer = http://localhost:8080/swagger-ui/index.html
+2025-05-21 22:29:19 DEBUG JwtRequestFilter - Header: accept-encoding = gzip, deflate, br, zstd
+2025-05-21 22:29:19 DEBUG JwtRequestFilter - Header: accept-language = nb-NO,nb;q=0.9,no;q=0.8,nn;q=0.7,en-US;q=0.6,en;q=0.5
+2025-05-21 22:29:19 DEBUG JwtRequestFilter - Header: cookie = Webstorm-5e8ccc68=9e98ad55-cce2-490f-ac02-577cec997cda
+2025-05-21 22:29:19 DEBUG JwtRequestFilter - Request Path: /v3/api-docs/swagger-config
+2025-05-21 22:29:19 DEBUG JwtRequestFilter - Header: host = localhost:8080
+2025-05-21 22:29:19 DEBUG JwtRequestFilter - Header: connection = keep-alive
+2025-05-21 22:29:19 DEBUG JwtRequestFilter - Header: sec-ch-ua-platform = "macOS"
+2025-05-21 22:29:19 DEBUG JwtRequestFilter - Header: user-agent = Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Safari/537.36
+2025-05-21 22:29:19 DEBUG JwtRequestFilter - Header: sec-ch-ua = "Chromium";v="136", "Google Chrome";v="136", "Not.A/Brand";v="99"
+2025-05-21 22:29:19 DEBUG JwtRequestFilter - Header: sec-ch-ua-mobile = ?0
+2025-05-21 22:29:19 DEBUG JwtRequestFilter - Header: accept = */*
+2025-05-21 22:29:19 DEBUG JwtRequestFilter - Header: sec-fetch-site = same-origin
+2025-05-21 22:29:19 DEBUG JwtRequestFilter - Header: sec-fetch-mode = cors
+2025-05-21 22:29:19 DEBUG JwtRequestFilter - Header: sec-fetch-dest = empty
+2025-05-21 22:29:19 DEBUG JwtRequestFilter - Header: referer = http://localhost:8080/swagger-ui/index.html
+2025-05-21 22:29:19 DEBUG JwtRequestFilter - Header: accept-encoding = gzip, deflate, br, zstd
+2025-05-21 22:29:19 DEBUG JwtRequestFilter - Header: accept-language = nb-NO,nb;q=0.9,no;q=0.8,nn;q=0.7,en-US;q=0.6,en;q=0.5
+2025-05-21 22:29:19 DEBUG JwtRequestFilter - Header: cookie = Webstorm-5e8ccc68=9e98ad55-cce2-490f-ac02-577cec997cda
+2025-05-21 22:29:19 DEBUG JwtRequestFilter - Request Path: /v3/api-docs
+2025-05-21 22:29:19 DEBUG JwtRequestFilter - Header: host = localhost:8080
+2025-05-21 22:29:19 DEBUG JwtRequestFilter - Header: connection = keep-alive
+2025-05-21 22:29:19 DEBUG JwtRequestFilter - Header: sec-ch-ua-platform = "macOS"
+2025-05-21 22:29:19 DEBUG JwtRequestFilter - Header: user-agent = Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Safari/537.36
+2025-05-21 22:29:19 DEBUG JwtRequestFilter - Header: accept = application/json,*/*
+2025-05-21 22:29:19 DEBUG JwtRequestFilter - Header: sec-ch-ua = "Chromium";v="136", "Google Chrome";v="136", "Not.A/Brand";v="99"
+2025-05-21 22:29:19 DEBUG JwtRequestFilter - Header: sec-ch-ua-mobile = ?0
+2025-05-21 22:29:19 DEBUG JwtRequestFilter - Header: sec-fetch-site = same-origin
+2025-05-21 22:29:19 DEBUG JwtRequestFilter - Header: sec-fetch-mode = cors
+2025-05-21 22:29:19 DEBUG JwtRequestFilter - Header: sec-fetch-dest = empty
+2025-05-21 22:29:19 DEBUG JwtRequestFilter - Header: referer = http://localhost:8080/swagger-ui/index.html
+2025-05-21 22:29:19 DEBUG JwtRequestFilter - Header: accept-encoding = gzip, deflate, br, zstd
+2025-05-21 22:29:19 DEBUG JwtRequestFilter - Header: accept-language = nb-NO,nb;q=0.9,no;q=0.8,nn;q=0.7,en-US;q=0.6,en;q=0.5
+2025-05-21 22:29:19 DEBUG JwtRequestFilter - Header: cookie = Webstorm-5e8ccc68=9e98ad55-cce2-490f-ac02-577cec997cda
